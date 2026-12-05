@@ -1,0 +1,5 @@
+tools/renpy-*/
+tools/*.tar.bz2
+tools/*.zip
+tools/webtest/
+refs/

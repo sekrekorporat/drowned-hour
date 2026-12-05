@@ -1,0 +1,52 @@
+digraph DrownedHour {
+  graph [rankdir=TB, bgcolor="#0f1a1f", fontname="DejaVu Sans", fontcolor="#e8e2d0", fontsize=26,
+         label="THE DROWNED HOUR — route chart (plan v0.1)   gold = true end · teal = normal end · red = bad end (each unlocks a Lost & Found skit)",
+         labelloc=t, pad=0.4, nodesep=0.18, ranksep=0.45, splines=true, dpi=110];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=15, fillcolor="#24343b", color="#6f8f99", fontcolor="#f2ecdc", penwidth=1.4];
+  edge [color="#8fa9b0", fontname="DejaVu Sans", fontsize=12, fontcolor="#cfd8d4", penwidth=1.3];
+
+  node [fillcolor="#7a2a2a", color="#d06a5a", fontsize=13];
+  BE01 [label="BE01 Overtime"]; BE02 [label="BE02 Warm Coin"]; BE03 [label="BE03 Unarmed"]; BE04 [label="BE04 Curiosity"];
+  BE09 [label="BE09 Terminal Hunger"]; BE05 [label="BE05 Too Early"]; BE07 [label="BE07 Punched"]; BE08 [label="BE08 Benefactor"];
+  BE10 [label="BE10 Thirst"]; BE11 [label="BE11 Lance First"]; BE12 [label="BE12 Strangers"];
+  BE13 [label="BE13 Unbalanced"]; BE14 [label="BE14 Last Ferry, Alone"]; BE15 [label="BE15 Flood Tide (timed)"];
+  BE16 [label="BE16 Echo of an Echo"]; BE17 [label="BE17 Keystone"];
+  BE06 [label="BE06 Waterlogged\n(any route: drowned ≥ 5)"]; BE18 [label="BE18 03:12\n(any route: forecast < 4 on Night 7)"];
+
+  node [fillcolor="#24343b", color="#6f8f99", fontsize=15];
+  P  [label="PROLOGUE\nNight 0 · Pier Nine\n★ First Step-In"];
+  C1 [label="CH1 · Night 1\nwarm coins · Crane vs Ione\n★ Pier Nine 02:00"];
+  C2 [label="CH2 · Night 2\nfirst settling · Unclocked rules\n★ Canal Chase"];
+  C3 [label="CH3 · Night 3\nTamsin reckons · the debt\n★ The Bell Stair"];
+  S  [label="03:00 — where do you go?", shape=diamond, fillcolor="#3b4a2a", color="#b9c46a", fontsize=14];
+
+  node [fillcolor="#1f3550", color="#6f9bd0"];
+  A  [label="ROUTE A · UNDERTOW (Ione)\nNights 4–7\n★ Market of Last Hours · ★ Tide-Wall"];
+  B  [label="ROUTE B · SHORELINE (Tamsin)\nNights 4–7\n★ Sea-wall reckoning"];
+  C  [label="ROUTE C · LANTERN (Wren / Pell)\nNights 4–7 · unlocks after A + B\n★ 03:12 (full)"];
+
+  node [fillcolor="#2a5a5a", color="#7fd0c8", fontsize=14];
+  NA1 [label="NE-A1 Tide Closes"]; NA2 [label="NE-A2 Two Tickets\n(ione_trust ≥ 8)"];
+  NB1 [label="NE-B1 Mainland"]; NB2 [label="NE-B2 Low Tide\n(tamsin_bond ≥ 8)"];
+  NC1 [label="NE-C1 Ferryman"];
+  node [fillcolor="#b08a2a", color="#ffe08a", fontcolor="#1a1406", fontsize=16];
+  TE [label="TRUE END · MORNING FERRY\n03:13 strikes\n(wren_lucid 5 · settled ≥ 4 · both bonds ≥ 6)"];
+  node [fillcolor="#4a3a5a", color="#b49ad0", fontcolor="#f2ecdc", fontsize=13];
+  LF [label="LOST & FOUND\n18 claim tickets →\n\"Everything Claimed\""];
+
+  P -> C1 [label="let go"]; P -> BE01 [label="hold on", color="#d06a5a"];
+  C1 -> C2;
+  C1 -> BE02 [label="take the coin", color="#d06a5a"]; C1 -> BE03 [label="no hook", color="#d06a5a"];
+  C1 -> BE04 [label="answer the voice", color="#d06a5a"]; C1 -> BE09 [label="skip noodles ×3", color="#d06a5a"];
+  C2 -> C3; C2 -> BE05 [label="tell Tamsin, bond < 3", color="#d06a5a"]; C2 -> BE07 [label="punch Crane's ticket", color="#d06a5a"];
+  C3 -> S; C3 -> BE08 [label="tell Pell", color="#d06a5a"];
+  S -> A [label="Pier Nine\nione_trust ≥ 4"]; S -> B [label="noodle barge\ntamsin_bond ≥ 4"];
+  S -> C [label="Clock Tower\ncleared A+B, wren_lucid ≥ 3", style=dashed];
+  A -> NA1; A -> NA2; A -> BE10 [color="#d06a5a"]; A -> BE11 [color="#d06a5a"]; A -> BE12 [color="#d06a5a"];
+  B -> NB1; B -> NB2; B -> BE13 [color="#d06a5a"]; B -> BE14 [color="#d06a5a"]; B -> BE15 [color="#d06a5a"];
+  C -> TE; C -> NC1; C -> BE16 [color="#d06a5a"]; C -> BE17 [color="#d06a5a"];
+  NA1 -> C [style=dotted, label="unlock", color="#ffe08a"]; NB1 -> C [style=dotted, color="#ffe08a"];
+  TE -> LF [style=dotted, label="+ all tickets", color="#b49ad0"];
+  {rank=same; BE06; BE18}
+  C3 -> BE06 [style=invis]; C3 -> BE18 [style=invis];
+}
