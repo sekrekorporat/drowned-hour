@@ -70,6 +70,7 @@ From the 4Gamer interview (director Tsukuri Monoji, art Koyama Hirokazu, script 
 - **Ren'Py 8.6.2 ARM SDK** (`renpy-8.6.2-sdkarm.tar.bz2`) downloaded to /work/vn/tools and extracted after installing `bzip2`, which was missing. The SDK ships `lib/py3-linux-aarch64`, so it runs natively here.
 - `./renpy.sh the_question lint` → OK (about 6 s).
 - **Web export:** web DLC (`renpy-8.6.2-web.zip`) installed; `./renpy.sh launcher web_build the_question --destination …` → OK, produced `index.html` + `game.zip` (11.9 MB), 585 files packaged.
+- **ATL/audio probe** (`tools/atl_probe`, feasibility only): 3D-stage camera with `perspective` + `zpos` layers, camera shake, `matrixcolor` flash/desaturate, crop cut-in, extra music channels + `set_volume` stem fades, a custom text tag, NVL + `{w}`/`{cps}`/`{nw}` → **lint clean** (8.6.2, 6 Dec 00:46).
 - Launch test (native under xvfb + web in headless Chromium/SwiftShader) is queued in heavyq as `vn-feas`. Result: see STATUS.md.
 
 ## 7. Banned terms (to grep in check.sh)

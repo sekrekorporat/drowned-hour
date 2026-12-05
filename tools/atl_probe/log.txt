@@ -1,0 +1,48 @@
+2026-12-05 16:46:09 UTC
+Linux-4.19.0-gvisor-aarch64-with-glibc2.41
+Ren'Py 8.6.2.26112614
+
+Early init took 100 ms
+Loading error handling took 54 ms
+Loading script took 1175 ms
+Loading save slot metadata took 6 ms
+Loading persistent took 1 ms
+Running init code took 76 ms
+Loading analysis data took 0 ms
+Analyze and compile ATL took 6 ms
+Reloading save slot metadata took 4 ms
+Backing up script files to '/work/.renpy/backups/atl_probe':
+Dump and make backups took 2 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 48 ms
+Creating interface object took 1 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+While loading screen cache bytecode.
+Traceback (most recent call last):
+  File "/work/vn/tools/renpy-8.6.2-sdkarm/renpy/sl2/slast.py", line 2789, in load_cache
+    with renpy.loader.load(CACHE_FILENAME) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/vn/tools/renpy-8.6.2-sdkarm/renpy/loader.py", line 759, in load
+    raise FileNotFoundError("Couldn't find file '%s'." % name)
+FileNotFoundError: Couldn't find file 'cache/screens.rpyb'.
+Load screen analysis took 2 ms
+Analyze screens took 29 ms
+Save screen analysis took 12 ms
+Save pyanalysis took 5 ms
+Save bytecode took 27 ms
+﻿Ren'Py 8.6.2.26112614 lint report, generated at: Sun Dec  6 00:46:10 2026
+It is advised to set config.check_conflicting_properties to True.
+
+
+Statistics:
+
+The game contains 2 dialogue blocks, containing 7 words and 67 characters, for
+an average of 3.5 words and 34 characters per block.
+
+The game contains 0 menus, 3 images, and 0 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.

@@ -19,3 +19,6 @@ timeout 120 "$CHROMIUM" --headless --no-sandbox --disable-dev-shm-usage --use-gl
 echo "chromium exit $?"
 kill $HP
 ls -la "$OUT"
+# summary line for STATUS.md (added 6 Dec 00:50 so the result lands even after the planning job has ended)
+r() { [ -s "$1" ] && echo "$(basename $1) mean=$(convert "$1" -colorspace Gray -format '%[fx:mean]' info: 2>/dev/null)" || echo "$(basename $1) missing"; }
+echo "- $(date '+%F %H:%M'): Ren'Py launch test (heavyq vn-feas): $(r $OUT/native.png); $(r $OUT/web.png); errors: $(grep -ci 'traceback\|error' $OUT/native.log $OUT/web.log 2>/dev/null | tr '\n' ' '). Shots in tools/feas/ (mean≈0 = black screen = not verified)." >> /work/vn/STATUS.md
