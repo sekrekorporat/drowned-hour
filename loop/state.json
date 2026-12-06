@@ -1,8 +1,8 @@
 {
  "project": "THE DROWNED HOUR",
  "standard": "/work/gameloop/STANDARD.md v1 (William msg 37809): LEAD + BUILDER + SIDE a + QA + SOUND; models and tier from /work/gameloop/gate.py",
- "iteration": 3,
- "phase": "judge",
+ "iteration": 4,
+ "phase": "build",
  "max_iterations": 6,
  "repo": "/work/vn",
  "branch": "main",
@@ -11,7 +11,8 @@
  "request_msg": 38310,
  "scores": {
   "01": 28,
-  "02": 32
+  "02": 32,
+  "03": 36
  },
  "sound_scores": {
   "01": 30,
@@ -29,7 +30,8 @@
   "lead02": "de0f (LEAD 02 RESTART by watchdog 4179, 6 Dec 16:05, fable high; finished 16:22: eval 32/50, spec for round 3 written)",
   "build03": "d994 (BUILDER 03, 6 Dec 16:25-18:05): P1 phone menus, P2 Night 2 Settling (9.5k words, BE05-07, timed choice, Almanac 1-2), P3 sound, P4 busts/inserts/text box/staging all done; side/03a merged 17:2x (76b9289 + a2ab63c credits); fixes 91645cf (stems cut on leaving Music Room) and 40bb7b3 (Wren visible in skits); gh-pages 40bb7b3 (phone menu check 8/8, stems 0); head c56b16d; dev.md + shots/dev (18 native + contact_sheet + web/)",
   "build03a": "SIDE A 03: READY 17:20 (side_a.md), side/03a head acbefd2: 10 busts, 15 inserts, 3 Cleveland CC0 backgrounds; far-shot figures and forecast redraw not delivered (round 2 fallbacks in use)",
-  "meval03": "SOUND 03 (6 Dec 18:25-18:40, opus high): SOUND 40/50 (+5), iter_03/sound.md (package for round 4: room tone + chandler bell, whoosh -6 dB, chase opens on drums + Music Room 0.85, bite cue ione_fresh or echo fallback); track 4 r3 posted for Parvez msg 38656 (board 5264, replaces d358)"
+  "meval03": "SOUND 03 (6 Dec 18:25-18:40, opus high): SOUND 40/50 (+5), iter_03/sound.md (package for round 4: room tone + chandler bell, whoosh -6 dB, chase opens on drums + Music Room 0.85, bite cue ione_fresh or echo fallback); track 4 r3 posted for Parvez msg 38656 (board 5264, replaces d358)",
+  "lead03": "LEAD 03, second restart (watchdog ask 21:14, fable high; 6 Dec 21:16-21:35): eval 36/50 (+4), ref_compare, try.md, spec iter_04 (MAIN packages 1-4, SIDE A package 5), qa_brief; reused the dropped runs' check_lead.log (ALL OK), 18 eval shots and iter_04/visual briefs; look options sheet posted for Parvez msg 38708 (board 2214)"
  },
  "launchers": {
   "lead01": "a703 (task at 2026-12-06 12:05, set by the M1 build job)",
@@ -77,11 +79,22 @@
    "line2": "LEAD model: fable (Fable room 1.13 of a week (>= 0.12))",
    "tier": "FULL",
    "lead_model": "fable"
+  },
+  "04-build": {
+   "at": "2026-12-06 21:32",
+   "line1": "GATE FULL for drowned-hour build (9 of 10 accounts open; Fable room 1.01)",
+   "line2": "START BUILDER marker build04 model claude-opus-5-5 effort xhigh ; START SIDE BUILDER a marker build04a model claude-opus-5-5 effort xhigh",
+   "tier": "FULL"
   }
  },
  "hold": "",
  "lost": {
-  "lead02": "835b (LEAD 02 via launcher 8da6, 14:32; dropped on Claude usage limit, retry 863e dropped 15:14; no eval.md)"
+  "lead02": "835b (LEAD 02 via launcher 8da6, 14:32; dropped on Claude usage limit, retry 863e dropped 15:14; no eval.md)",
+  "lead03": [
+   "b236 (launcher 50e6, 18:09; dropped on the Claude usage limit)",
+   "2e22 (its retry, dropped 19:22)",
+   "0fbd (watchdog restart 20:34; died without output)"
+  ]
  },
  "notes": [
   "Round 1 judges M1 as shipped by the build job (tag m1 on main). Round cap 6 set by the build job as a starting cap; Parvez (requester), the owner or a manager raises it by changing max_iterations.",
@@ -89,7 +102,8 @@
   "Round 1 (LEAD 01): 28/50. No hard fail. LEAD own check.sh/shots did not run (heavy queue jammed 12:07-13:00, ticket cancelled); scored from the build job tests/shots of the same commit b22acc9 + hand-run banned-term and clue checks. SOUND 01 file missing, QA 01 preliminary. Round 2 = look + staging (MUST 1 figures, MUST 2 period world + composed peaks, MUST 3 no crash/overlap/phone text).",
   "Round 2 build (BUILDER 02): heavyq jammed (tickets waiting since 13:00), check.sh/release/shots ran with nice -n 19 directly (free 4.9 GB). Known gaps in dev.md: figures still angular; ch1a/b/d night scenes keep one rain layer; booth_night and echo_layer miss the 3 dB first-vs-last heuristic. Music still provisional (Parvez keep/redo pending).",
   "Round 2 (LEAD 02, restart de0f after 835b died on the usage limit): 32/50 (+4). No hard fail. Own check.sh ALL OK and 13 own shots on a clean worktree of b6b7660; QA 02 and SOUND 02 (35/50) folded in. Rubric: prose 4, mystery 4, staging 3, characters 4, bad ends 3, music 3, visual 2, UI 2, tech 3, originality 4. Round 3 = MUST 1 phone menus never crash (5 screens crash on touch 844x390), MUST 2 Night 2 Settling (>= 7,000 words, first bite, canal chase with a timed choice, BE05-BE07), MUST 3 closer camera (bust figures with faces, inserts, close cuts; SIDE A draws, MAIN wires). Reference blocker unchanged: benchmark trailers age-gated, no frames for title menu/choice/skit/ending list.",
-  "Round 3 build (BUILDER 03 d994): all 4 MAIN packages done, side/03a merged. check.sh at 40bb7b3 under heavy machine load (PALE ATLAS, LANEBREAK, Mili FMV jobs running) timed main_ione/main_tamsin out at 180 s; c56b16d raises path timeouts to 300 s (n2_main 600 s); re-run results in iter_03/dev.md Results. CREDITS.md now has a per-file index enforced by check.sh (tools/credits_index.py)."
+  "Round 3 build (BUILDER 03 d994): all 4 MAIN packages done, side/03a merged. check.sh at 40bb7b3 under heavy machine load (PALE ATLAS, LANEBREAK, Mili FMV jobs running) timed main_ione/main_tamsin out at 180 s; c56b16d raises path timeouts to 300 s (n2_main 600 s); re-run results in iter_03/dev.md Results. CREDITS.md now has a per-file index enforced by check.sh (tools/credits_index.py).",
+  "Round 3 (LEAD 03, second restart after b236/2e22 died on the usage limit and watchdog restart 0fbd died silent): 36/50 (+4). No hard fail; PLATEAU no. check.sh ALL OK on two clean worktrees (LEAD 18:27-18:57, QA 19:22-19:51; 15/15 paths, hits 52/0 unsounded, credits 215/0). Rubric: prose 4, mystery 4, staging 3, characters 4, bad ends 4, music 3, visual 3, UI 3, tech 4, originality 4. QA 03 (0 S1, 3 S2) and SOUND 03 (40/50) folded in. Proof re-opened and found false: dev.md 'timed default = hold straight' (code takes index 0 = bank, the rewarded option). Round 4 = MUST 1 Night 3 The Gala to the 03:00 split (>= 9,000 words, Bell Stair + Gala Floor, BE08-BE11, the funnel answered), MUST 2 picture = text and one of each person on screen (cabin, bite in the booth, drawn chase/bridge scenery, bust fades, expressions), MUST 3 retry restores sound + menu/phone text fixes + v1.1 rig.txt and smoke.txt. Waiting on Parvez (msg 38708): character look 1-4 and scope A (keep widening) / B (one complete Ione ending after Night 3); no cast-wide redraw before his pick. Reference blocker unchanged (age-gated trailers)."
  ],
  "not_before": "2026-12-06T13:10",
  "schedules": {
