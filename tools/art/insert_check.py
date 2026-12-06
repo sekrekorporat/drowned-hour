@@ -12,10 +12,13 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 INS = ["bite", "loaf", "tiller", "almanac_page", "sp2_eyes_streak", "sp2_barb_wrist", "sp1_crane_close",
        "coin_palm", "watch_stopped", "bell_rope", "cuff_marks", "punch", "lance_barb", "noodle_bowl", "gazette",
-       "ione_kneel", "map_pins", "rsvp_card", "bell_falling", "white_strand", "guest_book", "gala_gloves"]   # + round 4
-BGS = ["bakery", "arcades", "old_bridge", "barge_cabin", "bell_stair", "exchange_hall"]
+       "ione_kneel", "map_pins", "rsvp_card", "bell_falling", "white_strand", "guest_book", "gala_gloves",   # + round 4
+       "sp3_crane_low", "joss_echo", "lamp_glasses", "ione_eyes_1", "ione_eyes_2"]                       # + round 5
+BGS = ["bakery", "arcades", "old_bridge", "barge_cabin", "bell_stair", "exchange_hall",
+       "lighthouse_lamp", "market_low_water"]                                                           # + round 5
 # luminance range per background (spec iter_04 P5 item 3); default 18-60
-RANGE = {"barge_cabin": (25, 50), "bell_stair": (18, 60), "exchange_hall": (40, 90)}
+RANGE = {"barge_cabin": (25, 50), "bell_stair": (18, 60), "exchange_hall": (40, 90),
+         "lighthouse_lamp": (30, 45), "market_low_water": (25, 40)}                                     # round 5: spec iter_05 P5 item 5
 bad = 0
 subj = json.load(open(os.path.join(ROOT, "art_src", "inserts_subject.json")))
 for n in INS:

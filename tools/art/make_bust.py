@@ -12,7 +12,7 @@ which re-measures it from the pixels.
   python3 tools/art/make_bust.py            # all 10 busts -> game/images/bust/*.png + art_src/sheet3_bust.jpg
   python3 tools/art/make_bust.py ione tamsin
 """
-import math, os, sys
+import math, os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, PngImagePlugin
 
@@ -470,23 +470,19 @@ def crane(expr="neutral"):
             b.dot((cx + k * 40, y_nb + 290 + i * 70), 7, GREY_DETAIL + (255,), layer="det")
         for fxo in (150, 260):                              # folds in the cape
             b.taper(bez((cx + k * (fxo - 30), y_nb + 60), (cx + k * (fxo - 10), y_nb + 120), (cx + k * fxo, y_nb + 180), (cx + k * (fxo + 12), y_nb + 236), 10), 1.5, 4, GREY_DETAIL + (255,), "det")
-    # the brim shadow: a dark band across the upper face that fades by the cheekbones (drawn in the fx layer)
-    hy0, hy1 = y0 + HH * 0.28, y0 + HH * 0.72
-    shade = Image.new("L", (W * S, H * S), 0); sd = ImageDraw.Draw(shade)
-    for i in range(80):
-        t = i / 79; y = hy0 + (hy1 - hy0) * t
-        a = 228 if t < 0.62 else int(228 * (1 - (t - 0.62) / 0.38) ** 1.4)
-        sd.rectangle([0, y * S, W * S, (y + (hy1 - hy0) / 79 + 1) * S], fill=a)
-    fm = Image.new("L", (W * S, H * S), 0); ImageDraw.Draw(fm).polygon([b.P(p) for p in b.skull(cx, y0, HH, hw, jaw=0.80, chin=0.30, cheek=0.96)], fill=255)
-    sh = Image.new("RGBA", (W * S, H * S), (22, 24, 28, 0)); sh.putalpha(Image.fromarray(np.minimum(np.array(shade), np.array(fm))))
-    b.fx.alpha_composite(sh)
-    # under the brim: pale glints for eyes, the brows as lighter strokes
+    # round 5 (spec iter_05 P5 item 2): no brim-shadow band any more. The face is one flat grey tone with the same
+    # shading steps as Pell (render() light gradient, warm face rim on the lamp side, bags under the eyes, cheek lines);
+    # only a thin soft line directly under the brim edge, above the brows.
+    for k in (-1, 1):
+        b.taper(bez((cx + k * hw * 0.92, y0 + HH * 0.31), (cx + k * hw * 0.5, y0 + HH * 0.335), (cx + k * hw * 0.2, y0 + HH * 0.34), (cx, y0 + HH * 0.34), 10), 5, 3, (70, 72, 74, 120))
+    # pale eyes in a lit face (round 5: sclera and brows as Pell's, no shadow over them)
     ey = y0 + HH * 0.5; ew, eh = 54, 20
     for k in (-1, 1):
         cold = expr == "cold"
-        b.eye((cx + k * hw * 0.42, ey), ew, eh, (220, 232, 240) if cold else (196, 206, 214), (64, 68, 72), lid=(10, 11, 13),
+        b.eye((cx + k * hw * 0.42, ey), ew, eh, (150, 176, 190) if cold else (128, 150, 162), (176, 176, 170), lid=(14, 15, 18),
               open_=0.55 if cold else 0.8, side=k, iris_r=eh * (0.42 if cold else 0.5))
-        b.brow((cx + k * hw * 0.42, ey - eh * (1.35 if cold else 1.6)), 64, -1 if expr == "smile" else (9 if cold else 3), (92, 96, 100), th=8, arch=2 if cold else 4, side=k)
+        b.brow((cx + k * hw * 0.42, ey - eh * (1.35 if cold else 1.6)), 64, -1 if expr == "smile" else (9 if cold else 3), (66, 68, 70), th=10, arch=2 if cold else 4, side=k)
+        b.taper(bez((cx + k * hw * 0.2, ey + eh * 0.9), (cx + k * hw * 0.34, ey + eh * 1.4), (cx + k * hw * 0.52, ey + eh * 1.4), (cx + k * hw * 0.64, ey + eh * 1.0), 8), 3, 1.5, (84, 86, 88, 180))
     b.nose((cx, y0 + HH * 0.70), 56, (176, 178, 176), (56, 58, 60))
     # cheekbone and jaw lines: a long lean face
     for k in (-1, 1):
@@ -729,6 +725,134 @@ def hester(expr="neutral"):
     return b.render({"who": "hester", "expr": expr})
 
 
+def abena(expr="neutral"):
+    """Abena, who runs the noodle barge (round 5, spec iter_05 P5 item 6): a broad, warm woman in an orange apron
+    over a dark blouse, a headwrap with a knot, flour on her hands; worried = brows up in the middle, mouth down,
+    one floury hand raised to the apron bib."""
+    b = Bust("L"); cx, y0, HH, hw = 400, 214, 306, 130
+    skin = (76, 56, 46); wrapc = (58, 74, 92); apron = (176, 94, 42)
+    worried = expr == "worried"
+    b.shape("neck", [(cx - 54, y0 + HH * 0.7), (cx + 54, y0 + HH * 0.7), (cx + 60, y0 + HH * 1.1), (cx - 60, y0 + HH * 1.1)], (56, 40, 34))
+    y_nb = y0 + HH * 1.05
+    b.shape("coat", b.torso(cx, y_nb, 330, slope=72, neck_w=66, drop=10), (34, 32, 40))        # broad, rounded shoulders
+    # the apron: bib on the chest, straps over the shoulders, skirt to the bottom edge
+    bib = [(cx - 112, y_nb + 104), (cx + 112, y_nb + 104), (cx + 128, y_nb + 250), (cx + 214, y_nb + 262), (cx + 236, H + 2),
+           (cx - 236, H + 2), (cx - 214, y_nb + 262), (cx - 128, y_nb + 250)]
+    b.shape("apron", bib, apron)
+    for k in (-1, 1):
+        b.shape("apron", [(cx + k * 112, y_nb + 104), (cx + k * 84, y_nb + 104), (cx + k * 120, y_nb + 20), (cx + k * 150, y_nb + 26)], apron)
+    b.shape("face", b.skull(cx, y0, HH, hw, jaw=0.86, chin=0.34, cheek=1.04), skin)
+    # the headwrap: a high rounded crown of cloth from the brow up, the knot on the lamp side, two short tails
+    wrap = path((cx, y0 + HH * 0.20), ((cx + hw * 0.6, y0 + HH * 0.17), (cx + hw * 1.02, y0 + HH * 0.24), (cx + hw * 1.08, y0 + HH * 0.36)),
+                ((cx + hw * 1.22, y0 + HH * 0.10), (cx + hw * 0.96, y0 - HH * 0.26), (cx + hw * 0.20, y0 - HH * 0.30)),
+                ((cx - hw * 0.4, y0 - HH * 0.32), (cx - hw * 1.10, y0 - HH * 0.18), (cx - hw * 1.18, y0 + HH * 0.10)),
+                ((cx - hw * 1.12, y0 + HH * 0.30), (cx - hw * 1.04, y0 + HH * 0.30), (cx - hw * 1.0, y0 + HH * 0.34)),
+                ((cx - hw * 0.8, y0 + HH * 0.22), (cx - hw * 0.4, y0 + HH * 0.18), (cx, y0 + HH * 0.20)))
+    b.shape("wrap", wrap, wrapc)
+    b.ellipse("wrap", (cx - hw * 0.62, y0 - HH * 0.20), 44, 34)
+    for dx, dy in ((-hw * 0.96, -HH * 0.30), (-hw * 0.30, -HH * 0.36)):
+        b.shape("wrap", [(cx - hw * 0.62, y0 - HH * 0.22), (cx - hw * 0.62 + dx * 0.4, y0 - HH * 0.2 + dy * 0.6),
+                         (cx + dx, y0 + dy), (cx - hw * 0.5, y0 - HH * 0.14)])
+    for i in range(4):                                       # folds of the cloth
+        y = y0 - HH * 0.18 + i * HH * 0.09
+        b.taper(bez((cx - hw * 0.9 + i * 6, y + 10), (cx - hw * 0.3, y - 14), (cx + hw * 0.4, y - 10), (cx + hw * 0.98, y + 18), 12), 4, 2, (34, 44, 58, 230))
+    for k in (-1, 1):                                        # small brass earrings
+        b.dot((cx + k * hw * 1.0, y0 + HH * 0.64), 7, BRASS + (255,))
+    # apron strings and pocket
+    b.line([(cx - 90, y_nb + 330), (cx + 90, y_nb + 330)], 3, (130, 66, 28, 255))
+    for k in (-1, 1):
+        b.line([(cx + k * 128, y_nb + 250), (cx + k * 212, y_nb + 262)], 3, (130, 66, 28, 255))
+    # hands: floury, the right one resting on the bib; worried = raised to the strap
+    hy = y_nb + (150 if worried else 236)
+    hx = cx + (40 if worried else 10)
+    ex, ey_ = cx + 236, y_nb + (250 if worried else 300)      # the elbow, at the side of the body
+    b.shape("skinarm", [(ex - 8, ey_ - 34), (hx + 30, hy - 22), (hx + 34, hy + 26), (ex + 6, ey_ + 30)], (66, 48, 40))   # bare forearm, sleeve rolled up
+    b.shape("cuff", [(ex - 14, ey_ - 46), (ex + 30, ey_ - 40), (ex + 34, ey_ + 40), (ex - 6, ey_ + 42)], (52, 50, 60))
+    b.line([(ex - 14, ey_ - 46), (ex - 6, ey_ + 42)], 3, (90, 88, 98, 255))
+    fingers = [(hx - 54, hy - 20), (hx - 10, hy - 30), (hx + 36, hy - 22), (hx + 40, hy + 24), (hx - 6, hy + 30), (hx - 52, hy + 20), (hx - 62, hy)]
+    b.shape("skinhand", fingers, skin)
+    for i in range(3):                                       # the fingers' gaps, lying flat on the bib
+        b.line([(hx - 60, hy - 8 + i * 12), (hx - 26, hy - 9 + i * 12)], 2, (44, 32, 26, 255))
+    rnd = random.Random(5 if worried else 4)
+    for _ in range(26):                                      # flour on the hand and a dusting on the apron
+        x = hx + rnd.uniform(-60, 34); y = hy + rnd.uniform(-26, 26)
+        b.dot((x, y), rnd.uniform(1.5, 4), (236, 230, 214, rnd.randint(110, 200)))
+    for _ in range(18):
+        x = cx + rnd.uniform(-150, 150); y = y_nb + rnd.uniform(140, 320)
+        b.dot((x, y), rnd.uniform(1.5, 3.5), (236, 230, 214, rnd.randint(60, 120)))
+    # face: warm dark eyes, full brows; worried = inner ends up, mouth turned down, a crease between the brows
+    ey = y0 + HH * 0.53; ew, eh = 52, 22
+    for k in (-1, 1):
+        b.eye((cx + k * hw * 0.40, ey), ew, eh, (92, 60, 40), (176, 164, 150), open_=0.95 if worried else 0.78, side=k, look=-0.15 if worried else 0.0)
+        b.brow((cx + k * hw * 0.40, ey - eh * (1.95 if worried else 1.7)), 66, -10 if worried else 2, (24, 18, 16), th=11, arch=4 if worried else 8, side=k)
+        b.taper(bez((cx + k * hw * 0.52, y0 + HH * 0.70), (cx + k * hw * 0.62, y0 + HH * 0.74), (cx + k * hw * 0.62, y0 + HH * 0.80), (cx + k * hw * 0.56, y0 + HH * 0.84), 8), 3, 1, (50, 36, 30, 180))
+    if worried:
+        for dx in (-6, 6):
+            b.taper([(cx + dx, ey - eh * 2.1), (cx + dx * 0.6, ey - eh * 1.3)], 3, 1.5, (46, 34, 28, 220))
+    b.nose((cx, y0 + HH * 0.71), 46, (122, 96, 80), (36, 26, 22))
+    if worried:
+        b.mouth((cx, y0 + HH * 0.86), 46, -9, (36, 20, 20), lip=(120, 80, 72), th=4)
+    else:
+        b.mouth((cx, y0 + HH * 0.85), 56, 9, (36, 20, 20), lip=(126, 84, 74), th=5)
+    return b.render({"who": "abena", "expr": expr})
+
+
+def linus(expr="neutral"):
+    """Linus, who writes the Gazette's column (round 5, spec iter_05 P5 item 6): a thin young man in a brown coat,
+    untidy hair, a pencil behind the ear, a notebook held at the chest; keen = wide eyes, brows up, an open grin."""
+    b = Bust("L"); cx, y0, HH, hw = 404, 188, 318, 112
+    skin = (90, 76, 66); hair = (40, 30, 24); coat = (62, 44, 30)
+    keen = expr == "keen"
+    back = path((cx, y0 - 22), ((cx + hw * 0.8, y0 - 26), (cx + hw * 1.18, y0 + HH * 0.12), (cx + hw * 1.10, y0 + HH * 0.48)),
+                ((cx + hw * 0.9, y0 + HH * 0.56), (cx + hw * 0.6, y0 + HH * 0.5), (cx, y0 + HH * 0.48)))
+    b.shape("hairback", mirror(back, cx), hair)
+    b.shape("neck", [(cx - 36, y0 + HH * 0.72), (cx + 36, y0 + HH * 0.72), (cx + 40, y0 + HH * 1.1), (cx - 40, y0 + HH * 1.1)], (64, 52, 46))
+    y_nb = y0 + HH * 1.07
+    b.shape("coat", b.torso(cx, y_nb, 270, slope=58, neck_w=44, drop=0, swL=262, slopeL=64, shift=-8), coat)   # narrow, a little stooped
+    b.poly([(cx - 30, y_nb - 4), (cx + 30, y_nb - 4), (cx + 14, y_nb + 70), (cx - 14, y_nb + 70)], (178, 172, 160, 255))   # shirt
+    b.poly([(cx - 8, y_nb + 4), (cx + 8, y_nb + 4), (cx + 4, y_nb + 72), (cx - 4, y_nb + 72)], (30, 34, 40, 255))       # a thin tie
+    for k in (-1, 1):                                        # wide lapels
+        b.shape("collar", [(cx + k * 30, y_nb - 6), (cx + k * 74, y_nb + 10), (cx + k * 120, y_nb + 120), (cx + k * 30, y_nb + 230), (cx + k * 16, y_nb + 90)], (48, 34, 24))
+    b.shape("face", b.skull(cx, y0, HH, hw, jaw=0.72, chin=0.24, cheek=0.98), skin)
+    # untidy fringe: points falling different ways
+    fr = [(cx - hw * 1.08, y0 + HH * 0.36), (cx - hw * 1.14, y0 + HH * 0.06), (cx - hw * 0.6, y0 - HH * 0.10), (cx + hw * 0.2, y0 - HH * 0.11),
+          (cx + hw * 0.9, y0 - HH * 0.04), (cx + hw * 1.12, y0 + HH * 0.16), (cx + hw * 1.08, y0 + HH * 0.38),
+          (cx + hw * 0.92, y0 + HH * 0.22), (cx + hw * 0.76, y0 + HH * 0.30), (cx + hw * 0.56, y0 + HH * 0.18), (cx + hw * 0.30, y0 + HH * 0.27),
+          (cx + hw * 0.10, y0 + HH * 0.16), (cx - hw * 0.16, y0 + HH * 0.28), (cx - hw * 0.40, y0 + HH * 0.17), (cx - hw * 0.66, y0 + HH * 0.29),
+          (cx - hw * 0.86, y0 + HH * 0.20)]
+    b.shape("hair", fr, hair)
+    hair_strands(b, [bez((cx + x, y0 - 14), (cx + x + 14, y0 + 6), (cx + x + 20, y0 + 30), (cx + x + 18, y0 + 52), 8) for x in (-70, -30, 10, 50)], (66, 50, 38), 4)
+    # the pencil behind the right ear (image right), its point toward the back
+    px, py = cx + hw * 1.0, y0 + HH * 0.42
+    b.taper([(px - 30, py + 30), (px + 66, py - 34)], 11, 11, (176, 140, 60, 255))
+    b.taper([(px + 66, py - 34), (px + 84, py - 46)], 9, 1, (120, 96, 70, 255))
+    b.taper([(px - 34, py + 33), (px - 26, py + 27)], 11, 11, (150, 80, 70, 255))
+    b.ellipse("skinear", (cx + hw * 1.0, y0 + HH * 0.55), 16, 30, (82, 68, 58))
+    # the notebook held flat to the chest with the left hand
+    nx, ny = cx - 36, y_nb + 150
+    b.shape("book", [(nx - 104, ny), (nx + 70, ny - 16), (nx + 82, ny + 200), (nx - 92, ny + 216)], (150, 140, 116))
+    b.shape("bookcover", [(nx - 104, ny), (nx - 92, ny + 216), (nx - 80, ny + 216), (nx - 92, ny - 1)], (30, 40, 34))
+    for i in range(6):
+        y = ny + 30 + i * 26
+        b.line([(nx - 76, y - i * 0.0), (nx + 64, y - 13)], 2, (96, 92, 84, 255))
+    b.shape("skinhand", [(nx + 50, ny + 60), (nx + 106, ny + 52), (nx + 116, ny + 112), (nx + 90, ny + 140), (nx + 52, ny + 132)], skin)
+    for i in range(3):
+        b.line([(nx + 56, ny + 78 + i * 18), (nx + 104, ny + 72 + i * 18)], 2, (60, 48, 42, 255))
+    # face: bright eyes; keen = wide, brows up, open grin
+    ey = y0 + HH * 0.53; ew, eh = 50, 20
+    for k in (-1, 1):
+        b.eye((cx + k * hw * 0.42, ey), ew, eh, (110, 128, 104), (176, 172, 160), open_=1.1 if keen else 0.82, side=k, look=0.2 if keen else 0.0)
+        b.brow((cx + k * hw * 0.42, ey - eh * (2.1 if keen else 1.6)), 56, -4 if keen else 1, hair, th=9, arch=9 if keen else 5, side=k)
+    b.nose((cx + 4, y0 + HH * 0.71), 52, (140, 120, 104), (40, 32, 28))
+    if keen:
+        b.mouth((cx + 4, y0 + HH * 0.85), 54, 10, (34, 20, 22), lip=(140, 104, 94), open_=11, teeth=(220, 214, 200))
+    else:
+        b.mouth((cx + 4, y0 + HH * 0.85), 42, 3, (34, 20, 22), th=4)
+    for x, y in ((-30, 0.62), (-22, 0.66), (28, 0.63), (36, 0.67), (-4, 0.64)):   # freckles
+        b.dot((cx + x * 1.4, y0 + HH * y), 2.2, (60, 46, 38, 160))
+    return b.render({"who": "linus", "expr": expr})
+
+
 BUSTS = {
     "ione": lambda: ione("neutral"), "ione_hungry": lambda: ione("hungry"),
     "tamsin": lambda: tamsin("neutral"), "tamsin_grin": lambda: tamsin("grin"),
@@ -741,10 +865,13 @@ BUSTS = {
     "ione_soft": lambda: ione("soft"), "ione_after": lambda: ione("after"),
     "tamsin_tired": lambda: tamsin("tired"), "tamsin_reckon": lambda: tamsin("reckon"),
     "crane_cold": lambda: crane("cold"), "wren_sad": lambda: wren("sad"),
+    # round 5 (spec iter_05 Package 5 item 6)
+    "abena": lambda: abena("neutral"), "abena_worried": lambda: abena("worried"),
+    "linus": lambda: linus("neutral"), "linus_keen": lambda: linus("keen"),
 }
 
 
-def sheet(names):
+def sheet(names, out="sheet4_busts.jpg"):
     tiles = []
     for n in names:
         im = Image.open(os.path.join(OUT, n + ".png"))
@@ -755,7 +882,7 @@ def sheet(names):
     sh = Image.new("RGB", (cols * 400, rows * 450), (0, 0, 0))
     for i, t in enumerate(tiles):
         sh.paste(t, ((i % cols) * 400, (i // cols) * 450))
-    p = os.path.join(ROOT, "art_src", "sheet4_busts.jpg"); sh.save(p, quality=86)
+    p = os.path.join(ROOT, "art_src", out); sh.save(p, quality=86)
     print("sheet", p)
 
 
@@ -766,4 +893,5 @@ if __name__ == "__main__":
         im, info = BUSTS[n]()
         im.save(os.path.join(OUT, n + ".png"), pnginfo=info, optimize=True)
         print(n, im.size, os.path.getsize(os.path.join(OUT, n + ".png")) // 1024, "KB")
-    sheet(list(BUSTS) if not sys.argv[1:] else names)
+    # a partial run (named busts) writes its own sheet, so it never overwrites the round-4 sheet of all busts
+    sheet(list(BUSTS), "sheet4_busts.jpg") if not sys.argv[1:] else sheet(names, "sheet5_busts.jpg")
