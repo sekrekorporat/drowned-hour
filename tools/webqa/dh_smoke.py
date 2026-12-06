@@ -98,8 +98,10 @@ class Game(object):
         quick = lambda t: t[2] > 600
         if self.find("Prefs", quick, s):
             self.click_text("Prefs", quick)
-        else:
+        elif self.find("Menu", quick, s):
             self.click_text("Menu", quick)
+        else:
+            self.pg.keyboard.press("Escape")   # no quick menu on screen (desktop): the game-menu key
         return self.wait(lambda s: any(self.has(s, m) for m in GAME_MENUS), 30, "a game menu")
 
     def nav(self, name):
