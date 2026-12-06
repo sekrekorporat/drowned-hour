@@ -1,0 +1,13 @@
+# THE DROWNED HOUR smoke play (tools/webqa/dh_smoke.py on https://sekrekorporat.github.io/drowned-hour/, 2026-12-07 01:25), real clicks/taps
+title                      844x390   PASS 33s
+start                      844x390   PASS 4s
+a choice                   844x390   FAIL timeout 600s advancing to the first choice (screens now: ['say'])
+save                       844x390   SKIP (an earlier step failed)
+load                       844x390   SKIP (an earlier step failed)
+rollback                   844x390   SKIP (an earlier step failed)
+bad end                    844x390   SKIP (an earlier step failed)
+try again                  844x390   SKIP (an earlier step failed)
+lost & found open+close    844x390   SKIP (an earlier step failed)
+music room open+close      844x390   SKIP (an earlier step failed)
+credits open+close         844x390   SKIP (an earlier step failed)
+quit to title              844x390   SKIP (an earlier step failed)
