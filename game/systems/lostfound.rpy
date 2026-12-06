@@ -127,8 +127,8 @@ init python:
 screen music_room():
     tag menu
     ## Round 3 (QA 02 S3): leaving the Music Room stops the 3 fight stems; on the title the title music comes back.
-    on "hide" action [Function(fight_stop, 0.3), If(main_menu, Play("music", config.main_menu_music, fadein=1.0, if_changed=True))]
-    on "replaced" action [Function(fight_stop, 0.3), If(main_menu, Play("music", config.main_menu_music, fadein=1.0, if_changed=True))]
+    on "hide" action [Function(fight_stop, 0), If(main_menu, Play("music", config.main_menu_music, fadein=1.0, if_changed=True))]
+    on "replaced" action [Function(fight_stop, 0), If(main_menu, Play("music", config.main_menu_music, fadein=1.0, if_changed=True))]
     use game_menu(_("Music Room"), scroll="viewport"):
         vbox:
             spacing 8
