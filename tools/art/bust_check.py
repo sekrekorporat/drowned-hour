@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acceptance check for the round-3 busts (spec iter_03 Package 5): THE DROWNED HOUR, SIDE A 03.
+"""Acceptance check for the busts (spec iter_03 Package 5, extended in iter_04 Package 5): THE DROWNED HOUR.
 
 Per bust (game/images/bust/*.png):
   - size 800x900, file <= 1 MB
@@ -10,7 +10,8 @@ Per bust (game/images/bust/*.png):
   - separate face marks >= 5 (2 eyes, 2 brows, 1 mouth; a nose may add more): connected shapes of pixels that differ
     from their surroundings by >= 22 levels of luminance, inside the face box (between the fringe/brim and the chin),
     each >= 25 px.
-Across the 4 leads' neutral busts (ione, tamsin, crane, ruth): pairwise alpha-mask IoU < 0.80.
+  - round 4: bottom row fully transparent (the lowest 100 px fade to alpha 0).
+Across the 6 neutral busts (ione, tamsin, crane, ruth, pell, hester): pairwise alpha-mask IoU < 0.80.
 Exit 1 on any failure.
 """
 import itertools, os, sys
@@ -19,8 +20,10 @@ from PIL import Image, ImageFilter
 from scipy import ndimage
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "images", "bust")
-NAMES = ["ione", "ione_hungry", "tamsin", "tamsin_grin", "crane", "crane_smile", "ruth", "ruth_stern", "wren", "wren_delight"]
-LEADS = ["ione", "tamsin", "crane", "ruth"]
+NAMES = ["ione", "ione_hungry", "ione_soft", "ione_after", "tamsin", "tamsin_grin", "tamsin_tired", "tamsin_reckon",
+         "crane", "crane_smile", "crane_cold", "ruth", "ruth_stern", "wren", "wren_delight", "wren_sad",
+         "pell", "pell_stern", "hester", "hester_smile"]
+LEADS = ["ione", "tamsin", "crane", "ruth", "pell", "hester"]
 
 
 def lum(a):
@@ -55,10 +58,11 @@ def main():
         lab, k = ndimage.label(box)
         sizes = ndimage.sum(box, lab, range(1, k + 1))
         marks = int((sizes >= 25).sum())
-        ok = im.size == (800, 900) and kb <= 1024 and hh >= 300 and abs(chin_px - chin) <= 10 and marks >= 5
+        bottom = int(a[-1, :, 3].max())                              # round 4: the bottom row must be alpha 0
+        ok = im.size == (800, 900) and kb <= 1024 and hh >= 300 and abs(chin_px - chin) <= 10 and marks >= 5 and bottom == 0
         bad += not ok
         print(f"{'OK  ' if ok else 'FAIL'} {n:13s} size {im.size[0]}x{im.size[1]}  {kb:5.0f} KB  head {hh} px "
-              f"(crown {crown}, chin {chin}, chin from pixels {chin_px})  face marks {marks}")
+              f"(crown {crown}, chin {chin}, chin from pixels {chin_px})  face marks {marks}  bottom alpha {bottom}")
     masks = {n: np.asarray(Image.open(os.path.join(D, n + ".png")).getchannel("A")) > 128 for n in LEADS}
     for x, y in itertools.combinations(LEADS, 2):
         iou = (masks[x] & masks[y]).sum() / (masks[x] | masks[y]).sum()

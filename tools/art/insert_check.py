@@ -1,7 +1,7 @@
 """Checks for round-3 inserts and backgrounds (spec iter_03 Package 5).
 
 inserts: 1280x720, JPEG, opaque, <= 300 KB, subject box (art_src/inserts_subject.json) >= 40 % of the frame height.
-backgrounds: <name>.jpg 1280x720 and <name>_wide.jpg 1440x810, mean luminance 18-60, <= 1 MB.
+backgrounds: <name>.jpg 1280x720 and <name>_wide.jpg 1440x810, mean luminance 18-60 (round 4: per-room ranges), <= 1 MB.
 
   python3 tools/art/insert_check.py
 """
@@ -11,8 +11,11 @@ from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 INS = ["bite", "loaf", "tiller", "almanac_page", "sp2_eyes_streak", "sp2_barb_wrist", "sp1_crane_close",
-       "coin_palm", "watch_stopped", "bell_rope", "cuff_marks", "punch", "lance_barb", "noodle_bowl", "gazette"]
-BGS = ["bakery", "arcades", "old_bridge"]
+       "coin_palm", "watch_stopped", "bell_rope", "cuff_marks", "punch", "lance_barb", "noodle_bowl", "gazette",
+       "ione_kneel", "map_pins", "rsvp_card", "bell_falling", "white_strand", "guest_book", "gala_gloves"]   # + round 4
+BGS = ["bakery", "arcades", "old_bridge", "barge_cabin", "bell_stair", "exchange_hall"]
+# luminance range per background (spec iter_04 P5 item 3); default 18-60
+RANGE = {"barge_cabin": (25, 50), "bell_stair": (18, 60), "exchange_hall": (40, 90)}
 bad = 0
 subj = json.load(open(os.path.join(ROOT, "art_src", "inserts_subject.json")))
 for n in INS:
@@ -32,8 +35,9 @@ for n in BGS:
         im = Image.open(p); kb = os.path.getsize(p) / 1024
         a = np.asarray(im.convert("RGB")).astype(np.float32)
         lum = float((0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]).mean())
-        ok = im.size == size and 18 <= lum <= 60 and kb <= 1024
+        lo, hi = RANGE.get(n, (18, 60))
+        ok = im.size == size and lo <= lum <= hi and kb <= 1024
         bad += not ok
-        print(f"{n + suf:16s} {im.size[0]}x{im.size[1]} {kb:5.0f} KB  mean lum {lum:4.1f}  {'OK' if ok else 'FAIL'}")
+        print(f"{n + suf:16s} {im.size[0]}x{im.size[1]} {kb:5.0f} KB  mean lum {lum:4.1f} ({lo}-{hi})  {'OK' if ok else 'FAIL'}")
 print("ALL OK" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)

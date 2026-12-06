@@ -28,6 +28,9 @@ WARM = (238, 178, 90)                     # #eeb25a
 COOL = (90, 150, 170)                     # #5a96aa
 BRASS = (201, 160, 84)
 INK = (8, 10, 13)
+FADE = 100                                # bottom fade height (round 4)
+RECKON = (127, 224, 160)                  # #7fe0a0, reckoning light
+VIOLET = (138, 92, 186)                   # the Exchange's accent (Hester)
 
 
 # ------------------------------------------------------------------ curves
@@ -269,6 +272,11 @@ class Bust:
         fx = np.array(self.fx); fx[..., 3] = (fx[..., 3] * M).astype(np.uint8)
         im.alpha_composite(Image.fromarray(fx, "RGBA"))
         im = im.resize((W, H), Image.LANCZOS)
+        # round 4 (spec iter_04 P5 item 1): the lowest FADE px fade linearly to alpha 0 (no hard cut on choice screens)
+        a = np.asarray(im).copy(); ramp = np.ones(H, np.float32)
+        ramp[H - FADE:] = np.linspace(1.0, 0.0, FADE)
+        a[..., 3] = (a[..., 3].astype(np.float32) * ramp[:, None]).round().astype(np.uint8)
+        im = Image.fromarray(a, "RGBA")
         h = self.head
         info = PngImagePlugin.PngInfo()
         info.add_text("dh_head", f"{h['y0']:.0f},{h['y0'] + h['HH']:.0f},{h['cx']:.0f}")
@@ -285,7 +293,7 @@ def hair_strands(b, pts_list, col, w=4):
 
 def ione(expr="neutral"):
     b = Bust("L"); cx, y0, HH, hw = 392, 112, 336, 124
-    hair = (11, 15, 24); face = (58, 64, 78); s = 1
+    hair = (11, 15, 24); face = (86, 74, 80) if expr == "after" else (58, 64, 78); s = 1
     # the lance shaft behind her far shoulder (her staff in the idle sprite)
     b.stroke("lance", [(cx + 330, H + 20), (cx + 232, -20)], 17, BODY)
     b.shape("lance", [(cx + 236, 0), (cx + 222, 0), (cx + 226, 36), (cx + 240, 36)], BODY)
@@ -325,14 +333,25 @@ def ione(expr="neutral"):
     b.poly([(cx - 20, y_nb + 82), (cx + 20, y_nb + 82), (cx + 14, y_nb + 104), (cx - 14, y_nb + 104)], BRASS + (255,))
     # face: Unclocked ember eyes
     ey = y0 + HH * 0.52; ew, eh = 60, 25
-    hungry = expr == "hungry"
+    hungry = expr == "hungry"; soft = expr == "soft"; after = expr == "after"
     iris = (255, 128, 64) if hungry else (214, 96, 58)
     for k in (-1, 1):
-        b.eye((cx + k * hw * 0.42, ey), ew, eh, iris, (112, 104, 104), open_=1.05 if hungry else 0.92, side=k,
-              glow=(255, 110, 50) if hungry else None, iris_r=eh * (0.60 if hungry else 0.64))
-        b.brow((cx + k * hw * 0.42, ey - eh * 1.45), 66, 9 if hungry else 2, (10, 12, 18), th=11, arch=5 if hungry else 7, side=k)
-    b.nose((cx, y0 + HH * 0.70), 50, (120, 118, 126), (24, 26, 34))
-    if hungry:
+        b.eye((cx + k * hw * 0.42, ey), ew, eh, iris, (126, 112, 110) if after else (112, 104, 104),
+              open_=1.05 if hungry else (0.74 if soft else (0.85 if after else 0.92)), low=0.3 if soft else (0.15 if after else 0.0),
+              side=k, look=-0.2 if soft else 0.0, glow=(255, 110, 50) if hungry else None, iris_r=eh * (0.60 if hungry else 0.64))
+        b.brow((cx + k * hw * 0.42, ey - eh * (1.6 if soft else 1.45)), 66, 9 if hungry else (-5 if soft else (-2 if after else 2)),
+               (10, 12, 18), th=11, arch=5 if hungry else 7, side=k)
+    b.nose((cx, y0 + HH * 0.70), 50, (140, 128, 132) if after else (120, 118, 126), (24, 26, 34))
+    if after:                                              # colour back in the face: a flush across the cheeks
+        fl = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
+        for k in (-1, 1):
+            x, y = cx + k * hw * 0.52, y0 + HH * 0.70
+            fd.ellipse([(x - 40) * S, (y - 20) * S, (x + 40) * S, (y + 20) * S], fill=(168, 96, 100, 60))
+        b.fx.alpha_composite(fl.filter(ImageFilter.GaussianBlur(14 * S)))
+        b.mouth((cx, y0 + HH * 0.82), 50, 3, (70, 16, 26), lip=(150, 40, 56), th=6)
+    elif soft:
+        b.mouth((cx, y0 + HH * 0.82), 46, 4, (30, 20, 26), lip=(134, 110, 118), th=5, skew=1)
+    elif hungry:
         b.mouth((cx, y0 + HH * 0.815), 58, 3, (26, 14, 18), lip=(150, 110, 116), open_=13, teeth=(226, 220, 210), fangs=(244, 240, 232))
     else:
         b.mouth((cx, y0 + HH * 0.82), 48, 1, (24, 18, 24), lip=(130, 110, 118), th=5)
@@ -387,14 +406,24 @@ def tamsin(expr="neutral"):
     b.line(bez((cx + 130, y_nb + 90), (cx + 160, y_nb + 160), (cx + 150, y_nb + 250), (cx + 160, H), 10), 3, DETAIL + (255,), "det")
     # face
     ey = y0 + HH * 0.53; ew, eh = 58, 24
+    tired = expr == "tired"; reckon = expr == "reckon"
     for k in (-1, 1):
-        b.eye((cx + k * hw * 0.42, ey), ew, eh, (186, 132, 78), (150, 140, 128), open_=0.95, low=0.45 if grin else 0.0, side=k, look=0.25)
-        b.brow((cx + k * hw * 0.42, ey - eh * (1.7 if grin else 1.45) - (6 if (grin and k > 0) else 0)), 68, -3 if grin else 1, (26, 18, 16), th=12, arch=9 if grin else 6, side=k)
+        b.eye((cx + k * hw * 0.42, ey), ew, eh, RECKON if reckon else (186, 132, 78), (150, 140, 128),
+              open_=0.58 if tired else (1.02 if reckon else 0.95), low=0.45 if grin else 0.0, side=k, look=0.0 if reckon else 0.25,
+              glow=RECKON if reckon else None)
+        b.brow((cx + k * hw * 0.42, ey - eh * (1.7 if grin else 1.45) - (6 if (grin and k > 0) else 0)), 68,
+               -3 if grin else (-6 if tired else (7 if reckon else 1)), (26, 18, 16), th=12, arch=9 if grin else 6, side=k)
+        if tired:                                          # shadows under the eyes
+            b.taper(bez((cx + k * hw * 0.22, ey + eh * 0.9), (cx + k * hw * 0.35, ey + eh * 1.3), (cx + k * hw * 0.5, ey + eh * 1.3), (cx + k * hw * 0.62, ey + eh * 0.95), 8), 4, 1.5, (44, 32, 34, 170))
     b.nose((cx, y0 + HH * 0.71), 48, (150, 122, 104), (34, 24, 22))
     if grin:
         b.mouth((cx + 4, y0 + HH * 0.815), 92, 13, (36, 18, 18), lip=(160, 112, 100), open_=18, teeth=(232, 224, 208), skew=4)
         for k in (-1, 1):
             b.taper(bez((cx + k * 64, y0 + HH * 0.76), (cx + k * 72, y0 + HH * 0.79), (cx + k * 72, y0 + HH * 0.83), (cx + k * 66, y0 + HH * 0.86), 8), 3, 1, (44, 30, 28, 200))
+    elif tired:
+        b.mouth((cx, y0 + HH * 0.825), 48, -3, (40, 24, 24), lip=(140, 108, 98), skew=1)
+    elif reckon:
+        b.mouth((cx, y0 + HH * 0.82), 40, 0, (40, 24, 24), lip=(150, 112, 100), open_=6)
     else:
         b.mouth((cx, y0 + HH * 0.82), 52, 1, (40, 24, 24), lip=(150, 112, 100), skew=2)
     # freckles across the nose (detail, not an accent)
@@ -454,8 +483,10 @@ def crane(expr="neutral"):
     # under the brim: pale glints for eyes, the brows as lighter strokes
     ey = y0 + HH * 0.5; ew, eh = 54, 20
     for k in (-1, 1):
-        b.eye((cx + k * hw * 0.42, ey), ew, eh, (196, 206, 214), (64, 68, 72), lid=(10, 11, 13), open_=0.8, side=k, iris_r=eh * 0.5)
-        b.brow((cx + k * hw * 0.42, ey - eh * 1.6), 64, -1 if expr == "smile" else 3, (92, 96, 100), th=8, arch=4, side=k)
+        cold = expr == "cold"
+        b.eye((cx + k * hw * 0.42, ey), ew, eh, (220, 232, 240) if cold else (196, 206, 214), (64, 68, 72), lid=(10, 11, 13),
+              open_=0.55 if cold else 0.8, side=k, iris_r=eh * (0.42 if cold else 0.5))
+        b.brow((cx + k * hw * 0.42, ey - eh * (1.35 if cold else 1.6)), 64, -1 if expr == "smile" else (9 if cold else 3), (92, 96, 100), th=8, arch=2 if cold else 4, side=k)
     b.nose((cx, y0 + HH * 0.70), 56, (176, 178, 176), (56, 58, 60))
     # cheekbone and jaw lines: a long lean face
     for k in (-1, 1):
@@ -463,6 +494,8 @@ def crane(expr="neutral"):
     if expr == "smile":
         b.mouth((cx + 6, y0 + HH * 0.83), 64, 6, (46, 46, 48), lip=(170, 168, 162), th=4, skew=6)
         b.taper(bez((cx + 40, y0 + HH * 0.80), (cx + 46, y0 + HH * 0.82), (cx + 46, y0 + HH * 0.85), (cx + 42, y0 + HH * 0.87), 6), 2.5, 1, (70, 70, 72, 200))
+    elif expr == "cold":
+        b.mouth((cx, y0 + HH * 0.83), 62, -4, (30, 30, 32), lip=None, th=3)
     else:
         b.mouth((cx, y0 + HH * 0.83), 58, 1, (46, 46, 48), lip=(170, 168, 162), th=4)
     return b.render({"who": "crane", "expr": expr})
@@ -521,7 +554,7 @@ def ruth(expr="neutral"):
 def wren(expr="deadpan"):
     b = Bust("L"); cx, y0, HH, hw = 400, 176, 312, 120
     hair = (18, 24, 32); face = (78, 86, 96)
-    delight = expr == "delight"
+    delight = expr == "delight"; sad = expr == "sad"
     # damp hair to the shoulders, in wet points
     pts = [(cx, y0 - 18)]
     pts += bez((cx, y0 - 18), (cx + hw * 0.9, y0 - 20), (cx + hw * 1.26, y0 + HH * 0.2), (cx + hw * 1.28, y0 + HH * 0.55))
@@ -567,16 +600,133 @@ def wren(expr="deadpan"):
     pale = (196, 226, 244)
     ey = y0 + HH * 0.55; ew, eh = 62, 27
     for k in (-1, 1):
-        b.eye((cx + k * hw * 0.43, ey), ew, eh, pale, (120, 128, 136), lid=(12, 16, 22), open_=1.12 if delight else 0.52, low=0.25 if delight else 0.0, side=k, iris_r=eh * 0.58)
-        b.brow((cx + k * hw * 0.43, ey - eh * (1.75 if delight else 1.15)), 60, -5 if delight else 0, (16, 20, 28), th=9, arch=10 if delight else 2, side=k)
+        b.eye((cx + k * hw * 0.43, ey), ew, eh, pale, (120, 128, 136), lid=(12, 16, 22), open_=1.12 if delight else (0.8 if sad else 0.52),
+              low=0.25 if delight else 0.0, side=k, look=-0.3 if sad else 0.0, iris_r=eh * 0.58)
+        b.brow((cx + k * hw * 0.43, ey - eh * (1.75 if delight else (1.5 if sad else 1.15))), 60, -5 if delight else (-10 if sad else 0), (16, 20, 28), th=9, arch=10 if delight else (3 if sad else 2), side=k)
     b.nose((cx, y0 + HH * 0.72), 40, (150, 160, 170), (40, 46, 54))
     if delight:
         b.mouth((cx, y0 + HH * 0.825), 56, 11, (30, 20, 26), lip=(160, 150, 160), open_=12, teeth=(226, 228, 230))
         for k in (-1, 1):
             b.taper(bez((cx + k * hw * 0.32, y0 + HH * 0.70), (cx + k * hw * 0.42, y0 + HH * 0.70), (cx + k * hw * 0.52, y0 + HH * 0.69), (cx + k * hw * 0.58, y0 + HH * 0.67), 8), 3, 1, (60, 66, 76, 200))
+    elif sad:
+        b.mouth((cx, y0 + HH * 0.835), 38, -6, (34, 30, 38), lip=(150, 150, 160), th=4)
+        b.dot((cx - hw * 0.40, ey + eh * 1.3), 4, (196, 226, 244, 200), ry=7)          # one tear on the lamp side
     else:
         b.mouth((cx, y0 + HH * 0.835), 34, 0, (34, 30, 38), lip=(150, 150, 160), th=4)
     return b.render({"who": "wren", "expr": expr})
+
+
+def pell(expr="neutral"):
+    """Augustin Pell, Harbourmaster (54, looks 70): bare grey head, heavy grey moustache, black double-breasted
+    greatcoat with a stand collar, brass buttons, a brass watch chain across the chest (round 4)."""
+    b = Bust("L"); cx, y0, HH, hw = 400, 196, 322, 134
+    face = (82, 72, 66); grey = (150, 150, 146)
+    stern = expr == "stern"
+    # grey hair: thin on top, full at the sides and the back of the head (a broad, low silhouette)
+    back = path((cx, y0 + 6), ((cx + hw * 0.8, y0 + 4), (cx + hw * 1.14, y0 + HH * 0.22), (cx + hw * 1.12, y0 + HH * 0.52)),
+                ((cx + hw * 1.06, y0 + HH * 0.66), (cx + hw * 0.9, y0 + HH * 0.7), (cx + hw * 0.7, y0 + HH * 0.66)), (cx, y0 + HH * 0.6))
+    b.shape("hairback", mirror(back, cx), (104, 104, 100))
+    b.shape("neck", [(cx - 58, y0 + HH * 0.7), (cx + 58, y0 + HH * 0.7), (cx + 64, y0 + HH * 1.1), (cx - 64, y0 + HH * 1.1)], (56, 48, 44))
+    y_nb = y0 + HH * 1.04
+    coat = (9, 13, 18)
+    b.shape("coat", b.torso(cx, y_nb, 340, slope=64, neck_w=70, drop=0, swL=300, slopeL=82, shift=24), coat)   # old, sloped, a little turned
+    for k in (-1, 1):                                       # stand collar, open at the throat over a white stock
+        b.shape("collar", path((cx + k * 36, y_nb + 60), (cx + k * 74, y0 + HH * 0.84),
+                               ((cx + k * 110, y0 + HH * 0.82), (cx + k * 140, y0 + HH * 0.88), (cx + k * 150, y0 + HH * 0.96)),
+                               ((cx + k * 158, y_nb + 30), (cx + k * 140, y_nb + 70), (cx + k * 100, y_nb + 96))), (16, 22, 28))
+    b.poly([(cx - 34, y_nb - 4), (cx + 34, y_nb - 4), (cx + 22, y_nb + 60), (cx - 22, y_nb + 60)], (196, 192, 182, 255))
+    b.shape("face", b.skull(cx, y0, HH, hw, jaw=0.88, chin=0.36, cheek=1.02), face)
+    # side hair over the ears and a receding line on top
+    for k in (-1, 1):
+        b.shape("hair", path((cx + k * hw * 1.04, y0 + HH * 0.18), (cx + k * hw * 0.86, y0 + HH * 0.22),
+                             ((cx + k * hw * 0.9, y0 + HH * 0.36), (cx + k * hw * 0.92, y0 + HH * 0.48), (cx + k * hw * 0.98, y0 + HH * 0.58)),
+                             (cx + k * hw * 1.14, y0 + HH * 0.5)), (120, 120, 116))
+    hair_strands(b, [bez((cx + k * x, y0 + 6), (cx + k * (x + 10), y0 + 14), (cx + k * (x + 22), y0 + 30), (cx + k * (x + 30), y0 + 46), 8)
+                     for k in (-1, 1) for x in (20, 54, 86)], (130, 130, 126), 4)
+    # brass: two rows of buttons, a collar badge, the watch chain in a swag from a button to the pocket
+    for k in (-1, 1):
+        for i in range(4):
+            b.dot((cx + k * 70, y_nb + 120 + i * 78), 10, BRASS + (255,))
+            b.dot((cx + k * 70 - 3, y_nb + 117 + i * 78), 3.5, (250, 226, 160, 255))
+        b.line(bez((cx + k * 160, y_nb + 90), (cx + k * 180, y_nb + 200), (cx + k * 196, y_nb + 320), (cx + k * 210, H), 10), 3, (30, 40, 50, 255), "det")
+    b.dot((cx - 124, y_nb + 34), 9, BRASS + (255,))
+    chain = bez((cx + 70, y_nb + 198), (cx + 110, y_nb + 270), (cx + 180, y_nb + 280), (cx + 236, y_nb + 238), 30)
+    for i, (x, y) in enumerate(chain):
+        if i % 2 == 0: b.dot((x, y), 4, BRASS + (255,), ry=3)
+    b.dot((cx + 238, y_nb + 238), 7, BRASS + (255,))
+    # face: tired grey-blue eyes with bags, heavy grey brows, the moustache over the mouth
+    ey = y0 + HH * 0.52; ew, eh = 56, 21
+    for k in (-1, 1):
+        b.eye((cx + k * hw * 0.40, ey + (2 if stern else 0)), ew, eh, (128, 148, 160), (128, 120, 110), open_=0.62 if stern else 0.74, side=k)
+        b.brow((cx + k * hw * 0.40, ey - eh * (1.4 if stern else 1.7)), 80, 11 if stern else 3, grey, th=17, arch=3 if stern else 7, side=k)
+        b.taper(bez((cx + k * hw * 0.2, ey + eh * 0.9), (cx + k * hw * 0.34, ey + eh * 1.45), (cx + k * hw * 0.52, ey + eh * 1.45), (cx + k * hw * 0.64, ey + eh * 1.0), 8), 3.5, 1.5, (48, 40, 36, 190))
+        b.taper(bez((cx + k * 44, y0 + HH * 0.70), (cx + k * 60, y0 + HH * 0.76), (cx + k * 64, y0 + HH * 0.82), (cx + k * 60, y0 + HH * 0.88), 8), 3, 1, (50, 40, 36, 200))
+    if stern:
+        for dx in (-8, 8):
+            b.taper([(cx + dx, ey - eh * 1.75), (cx + dx * 0.7, ey - eh * 1.0)], 3, 1.5, (48, 40, 36, 220))
+    b.nose((cx, y0 + HH * 0.71), 54, (156, 134, 118), (40, 30, 26))
+    b.mouth((cx, y0 + HH * 0.855), 44, -5 if stern else -1, (34, 22, 20), th=4)
+    stache = path((cx, y0 + HH * 0.745), ((cx + 30, y0 + HH * 0.73), (cx + 62, y0 + HH * 0.75), (cx + 80, y0 + HH * 0.80)),
+                  ((cx + 88, y0 + HH * 0.84), (cx + 84, y0 + HH * 0.87), (cx + 74, y0 + HH * 0.865)),
+                  ((cx + 52, y0 + HH * 0.83), (cx + 26, y0 + HH * 0.835), (cx, y0 + HH * 0.83)))
+    b.poly(mirror(stache, cx), grey + (255,))
+    for k in (-1, 1):
+        for x in (14, 32, 50, 66):
+            b.taper([(cx + k * x, y0 + HH * 0.76), (cx + k * (x + 6), y0 + HH * 0.825)], 2, 1, (110, 110, 106, 255))
+    return b.render({"who": "pell", "expr": expr})
+
+
+def hester(expr="neutral"):
+    """Hester Vane, Master of the Rolls (round 4): hair up in a high knot, a high stand collar trimmed in violet,
+    pince-nez on a fine chain, a pen behind the ear. Her smile never reaches her eyes."""
+    b = Bust("R"); cx, y0, HH, hw = 404, 168, 316, 116
+    hair = (24, 20, 30); face = (88, 82, 92)
+    smile = expr == "smile"
+    # the knot on top and the hair swept back (a tall, narrow silhouette)
+    b.ellipse("hairback", (cx + 6, y0 - 34), 70, 52, hair)
+    back = path((cx, y0 - 10), ((cx + hw * 0.8, y0 - 12), (cx + hw * 1.12, y0 + HH * 0.18), (cx + hw * 1.1, y0 + HH * 0.46)),
+                ((cx + hw * 1.04, y0 + HH * 0.6), (cx + hw * 0.9, y0 + HH * 0.62), (cx + hw * 0.8, y0 + HH * 0.58)), (cx, y0 + HH * 0.5))
+    b.shape("hairback", mirror(back, cx), hair)
+    b.shape("neck", [(cx - 40, y0 + HH * 0.7), (cx + 40, y0 + HH * 0.7), (cx + 44, y0 + HH * 1.12), (cx - 44, y0 + HH * 1.12)], (60, 54, 64))
+    y_nb = y0 + HH * 1.12
+    gown = (16, 14, 24)
+    b.shape("coat", b.torso(cx, y_nb, 262, slope=84, neck_w=46, drop=30, swL=252, slopeL=94, shift=-10), gown)
+    # high collar up to the jaw, flared, violet edge
+    for k in (-1, 1):
+        b.shape("collar", path((cx + k * 6, y_nb + 50), (cx + k * 48, y0 + HH * 0.78),
+                               ((cx + k * 92, y0 + HH * 0.70), (cx + k * 140, y0 + HH * 0.70), (cx + k * 176, y0 + HH * 0.76)),
+                               ((cx + k * 186, y0 + HH * 0.96), (cx + k * 170, y_nb + 30), (cx + k * 120, y_nb + 70))), (26, 22, 36))
+        b.line(bez((cx + k * 112, y0 + HH * 0.705), (cx + k * 136, y0 + HH * 0.70), (cx + k * 160, y0 + HH * 0.72), (cx + k * 176, y0 + HH * 0.76), 10), 5, VIOLET + (255,), "fx")
+        b.line(bez((cx + k * 176, y0 + HH * 0.76), (cx + k * 186, y0 + HH * 0.96), (cx + k * 170, y_nb + 30), (cx + k * 120, y_nb + 70), 12), 5, VIOLET + (255,), "fx")
+    b.shape("face", b.skull(cx, y0, HH, hw, jaw=0.72, chin=0.22, cheek=0.96), face)
+    front = path((cx, y0 - 12), ((cx + hw * 0.7, y0 - 14), (cx + hw * 1.04, y0 + HH * 0.10), (cx + hw * 1.06, y0 + HH * 0.36)),
+                 (cx + hw * 0.92, y0 + HH * 0.30), ((cx + hw * 0.7, y0 + HH * 0.12), (cx + hw * 0.3, y0 + HH * 0.10), (cx, y0 + HH * 0.12)))
+    b.shape("hair", mirror(front, cx), hair)
+    hair_strands(b, [bez((cx + k * 6, y0 - 6), (cx + k * 40, y0 - 4), (cx + k * 80, y0 + 14), (cx + k * hw * 1.0, y0 + HH * 0.28), 12) for k in (-1, 1)], (52, 44, 62), 4)
+    # violet brooch at the throat, a row of small jet buttons, ruled seams
+    b.dot((cx, y_nb + 30), 15, VIOLET + (255,)); b.dot((cx - 4, y_nb + 25), 5, (210, 190, 240, 255))
+    for i in range(6):
+        b.dot((cx, y_nb + 90 + i * 44), 5, (40, 34, 52, 255), layer="det")
+    for k in (-1, 1):
+        b.line(bez((cx + k * 120, y_nb + 90), (cx + k * 140, y_nb + 200), (cx + k * 150, y_nb + 300), (cx + k * 160, H), 10), 3, (40, 34, 52, 255), "det")
+    # pen behind the near ear
+    b.poly([(cx - hw * 1.02, y0 + HH * 0.30), (cx - hw * 0.98, y0 + HH * 0.28), (cx - hw * 1.32, y0 + HH * 0.62), (cx - hw * 1.36, y0 + HH * 0.60)], (20, 18, 24, 255))
+    b.poly([(cx - hw * 1.32, y0 + HH * 0.62), (cx - hw * 1.36, y0 + HH * 0.60), (cx - hw * 1.40, y0 + HH * 0.68)], BRASS + (255,))
+    # eyes: level, unsmiling in both expressions; pince-nez over them
+    ey = y0 + HH * 0.53; ew, eh = 54, 21
+    for k in (-1, 1):
+        b.eye((cx + k * hw * 0.42, ey), ew, eh, (110, 92, 140), (130, 124, 134), open_=0.82, side=k, look=0.15)
+        b.brow((cx + k * hw * 0.42, ey - eh * 1.55), 62, 2, (22, 18, 28), th=8, arch=8, side=k)
+        b.dot((cx + k * hw * 0.42, ey + 2), 40, (200, 210, 230, 34), ry=30)
+        b.line([(cx + k * hw * 0.42 + 40 * math.cos(t / 20 * math.tau), ey + 2 + 30 * math.sin(t / 20 * math.tau)) for t in range(21)], 2.5, (196, 176, 120, 255), "fx")
+    b.line(bez((cx - hw * 0.42 + 40, ey - 4), (cx - 10, ey - 14), (cx + 10, ey - 14), (cx + hw * 0.42 - 40, ey - 4), 8), 2.5, (196, 176, 120, 255), "fx")
+    b.line(bez((cx + hw * 0.42 + 40, ey + 4), (cx + hw * 0.9, ey + 80), (cx + hw * 1.1, ey + 160), (cx + hw * 1.3, y_nb + 10), 20), 1.5, (196, 176, 120, 220), "fx")
+    b.nose((cx, y0 + HH * 0.70), 50, (150, 140, 150), (34, 28, 38))
+    if smile:
+        b.mouth((cx, y0 + HH * 0.815), 56, 7, (40, 22, 34), lip=(150, 96, 126), th=5)
+    else:
+        b.mouth((cx, y0 + HH * 0.82), 48, 0, (40, 22, 34), lip=(150, 96, 126), th=5)
+    return b.render({"who": "hester", "expr": expr})
 
 
 BUSTS = {
@@ -585,6 +735,12 @@ BUSTS = {
     "crane": lambda: crane("neutral"), "crane_smile": lambda: crane("smile"),
     "ruth": lambda: ruth("neutral"), "ruth_stern": lambda: ruth("stern"),
     "wren": lambda: wren("deadpan"), "wren_delight": lambda: wren("delight"),
+    # round 4 (spec iter_04 Package 5 item 5)
+    "pell": lambda: pell("neutral"), "pell_stern": lambda: pell("stern"),
+    "hester": lambda: hester("neutral"), "hester_smile": lambda: hester("smile"),
+    "ione_soft": lambda: ione("soft"), "ione_after": lambda: ione("after"),
+    "tamsin_tired": lambda: tamsin("tired"), "tamsin_reckon": lambda: tamsin("reckon"),
+    "crane_cold": lambda: crane("cold"), "wren_sad": lambda: wren("sad"),
 }
 
 
@@ -599,7 +755,7 @@ def sheet(names):
     sh = Image.new("RGB", (cols * 400, rows * 450), (0, 0, 0))
     for i, t in enumerate(tiles):
         sh.paste(t, ((i % cols) * 400, (i // cols) * 450))
-    p = os.path.join(ROOT, "art_src", "sheet3_bust.jpg"); sh.save(p, quality=86)
+    p = os.path.join(ROOT, "art_src", "sheet4_busts.jpg"); sh.save(p, quality=86)
     print("sheet", p)
 
 
