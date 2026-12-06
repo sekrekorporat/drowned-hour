@@ -159,3 +159,73 @@ label skit_BE07:
     play sound "audio/sfx/drawer.ogg"
     bal "{i}Mrp.{/i}"
     return
+
+## ---------------- Night 3 (round 4) ----------------
+label skit_BE08:
+    show bwren sad at wren_bounce
+    w "Name?"
+    sor "..."
+    w "That's what I thought. Sit down. No, the other chair; that one's for people who remember which chair is theirs."
+    "Ballast climbs onto my knee and stares into my face, very close, the way a cat checks whether a fish is fresh."
+    w "Every time you step into somebody's last hour, Mister Clerk, you pay for the door. One hour of yours, every time. You knew that. You did it five times anyway."
+    sor "There was a current. It wanted to show me."
+    w "Currents always want to show you. That's how they get you to the sea."
+    $ qa_mark("skit")
+    w "Here's the rule: step-ins cost memory. Count your hours like coppers, and when you get to the bottom of the jar, stop."
+    show bwren at wren_bounce
+    w "And here's a thing for free, because you won't remember it anyway. Some of those smooth places in you were there before your first step-in. Older ones. Somebody else's hand did those."
+    "She puts the claim ticket in my top pocket and pats it flat."
+    w "Write your name on it. In pencil. You'll want to check later."
+    bal "{i}Mrp.{/i}"
+    return
+
+label skit_BE09:
+    show bwren at wren_bounce
+    w "Oh, you told {i}Pell?{/i}"
+    sor "He asked. He's the Harbourmaster. He signs my wages."
+    w "He signs everybody's wages. That's what makes him so frightening. He loves this city the way a man loves a pocket watch: enough to lock it in a drawer so it never gets scratched."
+    "Wren takes a key out of her apron, a brass one, old, and turns it over in her fingers as if it were warm."
+    w "He's got a room at the top of the Clock Tower. One chair. One window. One lock, on the outside. He built it twelve years ago for somebody he couldn't save, and he's been waiting ever since for somebody he could."
+    sor "He said he wanted to keep me safe."
+    w "He does! That's the problem! Safe is a cage with good tea."
+    $ qa_mark("skit")
+    w "Here's the rule: Pell will cage you. Don't hand him a reason. Whatever you know about the people on your pier, you keep it on your pier."
+    show bwren delight at wren_bounce
+    w "Also, never eat his pie. It's Ruth's. Ruth can't bake."
+    play sound "audio/sfx/drawer.ogg"
+    bal "{i}Mrp.{/i}"
+    return
+
+label skit_BE10:
+    show bwren delight at wren_bounce
+    w "Ding ding ding! Mister Clerk has died of {i}not having his dinner.{/i}"
+    sor "I fainted."
+    w "You fainted at two in the morning on a pier with a funnel at the end of it. In this city that's the same thing, only slower."
+    "Ballast walks across the counter and puts one paw, very deliberately, on the empty noodle pail."
+    show bwren at wren_bounce
+    w "Do you know why Abena's noodles cost what they cost? A bowl a day, every day, for as long as you live. She told you. She charges exactly for futures. It's the only reckoning in Merrowgate that comes out in your favour, and you sent it back three times."
+    sor "I wasn't hungry."
+    w "Nobody's hungry the week they're going to die, Mister Clerk. That's how you can tell."
+    $ qa_mark("skit")
+    w "Here's the rule: eat. When somebody who loves you puts a bowl in front of you, that's the whole rule. Eat it."
+    "She hands me the claim ticket. It has a broth stain on one corner, as if somebody had used it as a coaster."
+    w "Ballast stamped it."
+    bal "{i}Mrp.{/i}"
+    return
+
+label skit_BE11:
+    show bwren at wren_bounce
+    w "Let me see your hand."
+    "I hold it out. There's ink on the side of my finger, black, the steel-nib kind. It won't come off. Wren licks her thumb and rubs at it and it still won't come off."
+    w "You signed a book at a party."
+    sor "It was a guest book."
+    w "It was a guest book with six lines of small print under the fold. Everything in that building has six lines of small print under the fold. The {i}oysters{/i} have small print."
+    "Ballast sniffs my finger and sneezes."
+    w "A signature is yes, Mister Clerk. It doesn't matter if you read it. It doesn't matter if you meant it. In Merrowgate your name in ink is your hand on the thing, and the Exchange keeps the hand."
+    $ qa_mark("skit")
+    w "Here's the rule: a signature is consent. Never put your name in ink on anything the Exchange hands you. Pencil, if you must. A smudge, if you're clever."
+    show bwren delight at wren_bounce
+    w "Or wet hands. Wet hands are very good. I've had wet hands for twelve years and nobody's made me sign anything."
+    play sound "audio/sfx/drawer.ogg"
+    bal "{i}Mrp.{/i}"
+    return

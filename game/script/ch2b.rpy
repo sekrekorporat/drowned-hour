@@ -21,7 +21,7 @@ label ch2_shift:
     "As I come level with them, they bow."
     camera at cam_pulse(1.04)
     play sound "audio/sfx/heartbeat.ogg" volume 0.6
-    "All of them, together, the way a congregation stands. Not low. The small, exact bow a creditor's clerk gives across a counter to a man who is good for the money."
+    "All of them, together, a congregation rising. Not low. The small, exact bow a creditor's clerk gives across a counter to a man who is good for the money."
     $ clue(15)
     "I've had it every night since the autumn. I used to tip my hat back. Tonight I don't, and I notice that they wait, still bowed, until I've passed the last of them, and only then straighten, all at once, like a field of reeds when the wind drops."
     "There's an old woman at the front in a lock-keeper's coat with brass buttons. She keeps her eyes on me all the way down the quay."
@@ -95,13 +95,14 @@ label ch2_ione_rules:
     "She looks at the tea."
     io "I don't wear the dead. I'd rather be hungry."
     show bione hungry at bust_right
-    "Then she tells me what she is. She tells it plainly, like a doctor who's been asked for the truth and thinks you can take it."
-    "When the account is open (she says {i}the account{/i} as if I should know what that means, and I don't) some people who die badly don't finish. The heart stops on the minute."
-    "The rest of them goes on. They carry a watch that stopped with them, and if you break the watch they finish dying, all at once, the way they were supposed to."
-    "They have no breath, no footsteps, no echo of their own. Running water stops them, unless they're carried across: a ferry, a bridge built before the flood, a living person's back. They can't ride a vessel without a punched ticket. Warm coins are their money."
-    "And every dawn costs them an hour. If they can't pay, they salt. She doesn't explain {i}salt{/i}, and I find I don't want her to."
+    "Then she tells me what she is, plainly, a doctor who has been asked for the truth and thinks you can take it."
+    io "One. While the account is open, some people who die badly don't finish. The heart stops on the minute. The rest of us goes on, carrying the watch that stopped with us. Break the watch and we finish dying, all at once, as we were meant to."
+    sor "The account. What account?"
+    io "Later. Two. No breath, no footsteps, no echo of our own. Running water stops us unless we're carried: a ferry, a bridge built before the flood, a living back. No vessel without a punched ticket. Warm coins are our money."
+    io "Three. Every dawn costs an hour. If we can't pay it, we salt."
+    "She doesn't explain {i}salt{/i}, and I find I don't want her to."
     sor "How do you pay?"
-    io "Minutes. Out of the blood. A bite takes minutes out of a living person the way a sip takes tea out of a cup. They don't miss them. Usually."
+    io "Minutes. Out of the blood. A bite takes minutes out of a living person. A sip out of a cup. They don't miss them. Usually."
     $ almanac_unlock(2)
     "She says it to the cup, and puts the cup down very carefully on the counter, untouched."
     show bione at bust_right
@@ -168,7 +169,7 @@ label ch2_bite_give:
     play sound "audio/sfx/door.ogg"
     "I unlock the booth door. The cold comes in with the rain, and she doesn't."
     "She waits on the threshold the way the people on the drowned steps wait at the waterline, for long enough that I understand she's waiting to be asked."
-    sor "Come in, then. Before the ten-forty sees."
+    sor "Come in, then. Before the one o'clock boat sees."
     show bione hungry at bust_center
     camera at cam_push(1.1, 2.5)
     $ qa_mark("bite")
@@ -202,7 +203,7 @@ label ch2_bite_give:
     io "That's a good song. Whoever sang it to you liked you a great deal."
     sor "Abena. Tamsin's mother. She sings it to the pot."
     io "Then don't let her stop."
-    "She stands, and she's herself again: tall, still, faintly offended by the weather. She steps back out into the rain and pulls the booth door shut behind her and leans on the counter outside the glass, and none of it happened, and she's only waiting for the ten-forty."
+    "She stands, and she's herself again: tall, still, faintly offended by the weather. She steps back out into the rain and pulls the booth door shut behind her and leans on the counter outside the glass, and none of it happened, and she's only waiting for the one o'clock boat."
     if ione_trust >= 1:
         io "You asked first. I won't forget that. I don't forget much; it's the one thing I've got plenty of."
     else:
@@ -252,7 +253,7 @@ label ch2_oars_look:
     play sound "audio/sfx/oars.ogg"
     show dace at sp_far(0.88) as oarsman with dissolve
     "There's a rowing boat out past the end of the pier, a small clinker-built boat of the old Harbour Company type, painted black or so wet it looks black. One man at the oars with his back to me, in a tar-black oilskin with the hood up."
-    "He rows the way a clerk adds a column: steady, careful, every stroke the same as the last."
+    "He rows as a clerk adds a column: steady, careful, every stroke the same as the last."
     "He doesn't turn round. But the boat stops, level with the pier, and the man at the oars sits very still with his blades held flat above the water, dripping, as if he's waiting for something."
     "I feel the edge of an echo, the cold unbroken surface of it, from forty yards away."
     $ menu_key = "ch2_follow"

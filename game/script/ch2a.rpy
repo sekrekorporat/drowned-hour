@@ -38,7 +38,7 @@ label ch2_gazette:
     play sound "audio/sfx/paper.ogg"
     "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}{color=#d9b26a}THIRD MAN FROM THE WATER · COOPER'S STAIR{/color}{/size}{/font}"
     "They found him at nine this morning, at the foot of the Cooper's Stair, standing upright on the bottom step in four feet of water with his hands at his sides. A lighterman. The one who went in off Pier Nine at two minutes past two."
-    "He had been standing there all night, the {i}Gazette{/i} says, the way a man stands at a tram stop, waiting. He had a half-crown in his waistcoat pocket. Linus doesn't say it was warm. Linus doesn't have to."
+    "He had been standing there all night, the {i}Gazette{/i} says, like a man at a tram stop, waiting. He had a half-crown in his waistcoat pocket. Linus doesn't say it was warm. Linus doesn't have to."
     "Under the column there's the map again: the lower wards in fine black line, the Cut running through them, the stairs marked like the rungs of a ladder."
     "Three ink dots. The Lampwick landing, a week ago. The Stockade steps, on Tuesday. Cooper's Stair, last night."
     "Someone (Linus, or his compositor, who drinks) has joined them with a dotted line, and the line doesn't wander. It walks down the Cut one stair at a time, toward the bottom of the map, where a little square is labelled {i}Pier 9{/i}."
@@ -264,7 +264,7 @@ label ch2_baker_in:
     $ drowned += 1
     nvl clear
     nv "And as I read it, I feel something leave me."
-    nv "It goes the way a tooth goes, a pull and then a space. I know what it was because I watch it go: the chandler's roof, the summer Tamsin and I were fourteen, the night she taught me the ferry game. Lying on the warm leads, counting the night boats out of the harbour, a copper for every one with a green lamp. She won eleven coppers. I remember that she won eleven coppers."
+    nv "It goes as a tooth goes, a pull and then a space. I know what it was because I watch it go: the chandler's roof, the summer Tamsin and I were fourteen, the night she taught me the ferry game. Lying on the warm leads, counting the night boats out of the harbour, a copper for every one with a green lamp. She won eleven coppers. I remember that she won eleven coppers."
     nv "Then I don't. There's the sentence, and nothing behind it."
     nvl clear
     hide insert_dim
@@ -293,7 +293,7 @@ label ch2_baker_run:
     "He goes very still with the knife in his hand."
     jo "Who told you how he cut it?"
     sor "He did."
-    "I don't know why I say it. It's the worst thing I could say. But Jory looks at me and something in his face gives, the way a crust gives under a thumb, and he cuts the cross deep without another word and wraps the loaf in brown paper."
+    "I don't know why I say it. It's the worst thing I could say. But Jory looks at me and something in his face gives, a crust under a thumb, and he cuts the cross deep without another word and wraps the loaf in brown paper."
     "I borrow his pencil. On the paper I write, in letters that are mine and not Amos's: {i}BET. The oven's fixed. Come down Sunday.{/i}"
     jo "The oven {i}is{/i} fixed. It was fixed the week he went in. He never got to say."
     jo "I bake in it every morning. It draws beautiful."

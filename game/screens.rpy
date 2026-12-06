@@ -206,6 +206,7 @@ style input:
 
 screen choice(items):
     style_prefix "choice"
+    default _dh_left = int(dh_timed + 0.5)
 
     vbox:
         ypos (dh_choice_y or 440)
@@ -222,7 +223,9 @@ screen choice(items):
                 style "vbox"
                 spacing 6
                 bar value AnimatedValue(0.0, dh_timed, dh_timed, dh_timed) xsize 760 ysize 14 left_bar Solid("#d9b26a") right_bar Solid("#2a2a2a80")
-                text "decide" size dh_tsz(18) color "#d9b26a" xalign 0.5 kerning 6
+                ## Round 4: the bar says what happens when it runs out ("hold her straight in 5… 4…").
+                text "%s in %d…" % ((dh_timed_label or items[min(dh_timed_default, len(items) - 1)].caption.rstrip(".")).lower(), _dh_left) size dh_tsz(20) color "#d9b26a" xalign 0.5 kerning 2
+        timer 1.0 repeat True action SetScreenVariable("_dh_left", max(0, _dh_left - 1))
         timer dh_timed action _dh_def
 
 
@@ -310,13 +313,19 @@ style quick_button_text:
 
 screen navigation():
 
+    ## Round 4 (QA 03 w20): in game the desktop nav has 12 entries and ran into the 50 px title; it now starts
+    ## 24 px under the title band and uses 40 px rows, ending above the Return button.
+    $ _dh_tight = (not main_menu) and not renpy.variant("small")
     vbox:
-        style_prefix "navigation"
+        style_prefix ("navtight" if _dh_tight else "navigation")
 
         xpos gui.navigation_xpos
-        yalign 0.5
+        if _dh_tight:
+            ypos 128
+        else:
+            yalign 0.5
 
-        spacing gui.navigation_spacing
+        spacing (0 if _dh_tight else gui.navigation_spacing)
 
         if main_menu:
 
@@ -370,6 +379,16 @@ style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
     activate_sound "audio/sfx/paper.ogg"
+
+style navtight_button is navigation_button
+style navtight_button_text is navigation_button_text
+style navtight_button:
+    ysize 40
+    top_padding 2
+    bottom_padding 2
+style navtight_button_text:
+    size 25
+    yalign 0.5
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
@@ -975,8 +994,9 @@ screen history():
 
                         ## Take the color of the who text from the Character, if
                         ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
+                        ## Round 4: speaker names were the dark say-box ink (#1a1406, about 1.2:1 on this
+                        ## background); gold here is about 9:1.
+                        text_color "#d9b26a"
 
                 $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
                 text what:

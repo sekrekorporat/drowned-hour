@@ -161,17 +161,22 @@ init python:
             "Running water stops them. Ferries, bridges built before the flood, or a living carrier do not.",
             "A vessel only with a punched ticket. Warm coins are their money, and their strings.",
             "Each dawn costs one hour. Unpaid, they salt."]),
+        (3, "Reckoning", [
+            "The rule: a reckoner draws ledger lines in the air and moves time between accounts. A bell is slowed, a tide held back, a wound aged a week. Every sum balances.",
+            "The cost: any shortfall comes out of the reckoner's own life. A birthday, a year, a strand of hair gone white from root to tip. Tamsin has paid about six years.",
+            "What it cannot do: move a living person's time without their signature (or a guardian's). Reckoners read open accounts; they cannot read whose name is on a sealed contract."]),
     ]
     def almanac_unlock(n):
         persistent.almanac = (persistent.almanac or set()) | {n}
-        renpy.notify("Almanac page %d added (game menu → Almanac)" % n)
+        if not DH_QA:  # round 4: no notify overlay in the fixed QA shots
+            renpy.notify("Almanac page %d added (game menu → Almanac)" % n)
 
 screen almanac():
     tag menu
     use game_menu(_("Almanac"), scroll="viewport"):
         vbox:
             spacing 18
-            text "A clerk's copy of a reckoner's ledger pages, filled in as you learn the rules." size dh_tsz(22) color "#b8c7c6"
+            text "A clerk's copy of a reckoner's ledger pages, filled in as you learn the rules." size dh_tsz(22) color dh_tcol("#b8c7c6")
             for (n, title, lines) in ALMANAC:
                 if n in (persistent.almanac or set()) or DH_QA:
                     frame:
@@ -184,7 +189,7 @@ screen almanac():
                             for l in lines:
                                 text "· " + l size dh_tsz(22) color "#efe6d2"
                 else:
-                    text "PAGE %d · · · ·" % n size dh_tsz(22) color "#8c9c9c"
-            text "Pages 3-7 come later in the story." size dh_tsz(20) color "#8c9c9c"
+                    text "PAGE %d · · · ·" % n size dh_tsz(22) color dh_tcol("#8c9c9c")
+            text "Pages 4-7 come later in the story." size dh_tsz(20) color dh_tcol("#8c9c9c")
     if DH_QA == "almanac":
         timer 4.0 action Function(qa_take, "almanac")

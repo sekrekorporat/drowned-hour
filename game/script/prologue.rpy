@@ -311,6 +311,9 @@ label pro_step_in:
     hide insert sp1_crane_close with insert_in
     window show
     camera at cam_slowpush(1.0, 1.10, 14.0)
+    # round 4: one Crane at a time; the punt figure goes to a silhouette while his bust speaks
+    show sp1_punt at punt_bob(0.40, 505), far_dim
+    show sp1_reflect at reflect_bob(0.40, 500), far_dim
     show bcrane smile at bust_in_left
     $ qa_mark("sp1")
     cr "Thank you. For waiting."

@@ -1,7 +1,10 @@
 init python:
     def dh_tsz(n):
-        """Small text grows to 24 on phones (844x390 renders 24 at 13 px, the floor is 12)."""
-        return max(n, 24) if renpy.variant("small") else n
+        """Small text grows to 32 on phones (round 4, QA 03: 24 rendered about 7 px of ink at 844x390; 32 = >= 10 px)."""
+        return max(n, 32) if renpy.variant("small") else n
+    def dh_tcol(c):
+        """On phones every list text is #e8dcc0 or lighter on the dark panel (>= 7:1); desktop keeps its colours."""
+        return "#e8dcc0" if renpy.variant("small") and c in ("#8c9c9c", "#b8c7c6", "#8a8478") else c
 
 ## Bad ends, the Lost & Found skits, claim tickets, the ending list, music room, credits.
 
@@ -14,6 +17,10 @@ init python:
         ("BE05", "After Two", "After two, keep your eyes on your tea. What rows past is not rowing for you."),
         ("BE06", "Punched",   "A punched ticket is an invitation. Punch only for the ones you'd let into your house."),
         ("BE07", "Too Early", "Rash reckoning kills. Never hand a reckoner a sum she can't afford."),
+        ("BE08", "Waterlogged", "Step-ins cost memory. Count your hours, and stop before the jar is empty."),
+        ("BE09", "Benefactor", "Pell will cage you. Keep what you know about your pier on your pier."),
+        ("BE10", "Terminal Hunger", "Eat. When someone who loves you puts a bowl in front of you, eat it."),
+        ("BE11", "Guest Book", "A signature is consent. Never sign the Exchange's paper in ink."),
     ]
     BE_NAMES = dict((k, n) for (k, n, r) in BADENDS)
     BE_RULES = dict((k, r) for (k, n, r) in BADENDS)
@@ -79,6 +86,9 @@ label badend(eid):
             stop music fadeout 1.0
             if dh_last_clock:
                 show screen clock(dh_last_clock)
+            # round 4: the music, ambience, echo and fight stems that were playing at the last choice come back
+            $ dh_audio_restore(dh_last_audio)
+            $ dh_retry_check(eid)
             $ renpy.jump(retry_label)
         "Return to the title":
             $ renpy.full_restart()
@@ -91,8 +101,10 @@ screen lost_found():
         vbox:
             spacing 14
             text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size 24
-            text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size dh_tsz(22) color "#b8c7c6"
-            if "N2" in (persistent.endings or set()):
+            text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size dh_tsz(22) color dh_tcol("#b8c7c6")
+            if "N3" in (persistent.endings or set()):
+                text "Milestone: Night 3 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
+            elif "N2" in (persistent.endings or set()):
                 text "Milestone: Night 2 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
             elif "M1" in (persistent.endings or set()):
                 text "Milestone: Night 1 finished (not counted as an ending)." size dh_tsz(22) color "#d9b26a"
@@ -101,12 +113,12 @@ screen lost_found():
                 for col in (ALL_ENDINGS[:14], ALL_ENDINGS[14:]):
                     vbox:
                         spacing 6
-                        xsize 440
+                        xsize (410 if renpy.variant("small") else 440)
                         for (eid, nm) in col:
                             if eid in (persistent.endings or set()):
                                 text "[eid]  " + (nm or BE_NAMES.get(eid, "")) size dh_tsz(22) color "#efe6d2"
                             else:
-                                text "[eid]  · · ·" size dh_tsz(22) color "#8c9c9c"
+                                text "[eid]  · · ·" size dh_tsz(22) color dh_tcol("#8c9c9c")
             null height 10
             for (eid, nm, rule) in BADENDS:
                 if eid in (persistent.tickets or set()):
@@ -132,7 +144,7 @@ screen music_room():
     use game_menu(_("Music Room"), scroll="viewport"):
         vbox:
             spacing 8
-            text "All music composed for this game and rendered with sfizz from free sample libraries (see Credits)." size dh_tsz(18) color "#b8c7c6"
+            text "All music composed for this game and rendered with sfizz from free sample libraries (see Credits)." size dh_tsz(18) color dh_tcol("#b8c7c6")
             textbutton "1. The Tide Going Out (main theme)" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/main_theme.ogg")]
             textbutton "2. Booth, Night" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/booth_night.ogg")]
             textbutton "3. Echo Layer" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/echo_layer.ogg")]
@@ -149,7 +161,7 @@ screen credits():
     use game_menu(_("Credits"), scroll="viewport"):
         vbox:
             spacing 10
-            text "THE DROWNED HOUR · M1" size 26 color "#d9b26a"
+            text "THE DROWNED HOUR · version [config.version]" size 26 color "#d9b26a"
             text "Story, script, staging, music, code: Sekre Korporat (for Parvez). Original work; licence in LICENSE." size dh_tsz(20)
             text "Engine: Ren'Py 8.6.2 (MIT)." size dh_tsz(20)
             text "Music samples: VSCO 2 Community Edition (CC0, Versilian Studios) · VCSL (CC0, Versilian Studios) · Salamander Grand Piano V3 by Alexander Holm (CC-BY 3.0). Rendered with sfizz (BSD-2)." size dh_tsz(20)

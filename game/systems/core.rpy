@@ -37,12 +37,37 @@ init -20 python:
         "be05": {"ch2_oars": 1, "ch2_follow": 1},
         "be06": {"ch2_punch": 1},
         "be07": {"ch2_tell": 1},
+        "n2_timeout": {"ch2_timed": "timeout"},
+        # Night 3 (round 4). n3_main plays from the start of Night 2 through the N2 card into Night 3 (THROUGH_N2);
+        # the others start at Night 3 with the stats a Night 2 path would leave.
+        "n3_main":     {},
+        "n3s":         {},
+        "n3_low_bond": {},
+        "n3_tamsin":   {"ch3_rsvp": 1, "ch3_guest": 2, "ch3_pell": 2},
+        "n3_tower":    {"ch3_noodles": 1, "ch3_pell": 3, "ch3_stepin": 1, "ch3_split": 1},
+        "be08": {"ch3_stepin": 1, "ch3_current": 1, "ch3_current2": 1},
+        "be09": {"ch3_pell": 1},
+        "be10": {"ch3_noodles": 1, "ch3_noodles2": 1},
+        "be11": {"ch3_guest": 1},
     }
     # Night 1 stats a path would carry into Night 2 (main_ione: tamsin_bond 1, ione_trust 1; main_tamsin: bond 2).
     _N1_IONE = {"tamsin_bond": 1, "ione_trust": 1, "has_hook": True, "drowned": 1, "forecast": 2, "ch1_choice": "ione"}
     _N1_TAMSIN = {"tamsin_bond": 2, "ione_trust": 0, "has_hook": True, "drowned": 1, "forecast": 2, "ch1_choice": "tamsin"}
+    # Night 2 stats a path would carry into Night 3 (n2s: trust 3, bond 2, drowned 2 after the baker's step-in).
+    _N2_IONE = {"tamsin_bond": 2, "ione_trust": 3, "has_hook": True, "drowned": 2, "forecast": 2, "settled": 1,
+                "ch1_choice": "ione"}
+    _N2_TAMSIN = {"tamsin_bond": 3, "ione_trust": 1, "has_hook": True, "drowned": 2, "forecast": 2, "settled": 1,
+                  "ch1_choice": "tamsin"}
+    _N2_LOW = {"tamsin_bond": 1, "ione_trust": 1, "has_hook": True, "drowned": 2, "forecast": 2, "settled": 1,
+               "ch1_choice": "ione"}
     AUTOSTART = {"n2s": ("ch2", _N1_IONE), "n2_tamsin": ("ch2", _N1_TAMSIN), "n2_ask": ("ch2", _N1_TAMSIN),
-                 "be05": ("ch2", _N1_IONE), "be06": ("ch2", _N1_IONE), "be07": ("ch2", _N1_IONE)}
+                 "be05": ("ch2", _N1_IONE), "be06": ("ch2", _N1_IONE), "be07": ("ch2", _N1_IONE),
+                 "n2_timeout": ("ch2", _N1_IONE), "n3_main": ("ch2", _N1_IONE),
+                 "n3s": ("ch3", _N2_IONE), "n3_low_bond": ("ch3", _N2_LOW), "n3_tamsin": ("ch3", _N2_TAMSIN),
+                 "n3_tower": ("ch3", _N2_IONE), "be08": ("ch3", _N2_IONE), "be09": ("ch3", _N2_IONE),
+                 "be10": ("ch3", dict(_N2_IONE, noodles_skipped=1)), "be11": ("ch3", _N2_IONE)}
+    # Paths that play on past the Night 2 card into Night 3 (every other Night 2 path stops there).
+    THROUGH_N2 = set(["n3_main"])
     # Paths that play on past the Night 1 milestone (every other path stops there, as in M1).
     PAST_M1 = set(["n2_main"]) | set(AUTOSTART)
     DH_START = os.environ.get("DH_START", "")
@@ -67,15 +92,70 @@ init -20 python:
         except Exception:
             pass
 
+    ## Round 4 (QA 03 S2): "Try again" after a bad end brought the clock and picture back but not the sound.
+    ## Every menu (except the bad end's own) keeps what the music / amb / echo channels and the 3 fight stems were
+    ## playing (file, relative volume, channel volume); badend's retry plays it back (dh_audio_restore) and the
+    ## autoplay harness compares the two (dh_retry_check, one RETRY line per bad end in check.sh).
+    DH_AUDIO_CHANNELS = ("music", "amb", "echo", "stem_perc", "stem_str", "stem_lead")
+    def dh_audio_snap():
+        snap = {}
+        for ch in DH_AUDIO_CHANNELS:
+            try:
+                ctx = renpy.audio.audio.get_channel(ch).context
+                snap[ch] = (tuple(ctx.last_filenames or ()), float(ctx.last_relative_volume), float(ctx.secondary_volume))
+            except Exception:
+                snap[ch] = ((), 1.0, 1.0)
+        return snap
+    def dh_audio_restore(snap, fadein=1.0):
+        if not snap:
+            return
+        stems = [ch for ch in DH_AUDIO_CHANNELS if ch.startswith("stem_") and snap.get(ch, ((),))[0]]
+        for ch in DH_AUDIO_CHANNELS:
+            files, rv, sv = snap.get(ch, ((), 1.0, 1.0))
+            if not files:
+                renpy.music.stop(channel=ch, fadeout=0.5)
+                continue
+            renpy.music.set_volume(sv, 0, channel=ch)
+            renpy.music.play(list(files), channel=ch, fadein=(0 if ch in stems else fadein),
+                             relative_volume=rv, synchro_start=(ch in stems))
+    def dh_retry_check(eid):
+        now = dh_audio_snap()
+        bad = []
+        for ch in DH_AUDIO_CHANNELS:
+            a = store.dh_last_audio.get(ch, ((), 1.0, 1.0)) if store.dh_last_audio else ((), 1.0, 1.0)
+            b = now.get(ch)
+            if tuple(a[0]) != tuple(b[0]) or (a[0] and abs(a[2] - b[2]) > 0.01):
+                bad.append("%s:%s/%.2f!=%s/%.2f" % (ch, ",".join(a[0]) or "-", a[2], ",".join(b[0]) or "-", b[2]))
+        playing = " ".join("%s=%s@%.2f" % (ch, (",".join(now[ch][0]).split("/")[-1] or "-"), now[ch][2]) for ch in DH_AUDIO_CHANNELS if now[ch][0])
+        dh_log("RETRY %s %s (%s)" % (eid, "OK" if not bad else "MISMATCH " + " ".join(bad), playing or "silence"))
+        if DH_AUTOPLAY and not DH_QA:
+            renpy.quit()
+
+    def dh_timeout_check():
+        """n2_timeout: the countdown ran out at ch2_timed; it must not have paid the bank option's ione_trust."""
+        if DH_AUTOPLAY == "n2_timeout":
+            ok = store.ione_trust == store.dh_trust_before_timed
+            dh_log("TIMEOUT_CHECK %s ione_trust %d -> %d" % ("ok" if ok else "FAIL", store.dh_trust_before_timed, store.ione_trust))
+
     def dh_menu(items, **kwargs):
+        if store.menu_key != "be_after":
+            store.dh_last_audio = dh_audio_snap()
+            if store.dh_timed:
+                store.dh_trust_before_timed = store.ione_trust
         if DH_AUTOPLAY and not (DH_QA and not store.dh_autoskip):
             path = AUTOPATHS.get(DH_AUTOPLAY, {})
             choices = [(l, v) for (l, v) in items if v is not None]
             idx = path.get(store.menu_key, 0)
+            if idx == "timeout":
+                # Round 4: the timed choice's countdown runs out (the screen takes items[dh_timed_default]).
+                idx = store.dh_timed_default
+                dh_log("menu %s -> TIMEOUT (default %d)" % (store.menu_key, idx))
             idx = min(idx, len(choices) - 1)
             dh_log("menu %s -> %s" % (store.menu_key, choices[idx][0]))
             v = choices[idx][1]
             store.dh_timed = 0.0
+            store.dh_timed_default = 0
+            store.dh_timed_label = ""
             store.dh_choice_y = 0
             return getattr(v, "value", v)
         _old_window = store._window
@@ -86,6 +166,7 @@ init -20 python:
             store._window = _old_window
             store.dh_timed = 0.0
             store.dh_timed_default = 0
+            store.dh_timed_label = ""
             store.dh_choice_y = 0
 
     def qa_take(name):
@@ -103,8 +184,9 @@ init -20 python:
     def dh_ending(eid):
         persistent.endings = (persistent.endings or set()) | {eid}
         dh_log("ENDING %s %s" % (DH_AUTOPLAY or "-", eid))
-        if DH_AUTOPLAY and not DH_QA:
-            renpy.quit()
+        if DH_AUTOPLAY and not DH_QA and not (eid.startswith("BE") and store.retry_label) \
+                and not (eid == "N2" and DH_AUTOPLAY in THROUGH_N2):
+            renpy.quit()  # bad ends with a retry go on: autoplay takes "Try again" and dh_retry_check() quits
 
     def _dh_exc(short, full, traceback_fn):
         dh_log("EXCEPTION " + (short.strip().splitlines() or ["?"])[-1])
@@ -159,6 +241,9 @@ init -20 python:
 
 define menu = dh_menu
 default menu_key = ""
+default dh_last_audio = {}
+default dh_trust_before_timed = -1
+default dh_timed_label = ""
 default dh_autoskip = False
 
 screen qa_menus_go():
@@ -494,7 +579,8 @@ default dh_last_clock = ""
 screen clock(tm):
     zorder 40
     on "show" action SetVariable("dh_last_clock", tm)
-    text tm font "fonts/IBMPlexMono-Regular.ttf" size 26 color "#e8c27a" xalign 0.97 yalign 0.04 outlines [(2, "#0008", 0, 0)]
+    ## Round 4: top-right corner, 16 px margins (it used to sit on the booth board's "PIER NINE" header).
+    text tm font "fonts/IBMPlexMono-Regular.ttf" size 26 color "#e8c27a" xpos 1.0 xanchor 1.0 xoffset -16 ypos 16 outlines [(2, "#0008", 0, 0)]
 
 init 999 python:
     # QA/autoplay: always open a 1280x720 window (a smaller desktop in an earlier run gets remembered otherwise).

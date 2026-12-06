@@ -120,7 +120,9 @@ label ch2_chase_arch:
     "If I swing the {i}Constance{/i} in to the bank, Ione can come back aboard off the end of the roof. If I hold her straight, we go under the arch with the funnel and pray."
     io "{i}Sorin!{/i}"
     $ dh_timed = 5.0
-    $ dh_timed_default = 0
+    # round 4 (LEAD 03 proof check): running out of time holds her straight (index 1), not the rewarded bank option
+    $ dh_timed_default = 1
+    $ dh_timed_label = "hold her straight"
     $ qa_mark("timed")
     $ menu_key = "ch2_timed"
     menu:
@@ -150,6 +152,7 @@ label ch2_timed_straight:
     jump ch2_bridge
 
 label ch2_bridge:
+    $ dh_timeout_check()
     $ stem("str", 1.0, 1.0)
     scene bg old_bridge at bgc
     show ferry_bow at bow_bob
@@ -159,11 +162,12 @@ label ch2_bridge:
     play sound "audio/sfx/whoosh.ogg"
     show screen clock("02:47")
     "Past the bend there's only one thing left between us and the Tallow stair: the Old Bridge, four hundred years of black stone, the one bridge on the Cut the flood didn't take."
-    show crane at on_bridge
+    show crane bridge at on_bridge
     "And on it, in the middle of the parapet, with his hat back on, stands Crane."
     $ qa_mark("sp3")
-    "He's not running any more. He's waiting for us, the way a man waits for his train. The {i}Constance{/i} will pass right under him."
+    "He's not running any more. He's waiting for us, as a man waits on a platform. The {i}Constance{/i} will pass right under him."
     "If he steps down onto her deck, there is nothing Ione can do about it, because on a vessel, with a ticket, he's a passenger, and passengers can go where they like."
+    show crane bridge at on_bridge, far_dim
     show bcrane smile at bust_left
     cr "Mr Hale! A single to the Tallow stair, if you please. I'll pay on board."
     "He holds out a card over the parapet: one of my tickets, from my booth, sold to somebody on some night I don't remember. The date is blank. It hasn't been punched."
@@ -181,9 +185,10 @@ label ch2_bridge:
 
 label ch2_refuse:
     sor "Booth's closed, sir. Ticket office opens at four."
-    "Crane's face doesn't change. His hand with the ticket in it stays out over the parapet, the way a hand stays out for a coin that's going to be dropped into it."
+    "Crane's face doesn't change. His hand with the ticket in it stays out over the parapet, palm up, for a coin he knows will drop."
     cr "Oh, well done."
     "The {i}Constance{/i} passes under the bridge with a hollow roar of steam against stone. When we come out the other side, he's no longer on the parapet."
+    hide crane
     "He's on the far end of the bridge, walking off it, unhurried, toward the Tallow stair by the long way round, because there's no roof to run between here and there and nothing older than the flood except the stair itself."
     hide bcrane
     "We've got two minutes on him."
@@ -199,10 +204,12 @@ label be06:
     hide insert punch with insert_in
     play sound "audio/sfx/impact.ogg"
     camera at shake_big
+    hide crane
     "He steps down onto the foredeck of the {i}Constance{/i} the way a gentleman steps down from a cab. The deck doesn't dip under him."
     "Ione is already moving, the lance coming round, and he catches the shaft in one gloved hand without looking at it, as if someone had passed him an umbrella."
     cr "Ah ah. I'm a passenger. You'll find I'm entitled to every consideration."
     "Then he does something with his wrist, and the lance goes over the side, and Ione goes after it, into the running water, and doesn't come up."
+    hide bione
     show bcrane smile at bust_center
     "He comes aft to the tiller. He takes his hat off. Up close, in the boiler-light, his eyes are the colour of the water under the pier, all the way down."
     cr "Thank you for having me aboard, Mr Hale. You're very kind. Everyone always is."
@@ -277,12 +284,10 @@ label ch2_dawn:
     stop music fadeout 3.0
     scene black with slowfade
     play music "audio/music/main_theme.ogg" fadein 2.0 volume 0.6
-    show screen chapter_card("END OF NIGHT TWO", "Next: Night Three, “The Gala”", "Thank you for playing.")
+    show screen chapter_card("END OF NIGHT TWO", "Next: Night Three, “The Gala”", "")
     $ qa_mark("ending")
-    pause 6.0
+    pause 4.0
     hide screen chapter_card with slowfade
-    $ persistent.tickets = (persistent.tickets or set()) | {"N2"}
-    $ be_found = len([x for x in persistent.tickets if x.startswith("BE")])
     $ dh_ending("N2")
-    centered "{size=34}THE DROWNED HOUR{/size}{p}{size=24}Prologue · Night One · Night Two{p}Bad ends found: [be_found] / 7 in this build. Visit the Lost & Found from the title screen.{/size}"
-    return
+    stop music fadeout 2.0
+    jump ch3

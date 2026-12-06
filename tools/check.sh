@@ -22,28 +22,62 @@ banned='Tsukihime|Mahoyo|Type-?Moon|\bShiki\b|Arcueid|\bCiel\b|\bAoko\b|\bAlice\
 hits=$(grep -rniE "$banned" game --include=*.rpy | grep -v '^game/tl/' || true)
 if [ -n "$hits" ]; then say "$hits"; say "BANNED: FAIL"; fail=1; else say "BANNED: ok"; fi
 
-say "== clues planted in M1 (clue(n) calls)"
-need="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19"
+say "== clues planted (clue(n) calls)"
+need="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19"
 missing=""
 for n in $need; do grep -rqE "clue\($n\)" game/script || missing="$missing $n"; done
 if [ -n "$missing" ]; then say "CLUES missing:$missing"; fail=1; else say "CLUES: ok ($need)"; fi
 
 [ "${1:-}" = quick ] && { [ $fail = 0 ] && say "ALL OK (quick)" || say "FAILED"; exit $fail; }
 
-say "== autoplay (every path must reach its ending; Night 1 paths stop at M1, Night 2 paths at N2)"
+say "== autoplay (every path must reach its ending; Night 1 paths stop at M1, Night 2 paths at N2, Night 3 at N3)"
 # n2_main plays from Start through Night 1 into Night 2; n2s/n2_tamsin/n2_ask/be05-07 start at Night 2 with seeded stats.
+# n3_main plays from the start of Night 2 through the N2 card into Night 3; n3s..be11 start at Night 3 (seeded).
 declare -A expect=( [main_ione]=M1 [main_tamsin]=M1 [be01]=BE01 [be02]=BE02 [be03]=BE03 [be04]=BE04 [pro_booth]=M1 [ch1_nothungry]=M1
-                    [n2_main]=N2 [n2s]=N2 [n2_tamsin]=N2 [n2_ask]=N2 [be05]=BE05 [be06]=BE06 [be07]=BE07 )
-for path in main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2_main n2s n2_tamsin n2_ask be05 be06 be07; do
-  out=/tmp/dhcheck/$path; rm -rf "$out"; mkdir -p "$out"
-  tmo=${DH_TIMEOUT:-300}; [ $path = n2_main ] && tmo=${DH_TIMEOUT_LONG:-600}
+                    [n2_main]=N2 [n2s]=N2 [n2_tamsin]=N2 [n2_ask]=N2 [be05]=BE05 [be06]=BE06 [be07]=BE07 [n2_timeout]=N2
+                    [n3_main]=N3 [n3s]=N3 [n3_low_bond]=N3 [n3_tamsin]=N3 [n3_tower]=N3
+                    [be08]=BE08 [be09]=BE09 [be10]=BE10 [be11]=BE11 )
+paths="n2_main n3_main main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2s n2_tamsin n2_ask be05 be06 be07 n2_timeout n3s n3_low_bond n3_tamsin n3_tower be08 be09 be10 be11"
+run_path() {
+  local path=$1 out=/tmp/dhcheck/$1 tmo=${DH_TIMEOUT:-300}
+  rm -rf "$out"; mkdir -p "$out"
+  case $path in n2_main|n3_main) tmo=${DH_TIMEOUT_LONG:-600};; esac
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
       timeout -k 10 $tmo xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+}
+# round 4: paths run DH_JOBS at a time (default 3; each one has its own xvfb display and output folder)
+for path in $paths; do
+  while [ "$(jobs -rp | wc -l)" -ge "${DH_JOBS:-3}" ]; do wait -n; done
+  run_path "$path" &
+  sleep 2
+done
+wait
+for path in $paths; do
+  out=/tmp/dhcheck/$path
   got=$(grep -oE "^ENDING $path [A-Z0-9]+" "$out/autoplay.log" 2>/dev/null | awk '{print $3}' | tail -1)
   menus=$(grep -c '^menu ' "$out/autoplay.log" 2>/dev/null)
   if [ "$got" = "${expect[$path]}" ]; then say "  $path -> $got  ok ($menus menus)"
   else say "  $path -> '${got:-none}' (expected ${expect[$path]})  FAIL; see $out/run.log and $ROOT/traceback.txt"; fail=1; fi
 done
+
+say "== Try again after every bad end brings back the sound of the last choice (QA 03 S2)"
+for path in $paths; do
+  case $path in be0*|be1*) ;; *) continue;; esac
+  eid=$(echo "$path" | tr a-z A-Z)
+  r=$(grep -h "^RETRY $eid " /tmp/dhcheck/$path/autoplay.log 2>/dev/null | tail -1)
+  if printf '%s' "$r" | grep -q "^RETRY $eid OK"; then say "  $r"
+  else say "  $path: ${r:-no RETRY line}  FAIL"; fail=1; fi
+done
+
+say "== the timed choice runs out (n2_timeout: default taken, no trust gained)"
+t=$(grep -h "^TIMEOUT_CHECK" /tmp/dhcheck/n2_timeout/autoplay.log 2>/dev/null | tail -1)
+if printf '%s' "$t" | grep -q "^TIMEOUT_CHECK ok"; then say "  $t  ok"; else say "  ${t:-no TIMEOUT_CHECK line}  FAIL"; fail=1; fi
+
+say "== one of each person on screen (a far figure and a bust of the same person at one say line)"
+dbl=$(cat /tmp/dhcheck/*/autoplay.log 2>/dev/null | grep "^DOUBLE" | sort -u)
+nd=$(printf '%s' "$dbl" | grep -c "^DOUBLE")
+say "  doubles: $nd"
+if [ "$nd" != 0 ]; then printf '%s\n' "$dbl" | sed 's/^/    /'; fail=1; fi
 
 say "== every staged hit (whip, cut-in, flash, shake, pulse) has a sound within 2 lines"
 if hres=$(python3 "$ROOT/tools/sound/hits.py" "$ROOT/game/script" 2>&1); then say "  $(echo "$hres" | head -1)  ok"

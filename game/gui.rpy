@@ -454,7 +454,9 @@ init python:
         ## Round 3 (QA 02 S2): 9-10 nav buttons at 20 px spacing ran into the screen title and Return on phones.
         gui.navigation_spacing = 0
         gui.pref_button_spacing = 10
-        gui.slot_button_text_size = 24
+        gui.slot_button_text_size = 32
+        gui.slot_button_text_idle_color = '#e8dcc0'
+        gui.slot_button_text_insensitive_color = '#e8dcc0' 
         gui.slot_button_width = 400
         gui.slot_button_height = 250
         gui.file_slot_cols = 2
