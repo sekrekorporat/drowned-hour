@@ -588,17 +588,17 @@ screen chapter_card(num, title, sub=""):
         xalign 0.5 yalign 0.45
         vbox:
             spacing 6
-            text num font "fonts/IBMPlexSansCondensed-SemiBold.ttf" size 24 color "#d9b26a" xalign 0.5 kerning 6
+            text num font "fonts/IBMPlexSansCondensed-SemiBold.ttf" size dh_tsz(24) color "#d9b26a" xalign 0.5 kerning 6
             text title font "fonts/CormorantGaramond-SemiBold.ttf" size 64 color "#f3ead6" xalign 0.5
             if sub:
-                text sub font "fonts/CormorantGaramond-Italic.ttf" size 26 color "#b8c7c6" xalign 0.5
+                text sub font "fonts/CormorantGaramond-Italic.ttf" size dh_tsz(26) color "#b8c7c6" xalign 0.5
 
 default dh_last_clock = ""
 screen clock(tm):
     zorder 40
     on "show" action SetVariable("dh_last_clock", tm)
     ## Round 4: top-right corner, 16 px margins (it used to sit on the booth board's "PIER NINE" header).
-    text tm font "fonts/IBMPlexMono-Regular.ttf" size 26 color "#e8c27a" xpos 1.0 xanchor 1.0 xoffset -16 ypos 16 outlines [(2, "#0008", 0, 0)]
+    text tm font "fonts/IBMPlexMono-Regular.ttf" size (28 if renpy.variant("small") else 26) color "#e8c27a" xpos 1.0 xanchor 1.0 xoffset -16 ypos 16 outlines [(2, "#0008", 0, 0)]
 
 init 999 python:
     # QA/autoplay: always open a 1280x720 window (a smaller desktop in an earlier run gets remembered otherwise).

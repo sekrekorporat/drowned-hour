@@ -40,7 +40,7 @@ screen badend_card(eid):
     zorder 50
     vbox:
         xalign 0.5 yalign 0.44 spacing 10
-        text "BAD END " + eid[2:] font "fonts/IBMPlexSansCondensed-SemiBold.ttf" size 24 color "#d06a5a" xalign 0.5 kerning 8
+        text "BAD END " + eid[2:] font "fonts/IBMPlexSansCondensed-SemiBold.ttf" size dh_tsz(24) color "#d06a5a" xalign 0.5 kerning 8
         text BE_NAMES.get(eid, "") font "fonts/CormorantGaramond-SemiBold.ttf" size 70 color "#f3ead6" xalign 0.5
 
 screen claim_ticket(eid):
@@ -100,7 +100,7 @@ screen lost_found():
     use game_menu(_("Lost & Found"), scroll="viewport"):
         vbox:
             spacing 14
-            text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size 24
+            text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size dh_tsz(24)
             text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size dh_tsz(22) color dh_tcol("#b8c7c6")
             if "N3" in (persistent.endings or set()):
                 text "Milestone: Night 3 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
@@ -161,7 +161,7 @@ screen credits():
     use game_menu(_("Credits"), scroll="viewport"):
         vbox:
             spacing 10
-            text "THE DROWNED HOUR · version [config.version]" size 26 color "#d9b26a"
+            text "THE DROWNED HOUR · version [config.version]" size dh_tsz(26) color "#d9b26a"
             text "Story, script, staging, music, code: Sekre Korporat (for Parvez). Original work; licence in LICENSE." size dh_tsz(20)
             text "Engine: Ren'Py 8.6.2 (MIT)." size dh_tsz(20)
             text "Music samples: VSCO 2 Community Edition (CC0, Versilian Studios) · VCSL (CC0, Versilian Studios) · Salamander Grand Piano V3 by Alexander Holm (CC-BY 3.0). Rendered with sfizz (BSD-2)." size dh_tsz(20)

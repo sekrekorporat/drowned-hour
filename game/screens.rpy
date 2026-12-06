@@ -720,7 +720,8 @@ screen file_slots(title):
 
                         has vbox
 
-                        add FileScreenshot(slot) xalign 0.5
+                        ## round 4 rig: on phones the thumbnail + 32 px labels overflowed the 250 px slot into the page row
+                        add FileScreenshot(slot) xalign 0.5 zoom (0.62 if renpy.variant("small") else 1.0)
 
                         text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
                             style "slot_time_text"
@@ -1651,7 +1652,7 @@ style game_menu_navigation_frame:
 
 style navigation_button_text:
     variant "small"
-    size 26
+    size 28  ## round 4 rig: 26 px gave 9.8 px caps at 844x390
 
 style game_menu_label:
     variant "small"
