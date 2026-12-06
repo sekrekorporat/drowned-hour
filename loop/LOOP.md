@@ -40,7 +40,8 @@ Project key for gate.py / watchdog.py: `drowned-hour`. Heavy-queue name: `vn-<ma
   playthrough of EVERY path to its ending; must print ALL OK).
 - Fixed shots: `nohup /work/pale-atlas-ops/heavyq vn-<marker> -- /work/vn/tools/qa_native.sh /work/vn/loop/iter_NN/shots/dev > ~/.tmp/vn_<marker>_shots.log 2>&1 &`
   (native 1280x720, one Ren'Py launch per view; poll the log; open every shot with view_image) and web shots with
-  `tools/webqa/dh_shots.sh` (see HANDOFF.md) at 1280x800 and 390x844.
+  `python3 tools/webqa/dh_web.py <url> <outdir> <mark:path:WxH[:mobile]> ...` (see HANDOFF.md; local
+  build: serve /tmp/dh-web/site with `python3 -m http.server`) at 1280x800 and 390x844; ~5 min per view under SwiftShader.
 - Ship: `tools/release_web.sh` (web build -> gh-pages). Every 2-3 rounds: `gh release create` with the web zip.
   Every asset gets a CREDITS.md line (source + licence) and appears in Extras → Credits.
 - Commit + push to origin main before the hand-off.

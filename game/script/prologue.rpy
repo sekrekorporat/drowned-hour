@@ -142,7 +142,7 @@ label prologue:
     "The courier reaches the middle of the bridge and looks over his shoulder."
     "He has the face of a man who has realised that the footsteps behind him have stopped, and that this is worse."
     sor "Hey."
-    "I say it to nobody, through glass, the way you talk to a radio."
+    "I say it to nobody, through glass, the way you talk to a photograph."
     camera at cam_push(1.2, 1.2)
     "He turns and looks straight at the booth. Straight at me."
     play sting "audio/music/sting_count.ogg"

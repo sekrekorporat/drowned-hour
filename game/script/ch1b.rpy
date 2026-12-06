@@ -62,6 +62,15 @@ label ch1_shift:
     li "All of them just before three. And here's the bit the editor cut. Cooper's Stair is three hundred yards from this window." 
     li "Next stair down the curve is {i}your{/i} water-steps."
     "He taps the anchor on his map with the end of his pencil. Tap. Tap. Like someone knocking politely on a door."
+    "Under the map there's a list, ruled off in columns like a ferry manifest. Four names. Four ages. Four trades."
+    "{i}Courier, 20. Lighterman, 44. Rope-walk girl, 17. Lamplighter, 31.{/i} The rope-walk girl has no name, only a question mark, and the question mark has been gone over so many times the pencil has cut through the page."
+    li "Nobody's claimed her. Twelve days in the cold room at Tallow and nobody's come. I go and stand there on my way to work. Somebody ought to."
+    "He says it lightly, the way you mention the weather, and turns the page before I can see his face."
+    li "I went to your Office. The Harbourmaster's. Deputy Calloway gave me four minutes and a cup of tea I wasn't allowed to drink."
+    li "She said, and I wrote it down: {i}The Office does not comment on the deaths of private citizens on public stairs.{/i}"
+    sor "That sounds like Ruth."
+    li "Then she put a chain across the top of Cooper's Stair and a warden at the bottom. You don't chain a stair for an accident, Mr Hale. You chain it for a habit."
+    "He says {i}habit{/i} with relish, the way other men say {i}scandal{/i}, and writes it in the margin before it can get away. The margin is full of them: good lines saved for later, for the column the editor will cut."
     li "So I'm asking. As one night worker to another. Have you seen anything on the water?"
     "{i}Don't look at the water after 2:00.{/i}"
     sor "It's not two yet."
@@ -69,6 +78,8 @@ label ch1_shift:
     li "That's the best non-answer I've had all week. I'll be on the Sluice Bridge till four if you change your mind. Look for the hat."
     hide linus with dissolve
     "He goes off into the rain with his collar up, and I watch the hat bob away along the boards, and I think: {i}that is a man who would step into the water just to find out how cold it is.{/i}"
+    "The Sluice Bridge is the oldest thing on the lower wards. The High Water took every other bridge between here and the Tallow basin and left that one standing: grey stone on grey stone, with the old sluice gates rusted shut underneath and a toll-house nobody has collected a toll from in twelve years."
+    "The dockers have a saying about it. {i}Anybody can cross the old bridge.{/i} They say it as a joke about the toll. I've never asked what else they mean by it, and nobody's ever laughed quite enough for it to be only a joke."
     "I like him. I wish I didn't. It's easier when they're strangers."
 
     # ---- Pim's warm coin ----
@@ -169,8 +180,14 @@ label ch1_coin_back:
     menu:
         "Eat with her and talk about nothing.":
             $ tamsin_bond += 1
-            "We eat out of the same pot with two pairs of chopsticks, the way we did when we were twelve and fourteen and the barge was the only warm place in the ward."
+            "We eat out of the same pot with two pairs of chopsticks, the way we did when we were twelve and thirteen and the barge was the only warm place in the ward."
             "She tells me about the bishop after all. It's a very good story. I laugh hard enough to wake Ballast, who bites me."
+            "Then, because she's Tamsin, she tells me the Office gossip: who has been seen leaving the Exchange by the back stair, which warden is courting which lock-keeper's daughter, how Pell sent back his lunch three days running and ate nothing but tea."
+            t "And a clerk came over from the Rolls yesterday, from the Exchange, in a violet armband, asking to see the staff file for Pier Nine. Your file."
+            sor "Mine? What for?"
+            t "He didn't say. Pell came out of his office and sent him away himself, which he never does. Pell doesn't send people away. He has people for that."
+            "She says it as gossip, lightly, with her mouth full. But she's watching me over the chopsticks while she says it, the way you watch a sum to see if it moves."
+            "She steals the last piece of pork from my side of the pot and eats it with enormous satisfaction, and for ten minutes the curve on Linus's map is just a line in a newspaper and nobody I know has ever drowned."
         "Eat, and ask about the grey in her hair.":
             $ tamsin_bond += 1
             "We eat out of the same pot. Halfway down, I reach over and touch the braid above her left ear, where the grey thread is."

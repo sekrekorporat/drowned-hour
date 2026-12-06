@@ -25,9 +25,15 @@ State on 6 Dec 2026 (M1 = first playable). Read SPEC.md (what exists) and PLAN.m
 - Banned terms (research.md §7) are grepped by check.sh. Character art stays labelled PLACEHOLDER until replaced.
 
 ## Next steps (in order)
-1. **M1 length**: lint counts ~13k words vs the ~17k PLAN target (the day walk, Ruth's statement and longer route
-   scenes were added at the end of the M1 job). Still to add: a longer Linus scene (his notebook, the Sluice Bridge),
-   the noodles scene at the booth to ~1.2k, the route scenes (Ione on the gantry, Tamsin on the stairs) to ~1.5k each.
+1. **M1 length**: lint counts ~15.7k words vs the ~17k PLAN target. The prologue is the short part (~3.4k vs ~5k):
+   add a longer booth hour before 02:40 (regular fares, the tide table, Sorin's habits) and stretch the 03:04 closing.
+   Added at the end of the M1 job (keep consistent): Linus's list of the four who died at 02:00 (Ch1b, the rope-walk
+   girl is still unnamed "?"), the chained Cooper's Stair, the Sluice Bridge + dockers' saying "Anybody can cross the
+   old bridge" (fair-play hint: pre-flood bridges let the Unclocked cross), the noodles gossip (an Exchange Rolls
+   clerk in a violet armband asked Pell for Sorin's staff file = L2 hint), Ione smelling the wound clock on Sorin
+   (Ch1c gantry), the Gazette column "THE NIGHT DESK · L. FARO" at dawn (recap device; reuse each morning).
+   **Open thread for Route B**: on the barge stairs Sorin glimpses for half a second "a boy with his boots in the water"
+   (Kofi's echo, which Tamsin's paid years normally hide from him). Route B must pay this off.
 2. Parvez's ear review of the 7 music cues (Extras → Music Room; the fight cue is 3 stems) → fix the weakest cue first, then the rest.
 3. Real character art (free only; paid needs William's OK) to replace silhouettes; Lost & Found room background.
 4. M2 = Night 2 "Settling" per PLAN v0.2 (★3 canal chase, BE05–BE08, Almanac Pages 1–2).
