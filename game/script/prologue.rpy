@@ -80,6 +80,17 @@ label prologue:
     "I don't remember doing it. I remember that it was the kettle. That's not the same thing, but in this job you learn to take what the night gives you and not count the change."
     $ clue(3)
 
+    "The boathook stands in the corner behind me, where Dace left it: an ash shaft taller than I am, gone dark and smooth where hands have held it, an iron hook and a spike at the business end, and the company's number burned into the wood under the collar. {i}P9{/i}."
+    "Company Regulation Fourteen, framed on the wall above it, says the night clerk shall carry the boathook whenever he leaves the booth after dark."
+    "I always thought it was about drunks. Pier Nine has a long history of men who believed they could step from the boards to a moving ferry, and a shorter history of men who could. I've used the hook twice in a year: once for a lady's hat, once for Ballast, who has never forgiven either of us."
+    "I take it with me when I lock up anyway. Regulation Fourteen. It's not as if anybody checks. It's that the walk home feels shorter with something in my hand that's taller than I am."
+    "Across the canal, the lower wards are asleep on their second floors."
+    "You can read the High Water on every house from here if you know how. A line of salt-stain at the height of a man's chest. Ground-floor windows bricked up, or boarded, or left open to the canal for the boats to tie up at. Doors that open onto nothing, halfway up a wall, where a staircase used to come down to a street that isn't a street any more."
+    "The lamplighters still do the canal lamps by hand, because the Office never found the money to run the gas back down to the water, so down here they still burn oil. One of them goes past on the far towpath while I watch, a pole on his shoulder and a little lantern on the pole, and the lamps come on behind him one by one, as if he were sowing them."
+    "He doesn't look at the water either. Nobody on the lower piers does, this winter. It's one of those things that has become a habit before anyone agreed to it."
+    "In the window glass, over the canal, there's my own face: nineteen, tired, a collar that needs turning. Behind it, the clock on the booth wall, which I can read backwards without thinking about it now."
+    "Twenty to three. Twenty minutes to the last sailing, and then the lamps, and the till, and the walk home."
+
     # ---- 02:44, the last fare ----
     show screen clock("02:44")
     play sound "audio/sfx/steps_boards.ogg"
@@ -347,6 +358,7 @@ label pro_forecast:
     "Cats are supposed to see the drowned. Everybody's grandmother says so. In a year Ballast has never looked at a single echo. He looks at my sandwiches, at the kettle, at the door when it's time for his fish."
     "He has never looked at the water like this."
     "Lamp down. Kettle off the ring. Coat on: still damp at the shoulders, the scorched cuff stiff against my wrist."
+    "The boathook out of its corner, because Regulation Fourteen says so and because the pier is long."
     "Last of all, the chain. There's one across the head of the boards when the ferries stop, so that nobody drunk walks off the end of Pier Nine looking for the 03:00. Someone has to go out in the rain and hook it, and the someone is me."
     play sound "audio/sfx/door.ogg"
     scene bg pier_nine at bgc

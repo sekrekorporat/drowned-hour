@@ -4,7 +4,7 @@ An original gothic visual novel set in the drowned harbour city of Merrowgate, m
 Sorin Hale, night clerk at Pier Nine, can step into the last hour of the dead. One night he finds his own death
 replaying a week early, with a woman holding a whaler's lance over his body.
 
-**This is M1, the first playable build:** Prologue "Overtime" + Chapter One "Warm Coins" (~13,000 words),
+**This is M1, the first playable build:** Prologue "Overtime" + Chapter One "Warm Coins" (~16,000 words),
 two set pieces, one route-weight choice, four bad ends with Lost & Found skits, seven original music cues (the fight cue in three stems) plus a sting.
 Character art is **placeholder** (silhouettes, labelled on screen); backgrounds are painted from CC0 photographs.
 

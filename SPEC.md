@@ -13,7 +13,7 @@ Engine: Ren'Py 8.6.2, 1280×720, web (GitHub Pages) + desktop. Story canon: plot
 | Skits | game/script/skits.rpy | Lost & Found skits BE01–BE04 (Wren + Ballast), each teaches one rule |
 | Systems | game/systems/core.rpy, lostfound.rpy | characters, camera/ATL kit, fight stems, QA/autoplay harness, bad-end flow, claim tickets, Lost & Found / Music Room / Credits screens |
 
-Word count (Ren'Py lint): ~13,000 words in ~700 blocks. PLAN target for M1 was ~17k: **short by ~4k** (see HANDOFF).
+Word count (Ren'Py lint): ~16,100 words in ~830 blocks. PLAN target for M1 was ~17k: **short by ~1k**, mostly the prologue (see HANDOFF).
 
 ## Choices (menu_key → index 0 is always the safe/main option)
 pro_step (step in / stay) · pro_hold (let go / hold → BE01) · ch1_coin (give back / keep → BE02) · ch1_noodles (eat / ask about the grey / skip: noodles_skipped+1) · ch1_voice (ignore / answer → BE04) · ch1_hook (take hook / run → BE03) · ch1_after (Ione: ione_trust+1 / Tamsin: tamsin_bond+1; sets ch1_choice).

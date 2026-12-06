@@ -1,16 +1,17 @@
 #!/bin/bash
 # Build the Ren'Py web version and publish it on GitHub Pages (branch gh-pages of sekrekorporat/drowned-hour).
 # Usage: tools/release_web.sh [--no-push|--push-only]    (run through heavyq: /work/pale-atlas-ops/heavyq vn-<marker> -- tools/release_web.sh)
-# Leaves the build in /tmp/dh-web/site and a zip in /tmp/dh-web/drowned-hour-web.zip.
+# Leaves the build in $OUT/site and a zip in $OUT/drowned-hour-web.zip (OUT = $DH_WEB_DIR, default /tmp/dh-web).
 set -euo pipefail
 cd "$(dirname "$0")/.."; ROOT=$PWD; SDK=${RENPY_SDK:-$ROOT/tools/renpy-8.6.2-sdkarm}
+OUT=${DH_WEB_DIR:-/tmp/dh-web}
 REAL_HOME=$HOME; export HOME=/tmp/rphome; mkdir -p "$HOME"   # Ren'Py keeps its prefs out of ~
 if [ "${1:-}" != "--push-only" ]; then
-rm -rf /tmp/dh-web; mkdir -p /tmp/dh-web/site
-( cd "$SDK" && nice -n 10 ./renpy.sh launcher web_build "$ROOT" --destination /tmp/dh-web/site ) > /tmp/dh-web.log 2>&1 \
-  || { tail -20 /tmp/dh-web.log; exit 1; }
+rm -rf "$OUT"; mkdir -p "$OUT/site"
+( cd "$SDK" && nice -n 10 ./renpy.sh launcher web_build "$ROOT" --destination "$OUT/site" ) > "$OUT.log" 2>&1 \
+  || { tail -20 "$OUT.log"; exit 1; }
 fi
-WEB=/tmp/dh-web/site   # web_build writes straight into --destination
+WEB=$OUT/site   # web_build writes straight into --destination
 [ -f "$WEB/index.html" ] || { echo "no index.html in $WEB"; exit 1; }
 touch "$WEB/.nojekyll"
 python3 - "$WEB/index.html" "$ROOT/tools/web/rotate_hint.html" <<'PY'
@@ -21,7 +22,7 @@ if 'dh-rotate' not in s:
     s = s.replace('</body>', h + '\n</body>', 1) if '</body>' in s else s + h
     open(p, 'w').write(s)
 PY
-rm -f /tmp/dh-web/drowned-hour-web.zip; ( cd "$WEB" && zip -qr /tmp/dh-web/drowned-hour-web.zip . )
+rm -f "$OUT/drowned-hour-web.zip"; ( cd "$WEB" && zip -qr "$OUT/drowned-hour-web.zip" . )
 echo "web build: $WEB ($(du -sh "$WEB" | cut -f1))"
 [ "${1:-}" = "--no-push" ] && exit 0
 export HOME=$REAL_HOME   # git needs the real ~/.gitconfig (gh credential helper)
