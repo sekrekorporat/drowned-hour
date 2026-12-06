@@ -84,7 +84,7 @@ there.
   rendered (source >= 30 px), every other text >= 12 px rendered (source >= 23 px), contrast >= 4.5:1. Portrait
   390x844: a full-screen rotate card, text >= 16 px, instead of a 219 px-high unreadable stage.
 - `$ fight_stop(0.5)` at `label start`. Remove "Extras →" wording (`lostfound.rpy:61`, `options.rpy:34`). Title
-  menu text >= 22 px; departure board on the title not cropped.
+  menu text >= 26 px at contrast >= 7:1 (now 22 px #888, ~5:1); departure board on the title not cropped.
 - Every Ren'Py test launch in check.sh / qa_native.sh runs under `timeout 180` (a QA process hung 1 h 53 min on the
   `ending` mark in the M1 build).
 Acceptance: check.sh green including the 3 new marks, 0 "EXCEPTION" lines in any log; web shots at 844x390 and

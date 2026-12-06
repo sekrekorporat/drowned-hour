@@ -11,9 +11,9 @@ judged against PLAN.md §14 and research.md §8 instead, and say so.
 ## 1. Title (`ref/title.jpg`)
 - MATCHES: one composed image (booth window, rain on glass, departure board), game name set in the story's own
   type, menu down the left. Reads as a finished title card.
-- GAP: no reference frame (blocker above). Against our own plan: menu items are 13 px grey on dark at 1280 wide
-  (hard to read), no version/ending progress, the board text is cropped at the right edge ("LAMPWI", "STOCKA").
-- ACTION: SHOULD. Menu text to >= 22 px, board not cropped, Lost & Found shows "n / 28" on the title once it opens.
+- GAP: no reference frame (blocker above). Against our own plan: menu items are 22 px grey (#888) on dark, contrast ~5:1, and read as
+  disabled, no version/ending progress, the board text is cropped at the right edge ("LAMPWI", "STOCKA").
+- ACTION: SHOULD. Menu text >= 26 px with contrast >= 7:1, board not cropped, Lost & Found shows "n / 28" on the title once it opens.
 
 ## 2. Dialogue, ADV (`ref/dialogue.jpg`)
 - MATCHES: text box position and a named speaker plate; one accent colour (brass).

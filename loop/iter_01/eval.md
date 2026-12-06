@@ -3,12 +3,15 @@ SCORE: 28/50 (delta +0, first round) — the writing already reads like a real m
 Judged: origin/main d308db9 (game content = b22acc9, the shipped M1) in a clean worktree `/work/vn-wt/lead01`.
 All 6 script files read in full. Reference sheets and gaps: `iter_01/ref_compare.md`, `iter_01/ref/*.jpg`.
 
-Honesty note on evidence: the shared heavy queue was jammed for the whole run (my ticket `vn-lead01` was queued at
-12:07 and had not started at 12:42, behind PALE ATLAS and UNFIRED tickets). Tests and shots are therefore taken from
-the build job's run on the SAME game commit (check.sh "ALL OK" on b22acc9; `/work/vn/shots/native` + `shots/web`).
-My own check.sh result lands in `iter_01/check_lead.log` and my shots in `iter_01/shots/eval/` when the ticket runs;
-if either disagrees with this file, the next LEAD corrects the Tech line. QA's file was still PRELIMINARY
-(code-level, web play queued) and SOUND's `sound.md` did not exist at minute 36: both carried over, see the end.
+Honesty note on evidence: the shared heavy queue was jammed for the whole run. My ticket `vn-lead01` (check.sh, then
+the fixed shots and a probe of the three title-menu screens) was queued at 12:07 and had not started at 12:58,
+behind PALE ATLAS and UNFIRED tickets, so I cancelled it at the time box. `iter_01/shots/eval/` is therefore empty.
+Tests and shots used here are the build job's, made on the SAME game commit (check.sh "ALL OK" on b22acc9;
+`/work/vn/shots/native` + `shots/web`); I re-ran the two light parts of check.sh by hand in the worktree (banned
+terms: ok; clues 1-17 + 19: ok). The Lost & Found crash is confirmed from code + SDK source, not from a live run.
+QA's file was still PRELIMINARY (code-level; its web play and its own check.sh are queued) and SOUND's `sound.md`
+did not exist at minute 52: both carried over, see the end. LEAD 02: run your tests first thing and correct the
+Tech line if they disagree.
 
 ## Rubric (10 x 0-5)
 1. Prose: 4. Carries the game. Cold open, the voice under the pier and the Gates game are passages a reader
@@ -111,7 +114,7 @@ S3 not-hungry continuity → SHOULD 1. S3 suspected Music Room stems bleeding in
 QA's web play and its check.sh were still queued; whatever the final qa.md adds goes to the round 2 QA/LEAD.
 
 ## SOUND
-`iter_01/sound.md` did not exist at minute 36 of this run. No sound package this round; carried to round 2
+`iter_01/sound.md` did not exist at minute 52 of this run. No sound package this round; carried to round 2
 (SOUND 02 should cover loop seams, LUFS per cue, scenes without sound). Cues stay provisional until Parvez answers.
 
 ## MUST (max 3)
@@ -144,5 +147,5 @@ QA's web play and its check.sh were still queued; whatever the final qa.md adds 
    launch under `timeout 180` so a hung mark cannot sit for hours. Check: 8 paths green, 0 processes left after
    check.sh.
 5. Hygiene: OFL licence text for both font families in `game/fonts/`; no "Extras →" wording anywhere
-   (`lostfound.rpy:61`, `options.rpy:34`); title menu text >= 22 px. Check: `ls game/fonts/OFL*` = 2 files;
+   (`lostfound.rpy:61`, `options.rpy:34`); title menu text >= 26 px at contrast >= 7:1 (now 22 px, ~5:1). Check: `ls game/fonts/OFL*` = 2 files;
    `grep -rn "Extras" game/` = 0.
