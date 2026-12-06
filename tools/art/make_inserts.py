@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_bust as MB                                       # noqa: E402
 
 MB.W, MB.H = 1280, 720                                       # the Bust machinery works on any canvas size
+MB.FADE = 0                                                  # the round-4 bust bottom fade is for busts only
 W, H, S = 1280, 720, MB.S
 ROOT = MB.ROOT
 OUT = os.path.join(ROOT, "game", "images", "inserts")

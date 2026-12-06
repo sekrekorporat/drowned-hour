@@ -302,8 +302,10 @@ def tamsin(pose="idle"):
 def crane(pose="idle"):
     P = {"idle": dict(armL=(6, 0), armR=(-4, -10), legL=(-3, -1), legR=(3, 1)),
          "offer": dict(armL=(6, 0), armR=(-60, -100), legL=(-3, -1), legR=(5, 2), tilt=6, lean=8),
-         "tip": dict(armL=(6, 0), armR=(-150, -205), legL=(-3, -1), legR=(4, 2), tilt=8)}[pose]
-    f = Fig(H_AD * 1.03, W=1100)
+         "tip": dict(armL=(6, 0), armR=(-150, -205), legL=(-3, -1), legR=(4, 2), tilt=8),
+         # round 4: standing on the bridge parapet, feet apart in the wind, punch held up in the right hand
+         "bridge": dict(armL=(8, 2), armR=(-40, -70), legL=(-9, -3), legR=(9, 3), tilt=-4)}[pose]
+    f = Fig(H_AD * 1.03, W=1100, top_extra=300 if pose == "tip" else 120)
     J = f.body(P, coat_hem=0.10, coat_flare=1.55)
     hh = f.hh; hx, hy = J["head"]
     # cape collar of the greatcoat (a short shoulder cape)
@@ -311,15 +313,34 @@ def crane(pose="idle"):
     f.poly([(J["shL"][0] - hh * 0.35, J["shL"][1] - hh * 0.9), (J["shL"][0] - hh * 0.1, nk[1] + hh * 0.25),
             (J["shR"][0] + hh * 0.1, nk[1] + hh * 0.25), (J["shR"][0] + hh * 0.35, J["shR"][1] - hh * 0.9)])
     # tall hat (tipped in "tip": raised in the right hand)
+    # round 4 (spec iter_04 P5 item 2): the bust's top hat on every Crane sprite: a tall charcoal crown (1.2 heads),
+    # a lighter band, a brim curled up at both ends; drawn into the silhouette (rims) and again as a dark inset accent
+    def top_hat(bx, by, up=1):
+        """bx, by = centre of the brim's underside; up=1 crown upward."""
+        hat_c, band_c = (34, 37, 40, 255), (58, 62, 66, 255)
+        brim = [(bx - hh * 0.82, by + up * hh * 0.13), (bx - hh * 0.70, by + up * hh * 0.04), (bx - hh * 0.40, by),
+                (bx + hh * 0.40, by), (bx + hh * 0.70, by + up * hh * 0.04), (bx + hh * 0.82, by + up * hh * 0.13),
+                (bx + hh * 0.62, by + up * hh * 0.12), (bx - hh * 0.62, by + up * hh * 0.12)]
+        crown = [(bx - hh * 0.45, by + up * hh * 0.08), (bx + hh * 0.45, by + up * hh * 0.08),
+                 (bx + hh * 0.41, by + up * hh * 1.30), (bx + hh * 0.36, by + up * hh * 1.34),
+                 (bx - hh * 0.36, by + up * hh * 1.34), (bx - hh * 0.41, by + up * hh * 1.30)]
+        f.poly(brim); f.poly(crown)
+        ins = lambda pts, d: [(x + (d if x < bx else -d), y - up * d * 0.6) for x, y in pts]
+        f.accent("poly", None, 0, hat_c, pts=ins(crown, 4)[:4] + [(bx + hh * 0.32, by + up * hh * 1.30), (bx - hh * 0.32, by + up * hh * 1.30)])
+        f.accent("poly", None, 0, hat_c, pts=[(bx - hh * 0.76, by + up * hh * 0.11), (bx - hh * 0.40, by + up * hh * 0.03),
+                                              (bx + hh * 0.40, by + up * hh * 0.03), (bx + hh * 0.76, by + up * hh * 0.11),
+                                              (bx + hh * 0.42, by + up * hh * 0.10), (bx - hh * 0.42, by + up * hh * 0.10)])
+        f.accent("poly", None, 0, band_c, pts=[(bx - hh * 0.42, by + up * hh * 0.14), (bx + hh * 0.42, by + up * hh * 0.14),
+                                               (bx + hh * 0.415, by + up * hh * 0.30), (bx - hh * 0.415, by + up * hh * 0.30)])
     if pose == "tip":
         c = J["handR"]
-        f.poly([(c[0] - hh * 0.55, c[1] + 6), (c[0] + hh * 0.55, c[1] + 6), (c[0] + hh * 0.42, c[1] + 14),
-                (c[0] + hh * 0.38, c[1] + hh * 0.85), (c[0] - hh * 0.38, c[1] + hh * 0.85), (c[0] - hh * 0.42, c[1] + 14)])
+        top_hat(c[0], c[1] + 10)
         f.poly([(hx - hh * 0.42, hy + hh * 0.2), (hx + hh * 0.42, hy + hh * 0.2), (hx + hh * 0.3, hy + hh * 0.52), (hx - hh * 0.3, hy + hh * 0.52)])
     else:
-        f.poly([(hx - hh * 0.75, hy + hh * 0.30), (hx + hh * 0.75, hy + hh * 0.30), (hx + hh * 0.48, hy + hh * 0.40),
-                (hx + hh * 0.42, hy + hh * 1.25), (hx - hh * 0.42, hy + hh * 1.25), (hx - hh * 0.48, hy + hh * 0.40)])
-        f.line([(hx - hh * 0.45, hy + hh * 0.55), (hx + hh * 0.45, hy + hh * 0.55)], 6)   # hat band
+        top_hat(hx, hy + hh * 0.26)
+        # the brim's shadow over the upper face (as on the bust)
+        f.accent("poly", None, 0, (22, 24, 28, 200), pts=[(hx - hh * 0.36, hy + hh * 0.24), (hx + hh * 0.36, hy + hh * 0.24),
+                                                         (hx + hh * 0.34, hy - hh * 0.02), (hx - hh * 0.34, hy - hh * 0.02)])
     # cane in the left hand, silver head (accent)
     c = J["handL"]
     f.line([(c[0] - 6, c[1] + 30), (c[0] - 20, 6)], 8, layer="m")
@@ -328,6 +349,11 @@ def crane(pose="idle"):
     if pose == "offer":
         h = J["handR"]
         f.poly([(h[0] - 10, h[1] + 6), (h[0] + 52, h[1] + 14), (h[0] + 56, h[1] + 4), (h[0] + 4, h[1] - 12)])
+    if pose == "bridge":                                   # the ticket punch (silver) held up, a ticket in it
+        h = J["handR"]
+        f.poly([(h[0] - 8, h[1] - 4), (h[0] + 34, h[1] + 34), (h[0] + 44, h[1] + 26), (h[0] + 4, h[1] - 14)])
+        f.accent("poly", None, 0, (200, 205, 210, 255), pts=[(h[0] + 22, h[1] + 20), (h[0] + 46, h[1] + 44), (h[0] + 52, h[1] + 36), (h[0] + 30, h[1] + 12)])
+        f.accent("poly", None, 0, (226, 210, 160, 255), pts=[(h[0] + 44, h[1] + 40), (h[0] + 76, h[1] + 52), (h[0] + 72, h[1] + 64), (h[0] + 40, h[1] + 52)])
     # details: double row of buttons, cape edge, cuffs, back seam, pocket flaps
     f.buttons(5, nk[0] - 22, nk[1] - hh * 0.9, J["hip"][1] - 10, r=5)
     f.buttons(5, nk[0] + 22, nk[1] - hh * 0.9, J["hip"][1] - 10, r=5)
@@ -550,7 +576,8 @@ def tallied(kind="courier", pose="idle"):
 def sorin_lying():
     """Forecast: Sorin's body by Bollard Nine (the ferry-clerk coat), lying on his side."""
     f = Fig(H_AD, W=1500)
-    J = f.body(dict(armL=(-8, -20), armR=(45, 80), legL=(-4, -10), legR=(8, 30)), coat_hem=0.35, coat_flare=1.15)
+    # round 4: limbs laid along the body so the whole figure rests on the boards (was splayed, read as floating)
+    J = f.body(dict(armL=(-2, -4), armR=(3, 6), legL=(-1, -2), legR=(2, 6)), coat_hem=0.35, coat_flare=1.15)
     hh = f.hh; hx, hy = J["head"]
     f.poly([(hx - hh * 0.46, hy + hh * 0.2), (hx - hh * 0.36, hy + hh * 0.5), (hx + hh * 0.42, hy + hh * 0.5), (hx + hh * 0.75, hy + hh * 0.22)])  # clerk's cap
     f.buttons(4, J["neck"][0] - 10, J["neck"][1] - hh * 0.6, J["hip"][1] + 10)
@@ -561,7 +588,7 @@ def sorin_lying():
     nk = J["neck"]; f.line([(nk[0] - hh * 0.25, nk[1] - hh * 0.1), (nk[0] + hh * 0.25, nk[1] - hh * 0.1)], 3)
     f.eyes((150, 170, 176, 200), r=3.4, shut=True)
     im = f.render(light="L", warm_w=3)
-    return im.rotate(88, expand=True, resample=Image.BICUBIC)
+    return im.rotate(90, expand=True, resample=Image.BICUBIC)
 
 
 # ====================================================================== output
@@ -569,6 +596,7 @@ SPRITES = {
     "ione": lambda: ione("idle"), "ione_guard": lambda: ione("guard"), "ione_lunge": lambda: ione("lunge"),
     "tamsin": lambda: tamsin("idle"), "tamsin_lean": lambda: tamsin("lean"), "tamsin_arms": lambda: tamsin("arms"),
     "crane": lambda: crane("idle"), "crane_offer": lambda: crane("offer"), "crane_tip": lambda: crane("tip"),
+    "crane_bridge": lambda: crane("bridge"),
     "ruth": lambda: ruth("idle"), "ruth_write": lambda: ruth("write"),
     "wren": lambda: wren("deadpan"), "wren_delight": lambda: wren("delight"),
     "pell": lambda: pell("idle"), "pell_point": lambda: pell("point"),

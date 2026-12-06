@@ -11,7 +11,7 @@ Run:  python3 tools/art/make_fig.py fg fx sp1 forecast cutins
 """
 import math, os, random
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import make_fig as MF
 
@@ -213,29 +213,41 @@ def grey(im, lift=1.0):
 
 
 def do_forecast():
+    """round 4 (spec iter_04 P5 item 6): the body lies ON the boards (lowest point within 6 px of the board line),
+    the lance's shaft and barb inside the frame, Bollard Nine a squat post with a cross-pin and a painted 9."""
     W, H, GY = 1280, 720, 470
     # far plane: the woman with the lance, small, standing beyond the body (separate layer for parallax)
     far = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ione = grey(MF.ione("idle"), 1.6)
     z = 0.27; ione = ione.resize((int(ione.width * z), int(ione.height * z)), Image.LANCZOS)
-    far.alpha_composite(ione, (700, GY - 70 - ione.height))
+    top = ione.getbbox()[1]; feet = ione.getbbox()[3]
+    fy = max(GY - 70 - feet, 28 - top)                                                  # lance tip >= 28 px from the top
+    far.alpha_composite(ione, (900, fy))
     save(far, "fx", "forecast_far.png")
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for k, y in enumerate(range(GY + 6, GY + 90, 16)):                                  # wet boards (grey)
         d.line([(0, y), (W, y + 2)], fill=(70, 74, 78, 170 - k * 18), width=3)
-    bx = 330                                                                            # Bollard Nine
-    d.rounded_rectangle([bx - 38, GY - 104, bx + 38, GY + 4], radius=12, fill=(12, 14, 16, 255))
-    d.ellipse([bx - 58, GY - 124, bx + 58, GY - 86], fill=(12, 14, 16, 255))
-    d.arc([bx - 58, GY - 124, bx + 58, GY - 86], 180, 360, fill=(150, 150, 150, 255), width=3)
-    d.line([(bx + 38, GY - 60), (bx + 38, GY)], fill=(150, 150, 150, 255), width=2)
+    d.line([(0, GY), (W, GY + 1)], fill=(96, 100, 104, 200), width=2)                   # the board line
+    bx = 300                                                                            # Bollard Nine: squat, domed, a cross-pin
+    d.rounded_rectangle([bx - 52, GY - 78, bx + 52, GY + 2], radius=10, fill=(12, 14, 16, 255))
+    d.chord([bx - 60, GY - 118, bx + 60, GY - 50], 180, 360, fill=(12, 14, 16, 255))
+    d.rectangle([bx - 60, GY - 86, bx + 60, GY - 78], fill=(12, 14, 16, 255))          # the cap's lip
+    d.rounded_rectangle([bx - 88, GY - 70, bx + 88, GY - 60], radius=5, fill=(20, 22, 26, 255))    # the cross-pin
+    for x in (bx - 88, bx + 82):
+        d.line([(x, GY - 69), (x + 6, GY - 69)], fill=(150, 150, 150, 255), width=2)
+    d.line([(bx + 52, GY - 56), (bx + 52, GY)], fill=(150, 150, 150, 255), width=2)
+    fnt = ImageFont.truetype(os.path.join(MF.ROOT, "game", "fonts", "CormorantGaramond-Bold.ttf"), 52)
+    x0, y0, x1, y1 = d.textbbox((0, 0), "9", font=fnt)                                  # centre the glyph on the post face
+    d.text((bx - (x0 + x1) / 2, GY - 30 - (y0 + y1) / 2), "9", font=fnt, fill=(196, 188, 164, 255))   # painted 9
     body = grey(MF.sorin_lying(), 1.7)
     z = 0.46; body = body.resize((int(body.width * z), int(body.height * z)), Image.LANCZOS)
+    bb = body.getbbox()
     red = Image.new("RGBA", (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(red)              # the one red accent
-    hx = bx + 90
+    hx = bx + 110
     rd.ellipse([hx - 30, GY - 12, hx + 120, GY + 10], fill=(150, 22, 18, 210))
     rd.polygon([(hx + 110, GY - 6), (hx + 280, GY + 4), (hx + 110, GY + 8)], fill=(150, 22, 18, 170))
     im.alpha_composite(red.filter(ImageFilter.GaussianBlur(2)))
-    im.alpha_composite(body, (bx + 50, GY - body.height + 4))
+    im.alpha_composite(body, (bx + 70 - bb[0], GY - bb[3] + 2))                         # lowest point on the board line
     save(im, "fx", "forecast_comp.png")
 
 
