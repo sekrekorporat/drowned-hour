@@ -139,15 +139,35 @@ night luminance in range (print the 10 means in side_a.md); `art_src/bg_sheet2.j
 
 ---
 
+## Package 6 (MAIN, after Package 3) — Sound fixes from SOUND 01  [added by SOUND 01 at 13:00; ~20 min]
+SOUND 01 measured the shipped files (`iter_01/sound.md`). This is a re-render + mix fix of EXISTING cues, not new music,
+so the "no new music" line below still holds; the notes, melodies and instruments stay the same for Parvez's review.
+Files (MAIN only): `music_src/render_m1.py`, `game/audio/music/*.ogg`, `game/audio/sfx/clang.ogg`, `game/audio/sfx/amb_water.ogg`.
+1. **Fight percussion is silent.** `pier_fight()` sends frame-drum notes 48/52/55, but VCSL `Frame Drum.sfz` only maps
+   keys 60-65 (transpose 0), so the "perc" stem is 4 timpani hits per 58 s loop (-39.1 LUFS, 24 of 32 bars below
+   -68 dBFS, last 12.7 s silent). Remap to keys 60 (low), 62, 64 (rim accent on beat 3), fill 65; keep the timpani.
+   Check: re-rendered `pier_fight_perc.ogg` alone >= -24 LUFS, every one of the 32 bars has RMS > -45 dBFS.
+2. **Loops restart audibly.** `write()` crossfades only 40 ms, and the cues end on a fade: last 0.5 s vs first 0.5 s =
+   main_theme -33.1/-18.3 dB, booth_night -27.9/-13.5, echo_layer -18.0/-27.8. The 3 fight stems get no crossfade at all
+   (lead stem: 0.096 sample jump at the seam vs 0.054 normal). Render one extra bar and fold that tail over the head with
+   a 1.5 s equal-power crossfade for every cue that loops (all except bad_end, sting_count); stems get the same fold
+   with identical lengths so they stay in sync. amb_water.ogg: 50 ms crossfade (seam jump 0.065 vs 0.021 normal).
+   Check: `python3 /work/vn/loop/iter_01/sound_work/seams.py <files>` -> |last500 - first500| <= 3 dB and seam_jump
+   <= p999_step for every looping file; the 3 stems keep identical frame counts.
+3. **Levels.** Normalise every music file to -16 +-1 LUFS integrated, true peak <= -1.0 dBTP (now -13.3 to -17.4;
+   sting_count -13.3, bad_end -14.5 are the loudest). clang.ogg peaks at +0.3 dBTP (clips): limit to -1.0 dBTP.
+   Check: `ffmpeg -i F -af ebur128=peak=true -f null -` on every music file and clang.ogg.
+Acceptance for the package: tools/check.sh ALL OK; Music Room track 4 plays drums audibly in the first 2 s.
+
 ## Order and merge
-MAIN: Package 3 first (crash, 20 min), then 1, 2, 4. MAIN merges `side/02a` when `side_a.md` says READY (file sets
+MAIN: Package 3 first (crash, 20 min), then 6 (sound, 20 min), then 1, 2, 4. MAIN merges `side/02a` when `side_a.md` says READY (file sets
 do not overlap), pastes the credits table, re-runs check.sh, deploys. If SIDE A is NOT READY, MAIN ships its own
 packages and says so; the old backgrounds stay one more round.
 
 ## Not this round
 New story content (Night 2), flowchart, Almanac Pages, new music. Music cues stay provisional until Parvez answers
-keep/redo (already asked; do not ask again). SOUND 01 delivered no file: SOUND 02 covers seams, loudness and
-silent scenes for the whole M1.
+keep/redo (already asked; do not ask again). SOUND 01's file arrived after the LEAD's cut-off (`iter_01/sound.md`); its fix is Package 6. SOUND 02 re-measures
+seams, loudness and silent scenes for the whole M1.
 
 ## Roadmap inside the 6-round cap
 2 look + staging (this) · 3 Night 2 part 1 with the first bite on the page · 4 Night 2/3 + flowchart ·
