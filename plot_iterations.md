@@ -87,3 +87,57 @@ His death echo shows up a week early because the account is already folding shut
   - (b) "Why can Tamsin see echoes?" Reckoners learn to read open accounts. Revealed in Ch3, which turns BE05 into a lesson.
   - (c) "Pell is too obviously guilty." Pell appears first as the man who *saved the city* (statues, the 03:12 memorial bell). The player learns about Wren before learning about the debt, so sympathy comes first.
   - (d) The comic relief is the noodle barge, Ballast the terminal cat, and the Lost & Found skits, so the dread has room to breathe.
+
+---
+---
+
+# Phase A (6 Dec 2026, Parvez msg 38310): "make it more complex, refine for 3 iterations, comparable to the Tsukihime remake"
+
+Benchmark: research.md §8. Three more critique → rewrite passes. Each critique uses the six tests above plus four new ones taken from the benchmark:
+
+7. **Layered mystery.** At least 4 questions, each answered by a different route, with fair-play clues planted before the answer.
+8. **Route order matters.** Route 2 must change what route 1 meant (not just add to it).
+9. **A living city.** Factions with conflicting goals at the same deadline; side characters with arcs of their own.
+10. **Rules that cost.** Every power has a price, and paying it changes the plot (not only a stat).
+
+---
+
+## Critique of v3 (against the benchmark)
+
+- ❌ Test 7: one question ("why will Sorin die?"), answered in Ch3–4 and then explained again in C. The remake keeps narrator unknowns open until route 2 (Anime Corner); we give everything away by Night 4.
+- ❌ Test 8: A and B are parallel routes, the same facts with a different girl. Nothing in B changes how A reads.
+- ❌ Test 9: three agents (Exchange, Pell, Crane) and no society around them. The Unclocked are individuals, not a people. The city has no press, no police, no families.
+- ⚠️ Test 10: step-ins cost memory, reckoning costs lifespan, good. But the costs never come back as plot (nobody's lost hour turns out to matter).
+- ⚠️ Test 5: bad ends teach rules but carry no lore. In the remake many dead ends hold information you can't get elsewhere.
+- ⚠️ The True End's maths ("4,000 echoes each give a minute") is a nice image but arrives without setup; it feels like a cheque written in the last chapter.
+
+---
+
+## Iteration 4: "the city has sides" (draft)
+
+**Goal:** a living city. Add factions with conflicting agendas at 03:12 on Night 7, a press and a police, and give the Unclocked a society. Plot spine unchanged from v3.
+
+### Factions (who wants what at 03:12, Night 7)
+1. **The Reckoners' Exchange** (counting-house on Stockade Quay; head: **Hester Vane, Master of the Rolls**). Wants the account to **close on schedule**. Why: for twelve years the Exchange has sold *tide bonds*, paper backed by the city's open hour, and they all mature at the close. It brokered Ione's contract.
+2. **The Harbourmaster's Office** (Augustin Pell; deputy **Ruth Calloway**, captain of the tidewardens, harbour police who carry bells and boathooks). Wants to **re-borrow**: another twelve years, Sorin kept alive and comfortable, Wren kept.
+3. **The Sodden** (the Unclocked who drowned in the High Water itself, about three hundred; led by **Mother Kell**, the old lock-keeper of Gannet Lock). They exist only because the account is open, so they want it **open forever**. They guard Sorin, gently and unbearably, and plan to take him somewhere dry on Night 7.
+4. **The Tally** (Unclocked made *later*, drained to death on dry land; led by **Silas Crane**). Want to **own** the account: Crane drinks the hour as it closes and becomes the city's new debt.
+5. **Pier Nine / the ferry company.** Sorin, the night tickets, Ballast. Neutral ground: every faction needs the ferries, so the pier is where they meet.
+6. **The street.** The noodle barge (Tamsin's mother **Abena Oduya**), the *Lampwick Gazette* (night reporter **Linus Faro**, chasing the "Lampwick drownings").
+
+### Unclocked society (new rules)
+- **Wet and dry.** Unclocked who drowned in the High Water ("wet") end when the account closes. Those made later ("dry") lose the open hour too, but keep moving on stored hours until those run out. So closing kills the Sodden at once and the Tally slowly. Ione is wet. She is a deserter from the Sodden.
+- **The Tallied.** A person drained but not to death owes their remaining hours to the drinker and must obey a summons. Crane's thralls are clerks, cabmen, a policeman. Linus becomes one.
+- **Couriers.** **Pim**, a child Unclocked (dry, eleven forever), runs errands for Crane: tips, notes, warm coins. The "grey passenger" of Ch1 is Pim in Crane's coat.
+
+### Plot changes
+- Ch1–3 now show the factions colliding over Sorin: Pim's warm coin (Tally), Mother Kell's people standing on the canal steps at night (Sodden, they never come closer than the water), Ruth's tidewardens asking questions (Office), Hester's invitation to the Exchange gala (Exchange).
+- Linus's articles run each morning on the noodle barge: a running clue column (times and places of the drownings, which form a pattern).
+
+### Critique 4
+- ✅ Test 9: six factions, a press, police, an Unclocked people with internal politics (wet vs dry), side characters (Linus, Pim, Ruth, Kell, Abena, Hester).
+- ❌ Test 7/8: still one mystery. The factions *complicate* the question but don't add new questions. Routes are still parallel.
+- ❌ The Exchange's tide bonds are a motive with no reveal: nobody discovers anything about them.
+- ⚠️ Pim and Linus are props unless they change something.
+- ⚠️ Danger: six factions at a single deadline can turn Night 7 into a crowd scene. Each route needs to put **two** factions in the foreground and keep the others offstage.
+- Kept: everything above. Next: build the mystery layers *out of* the factions' secrets.
