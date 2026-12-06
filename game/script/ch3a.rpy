@@ -17,14 +17,17 @@ label ch3:
     pause 3.5
     hide screen chapter_card with slowfade
     stop music fadeout 3.0
+    play amb "audio/sfx/amb_room.ogg" fadein 3.0
     window show
     nvl clear
     nv "I wake before the chandler starts on his bells, which has not happened since I took this room."
     nv "The count first. Name. Date. The way home. My mother's voice. The seven times table. The colour of Tamsin's scarf."
     nv "Then the new things, the ones I have started keeping in a column of their own, as Tamsin keeps a column for debts that are not hers. A summer on the chandler's roof: gone. Abena's ferry tune: gone. A violinist's wet collar in my fist: there, cold, still in my fingers."
     nv "Four nights."
-    nv "I get up and put my boots on, and go down to look at the water as if it might have something to say."
+    play sound "audio/sfx/bell_far.ogg" volume 0.6
+    nv "I get up and put my boots on, and go down to look at the water as if it might have something to say. Under the floor, the chandler starts on his bells."
     nvl clear
+    stop amb fadeout 2.0
     jump ch3_gazette
 
 label ch3_gazette:
@@ -55,6 +58,7 @@ label ch3_chart:
     camera at cam_slowpush(1.0, 1.08, 18.0)
     with slowfade
     show screen clock("14:10")
+    play amb "audio/sfx/amb_water.ogg" fadein 2.0 volume 0.3
     play sound "audio/sfx/door.ogg"
     "The booth in daylight is a different room. The stove is cold, the drawer is shut, the departure board is only a board with chalk on it. The window looks out on a grey harbour full of ordinary boats doing ordinary work."
     "On the wall beside the board there's the Company's harbour chart, under glass, with the ferry routes in red ink and the stairs of the Cut marked as little ladders. Dace pinned it up. I have never once looked at it."
@@ -69,6 +73,7 @@ label ch3_chart:
     "Two hundred yards. A hundred and sixty. A hundred and twenty. Eighty, last night. Whoever is doing this is walking the drownings toward the place where I sit every night with my tea."
     "I don't know why. I write it on the back of a ticket in pencil, as if writing it down will make a sum of it: {i}why here.{/i}"
     "Then I put the glass back on the chart, with the pins under it, so that the next clerk will find them and wonder."
+    stop amb fadeout 2.0
     hide screen clock
     jump ch3_barge
 
@@ -89,7 +94,7 @@ label ch3_barge:
     show btamsin grin at bust_right
     t "Huh."
     sor "That's all? Huh?"
-    t "It's a funnel. You pour something into the wide end and it comes out at the narrow one. I just don't know what's being poured."
+    t "It's a funnel. I've thought so since yesterday. You pour something into the wide end and it comes out at the narrow one. I just don't know what's being poured."
     show btamsin at bust_right
     "Abena puts a bowl down in front of me hard enough to make a point. Noodles, the brown broth with the star anise in it, a soft egg, the green onions she cuts so thin you can read through them."
     ab "Eat. Then talk about dead people. Not the other way round."
@@ -207,6 +212,7 @@ label ch3_rsvp_pen:
 label ch3_dusk:
     hide btamsin with dissolve
     stop music fadeout 3.0
+    play amb "audio/sfx/amb_water.ogg" fadein 3.0 volume 0.4
     "She closes the ledger. She looks at the sky over the sea wall, which is already going the colour of an old bruise, the way it does in December at a quarter past four."
     show btamsin at bust_right
     show screen clock("16:15")
@@ -292,6 +298,7 @@ label ch3_bell_stair:
     window show
     # shot 10: the bell lands softly
     play sound "audio/sfx/bell_far.ogg" volume 0.3
+    play amb "audio/sfx/amb_rain_harbour.ogg" fadein 4.0 volume 0.25
     camera at cam_reset
     "The bell lands on the boards of the loft with no more noise than a hat put down on a table, and rocks once, and is still."
     "It gives out a note when it settles. Very soft. The lowest of the four."

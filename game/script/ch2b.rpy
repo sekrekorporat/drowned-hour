@@ -135,9 +135,12 @@ label ch2_forecast_talk:
     jump ch2_bite
 
 label ch2_bite:
-    scene bg pier_nine at bg_still
+    scene bg booth at bg_still
     camera at cam_push(1.1, 6.0)
     show bione hungry at bust_right
+    # round 4 (SOUND 03 fallback): the bite is not under the booth loop
+    stop music fadeout 3.0
+    play echo "audio/music/echo_layer.ogg" fadein 3.0 volume 0.4
     show screen clock("00:51")
     "She's shaking again. It's the gantry shake, the not-cold one, and this time she doesn't hide it, because she's been talking for an hour and there's nothing left over to hide it with."
     "Every dawn costs an hour, she said. If they can't pay, they salt."
@@ -172,6 +175,7 @@ label ch2_bite_give:
     sor "Come in, then. Before the one o'clock boat sees."
     show bione hungry at bust_center
     camera at cam_push(1.1, 2.5)
+    show insert ione_kneel with insert_in
     $ qa_mark("bite")
     "She kneels on the boards of the booth, so that her head is lower than my hand, and takes my wrist in both of hers. Her fingers are cold all the way through, river-cold, cold the way stone is in a crypt."
     "She turns my hand over and looks at the blue lines under the skin, and her face does something I've never seen a face do: it looks grateful and ashamed at once, completely, with nothing held back."
@@ -179,6 +183,7 @@ label ch2_bite_give:
     show insert_dim
     play sound "audio/sfx/heartbeat.ogg"
     camera at cam_pulse(1.06)
+    pause 2.0
     if ione_trust >= 1:
         "It doesn't hurt the way I thought it would. There's a pressure, then a cold that goes in at a point and spreads, ink in water, and I feel my pulse turn round and go the other way, toward her."
         "She drinks the way you drink from a stream with your hands: carefully, so as not to muddy it. She stops long before she has to. I feel the moment she makes herself stop, a pull and then a letting go, like a fish deciding not to take the hook."
@@ -189,13 +194,14 @@ label ch2_bite_give:
         $ hunger = max(0, hunger - 3)
 
     hide insert_dim
-    hide insert bite with insert_in
+    hide insert bite
+    with insert_in
     play sound "audio/sfx/heartbeat.ogg" volume 0.5
     "And something goes with the blood."
     "This afternoon, on the deck of the {i}Patience{/i}, Abena was singing to the pot."
     "An old ferry song, a tune that went down and down and lifted at the end of every verse, and I was humming it on the way to the towpath and on the way to the pier and while I made the tea."
     "I try to hum it now, and there's nothing. I remember that there was a tune. I remember that I liked it. The notes have gone over to her side of the glass."
-    show bione at bust_center
+    show bione after at bust_center
     camera at cam_reset
     "She sits back on her heels. There's colour in her face, faint, the colour of a lamp seen through fog. Her hands have stopped shaking."
     "Under her breath, without seeming to know it, she is humming a tune that goes down and down, and lifts."
@@ -218,6 +224,7 @@ label ch2_oars:
     with dissolve
     show screen clock("01:58")
     stop music fadeout 4.0
+    stop echo fadeout 3.0
     "Ione has gone up onto the gantry to watch the Cut. She says she'll see Crane coming a mile off. She says it as if she has never once been wrong about that."
     "It's two minutes to two. I pour the tea."
     "The drawer under the counter has the rules in it: a sheet of booth paper in a tidy clerk's hand, pinned to the wood with four rusted tacks, older than me. I've never needed to read them. I read them anyway, every night, like a prayer you say for the shape of it."

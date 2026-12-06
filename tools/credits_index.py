@@ -26,7 +26,26 @@ BG = {
     "bakery": "Whistler, The Kitchen, 1858, Cleveland CC0 (round 3)",
     "arcades": "Meryon, The New Bridge and the Samaritaine, 1855, Cleveland CC0 (round 3)",
     "old_bridge": "Blum, Venetian Canal and Bridges, 1886, Cleveland CC0 (round 3)",
+    "barge_cabin": "Rembrandt, St. Jerome in a Dark Chamber, 1642, Met Open Access CC0 (round 4)",
+    "bell_stair": "Quaglio, Outer Staircase of a Gothic Ruin, 1830, Cleveland CC0 (round 4)",
+    "exchange_hall": "Duclos after Saint-Aubin, Le Bal Pare, 1774, Met Open Access CC0 (round 4)",
 }
+# round 4: single files whose source differs from their folder's default
+FILES = {
+    "game/audio/sfx/amb_gala.ogg": "own work, ffmpeg brown noise 200-1200 Hz, tremolo, crossfaded loop, -28 LUFS (round 4), CC0",
+    "game/audio/sfx/amb_room.ogg": "own work, ffmpeg brown noise 40-350 Hz, crossfaded loop, -30 LUFS (round 4), CC0",
+    "game/audio/sfx/bell_far_089.ogg": "own work, bell_far.ogg (tools/sfx/make_sfx.py) pitched to 0.89 with ffmpeg (round 4), CC0",
+    "game/audio/sfx/bell_far_075.ogg": "own work, bell_far.ogg (tools/sfx/make_sfx.py) pitched to 0.75 with ffmpeg (round 4), CC0",
+    "game/audio/sfx/bell_far_067.ogg": "own work, bell_far.ogg (tools/sfx/make_sfx.py) pitched to 0.67 with ffmpeg (round 4), CC0",
+    "game/audio/sfx/whoosh.ogg": "own synthesis, tools/sfx/make_sfx.py, lowered 6 dB with ffmpeg (round 4), CC0",
+}
+for _n in ("chase_piers", "ferry_bow", "bridge_parapet", "ledger_line_1", "ledger_line_2", "ledger_line_3", "ledger_line_4"):
+    FILES["game/images/fx/%s.png" % _n] = "own work, tools/art/make_scenery4.py (round 4), CC0"
+for _n in ("ione_kneel", "map_pins", "rsvp_card", "bell_falling", "white_strand", "guest_book", "gala_gloves"):
+    FILES["game/images/inserts/%s.jpg" % _n] = "own work, tools/art/make_inserts4.py (round 4), CC0"
+for _n in ("pell", "pell_stern", "hester", "hester_smile", "ione_soft", "ione_after", "tamsin_tired", "tamsin_reckon",
+           "crane_cold", "wren_sad"):
+    FILES["game/images/bust/%s.png" % _n] = "own work, tools/art/make_bust.py (round 4), CC0"
 DIRS = {
     "game/audio/music": "original composition, music_src/render_m1.py, samples VSCO 2 CE / VCSL (CC0) and Salamander Grand (CC-BY 3.0)",
     "game/audio/sfx": "own synthesis, tools/sfx/make_sfx.py, CC0",
@@ -55,6 +74,8 @@ def assets():
 
 
 def credit(path):
+    if path in FILES:
+        return FILES[path]
     if path.startswith("game/images/bg/"):
         stem = re.sub(r"_wide$", "", os.path.splitext(os.path.basename(path))[0])
         return BG.get(stem)

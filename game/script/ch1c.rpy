@@ -188,12 +188,12 @@ label ch1_hook_take:
     "She doesn't waste it."
     show insert sp2_eyes_streak with Dissolve(0.12)
     play sound "audio/sfx/whoosh.ogg"
-    pause 0.8
+    pause 1.3
     hide insert sp2_eyes_streak with Dissolve(0.12)
     "She turns on her heel in one movement, the lance swinging round on its line like the hand of a clock, and the clerk with the knife is suddenly holding nothing, and then he's sitting on the boards holding his wrist, looking very surprised."
     show insert sp2_barb_wrist with Dissolve(0.12)
     play sound "audio/sfx/clang.ogg"
-    pause 0.9
+    pause 1.3
     hide insert sp2_barb_wrist with Dissolve(0.12)
     show cut_barb at cutin(0.5, 1)
     play sound "audio/sfx/clang.ogg"

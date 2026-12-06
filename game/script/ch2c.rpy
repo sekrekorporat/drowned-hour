@@ -57,6 +57,7 @@ label ch2_crane_comes:
 label ch2_chase:
     stop amb fadeout 1.0
     $ fight_start()
+    $ stem("perc", 0.6, 0.3)
     scene black
     show bg arcades at chase_bg
     show ferry_lamps at chase_lamps
@@ -155,6 +156,7 @@ label ch2_bridge:
     $ dh_timeout_check()
     $ stem("str", 1.0, 1.0)
     scene bg old_bridge at bgc
+    show bridge_parapet
     show ferry_bow at bow_bob
     show rain_far
     camera at cam_tilt_up(240, 2.4)

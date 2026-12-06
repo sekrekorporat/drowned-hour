@@ -40,7 +40,7 @@ label ch1_day:
     # ---- his room ----
     scene black with slowfade
     hide screen clock
-    stop amb fadeout 3.0
+    play amb "audio/sfx/amb_room.ogg" fadein 3.0
     nvl clear
     nv "I live above a chandler's on Wick Street, in a room exactly as wide as my bed, with a window that looks at a wall."
     nv "The chandler sells rope and lamp oil and the little brass bells the wardens carry. All day, through the floor, I can hear him testing them, one after another, as if he were trying to find the one note that would wake somebody up."
@@ -56,9 +56,11 @@ label ch1_day:
     nv "If the hour had been mine alone I don't think I'd mind so much. But nothing in this city is ever only yours. Every hour I lose, I lose a piece of somebody else, too, and they don't know. They'll mention it one day: {i}you remember, the night we had the fish{/i}, and I'll smile and say yes."
     nv "That's the real price of the step-in. Not the hour. The lying afterward."
     nvl clear
+    play sound "audio/sfx/bell_far.ogg" volume 0.6
     nv "Downstairs the chandler rings a bell, one clean note, and holds it until it dies."
     nv "Somewhere between that note and the next one, I sleep."
     nvl clear
+    stop amb fadeout 3.0
     jump ch1_shift
 
 label ch1_statement:

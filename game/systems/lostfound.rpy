@@ -134,7 +134,7 @@ init python:
         renpy.music.stop(fadeout=0.5)
         fight_start()
         for ch in ("perc", "str", "lead"):
-            stem(ch, 1.0, 0.5)
+            stem(ch, 0.85, 0.5)  # round 4 (SOUND 03): the three stems at full level clipped the mix
 
 screen music_room():
     tag menu

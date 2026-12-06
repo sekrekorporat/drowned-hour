@@ -102,23 +102,17 @@ transform chase_pillars:
         linear 8.0 xoffset -1280
         linear 0.0 xoffset 0
         repeat
-image chase_arcade = Composite((2560, 720),
-    (0, 0), Solid("#04070a", xysize=(2560, 96)),
-    (0, 96), Solid("#04070a80", xysize=(2560, 22)),
-    (120, 0), Solid("#05080b", xysize=(84, 720)),
-    (760, 0), Solid("#05080b", xysize=(84, 720)),
-    (1400, 0), Solid("#05080b", xysize=(84, 720)),
-    (2040, 0), Solid("#05080b", xysize=(84, 720)))
-## the arch overhead: a black wipe across the frame in 0.35 s
-image arch_wipe = Solid("#020304", xysize=(1600, 720))
+## round 4: SIDE A's drawn scenery (fx/chase_piers.png, fx/ferry_bow.png, fx/bridge_parapet.png); no flat colour blocks
+image chase_arcade = dh_img("images/fx/chase_piers.png", "images/fx/rain_far.png")
+## the arch overhead: the bridge's own stone passes across the frame in 0.35 s and never rests on screen
+image arch_wipe = dh_img("images/fx/bridge_parapet.png", "images/fx/vignette.png")
 transform arch_pass:
     xanchor 0.0 xpos 1300 ypos 0
     linear 0.35 xpos -1700
+    alpha 0.0
 ## the ferry's bow at the bottom of the frame (POV), bobbing
-image ferry_bow = Composite((1280, 160),
-    (0, 60), Solid("#0b0d0f", xysize=(1280, 100)),
-    (420, 20), Solid("#0e1113", xysize=(440, 60)),
-    (610, 0), Solid("#2a2214", xysize=(60, 24)))
+image ferry_bow = dh_img("images/fx/ferry_bow.png", "images/fx/ferry_lamps.png")
+image bridge_parapet = dh_img("images/fx/bridge_parapet.png", "images/fx/vignette.png")
 transform bow_bob:
     subpixel True xalign 0.5 yalign 1.0 yoffset 6
     block:
@@ -132,8 +126,9 @@ transform leap_arc1:
 transform leap_arc2:
     subpixel True xanchor 0.5 yanchor 1.0 pos (760, 600) zoom 0.42
     easein 0.7 pos (330, 650) knot (560, 210)
+## Crane standing on the parapet coping of fx/bridge_parapet.png (coping at y 300-330 of 720)
 transform on_bridge:
-    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 420 zoom 0.5
+    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 308 zoom 0.38
 
 ## ---------------- timed choice ----------------
 ## $ dh_timed = 5.0 ; $ dh_timed_default = 0  before a menu: the choice screen shows a countdown bar and takes the

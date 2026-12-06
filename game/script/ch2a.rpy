@@ -17,13 +17,16 @@ label ch2:
     pause 3.5
     hide screen chapter_card with slowfade
     stop music fadeout 3.0
+    play amb "audio/sfx/amb_room.ogg" fadein 3.0
     window show
     nvl clear
     nv "I wake at two in the afternoon with my boots on and the chandler testing bells under the floor."
+    play sound "audio/sfx/bell_far.ogg" volume 0.6
     nv "For a while I lie still and do the count. Name. Date. The way home. My mother's voice. The seven times table. The colour of Tamsin's scarf."
     nv "Tamsin on the deck of the barge, folding sideways off her crate, the slide rule ringing. That one's there. I wish it weren't."
     nv "Five nights."
     nvl clear
+    stop amb fadeout 2.0
     jump ch2_gazette
 
 label ch2_gazette:
@@ -64,7 +67,7 @@ label ch2_barge:
     ab "Go down. Take her this. Make her eat it in front of you."
     "She puts a bowl in my hands. Rice, an egg, ginger, too much of everything. A bowl for someone you've decided is ill whether she likes it or not."
     hide abena with dissolve
-    scene bg barge_morning at bg_still
+    scene bg barge_cabin at bg_still
     camera at cam_push(1.1, 10.0)
     with dissolve
     show btamsin at bust_in_left
@@ -109,7 +112,7 @@ label ch2_barge:
     jump ch2_tell_beat
 
 label ch2_tell_beat:
-    scene bg barge_morning at bg_still
+    scene bg barge_cabin at bg_still
     camera at cam_reset
     show btamsin at bust_left
     $ menu_key = "ch2_tell"
@@ -175,7 +178,7 @@ label be07:
     return
 
 label ch2_settle_talk:
-    scene bg barge_morning at bg_still
+    scene bg barge_cabin at bg_still
     show btamsin at bust_left
     "Before I go she makes me sit through a lecture, because Tamsin has never let me leave a room without one."
     t "You see them every night. The echoes. You told me once there's a man on the Sluice Row towpath you walk past every evening."
@@ -249,6 +252,7 @@ label ch2_baker_in:
     play sound "audio/sfx/glass.ogg"
     "The echo's edge feels the way the surface of the canal looks: cold, unbroken, waiting. I put my hand on it."
     scene bg bakery at bgc
+    show insert loaf
     show insert_dim
     with flash
     play sound "audio/sfx/impact.ogg"
@@ -268,6 +272,7 @@ label ch2_baker_in:
     nv "Then I don't. There's the sentence, and nothing behind it."
     nvl clear
     hide insert_dim
+    hide insert
     play sound "audio/sfx/heartbeat.ogg"
     camera at cam_reset
     scene bg bakery at bgc

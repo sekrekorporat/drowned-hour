@@ -162,7 +162,8 @@ label ch3_stepin_beat:
     scene bg pier_nine at bg_still
     show rain_far
     camera at cam_reset
-    show cabman as echo_lig at sp_far(0.62), ghost
+    # the echo stands clear of the choice buttons (x <= 0.20) while the menu is up
+    show cabman as echo_lig at sp_far(0.16), ghost
     $ menu_key = "ch3_stepin"
     menu:
         "Keep your eyes on the booth window. Let him go down the steps.":
@@ -172,6 +173,7 @@ label ch3_stepin_beat:
 
 label ch3_stepin_no:
     $ retry_label = None
+    show cabman as echo_lig at sp_far(0.62), ghost
     "I keep my eyes on the lit window of my own booth. On the kettle, on the stove, on the departure board with the 03:00 chalked at the bottom in my hand."
     show cabman as echo_lig at sp_far(0.62), fade_out_sp
     play sound "audio/sfx/splash.ogg" volume 0.5
