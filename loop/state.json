@@ -15,7 +15,8 @@
  },
  "sound_scores": {
   "01": 30,
-  "02": 35
+  "02": 35,
+  "03": 40
  },
  "jobs": {
   "build01": "M1 build job (Parvez msg 38310, 6 Dec 08:48-12:49): plot v4-v6, PLAN v0.2, M1 prologue + chapter 1 = round 1's build ; shipped b22acc9 (gh-pages + release m1)",
@@ -27,7 +28,8 @@
   "meval02": "eaa6 (SOUND 02, 6 Dec 14:34-14:46): SOUND 35/50, iter_02/sound.md (package for round 3); track 4 re-render posted for Parvez msg 38505, board d358",
   "lead02": "de0f (LEAD 02 RESTART by watchdog 4179, 6 Dec 16:05, fable high; finished 16:22: eval 32/50, spec for round 3 written)",
   "build03": "d994 (BUILDER 03, 6 Dec 16:25-18:05): P1 phone menus, P2 Night 2 Settling (9.5k words, BE05-07, timed choice, Almanac 1-2), P3 sound, P4 busts/inserts/text box/staging all done; side/03a merged 17:2x (76b9289 + a2ab63c credits); fixes 91645cf (stems cut on leaving Music Room) and 40bb7b3 (Wren visible in skits); gh-pages 40bb7b3 (phone menu check 8/8, stems 0); head c56b16d; dev.md + shots/dev (18 native + contact_sheet + web/)",
-  "build03a": "SIDE A 03: READY 17:20 (side_a.md), side/03a head acbefd2: 10 busts, 15 inserts, 3 Cleveland CC0 backgrounds; far-shot figures and forecast redraw not delivered (round 2 fallbacks in use)"
+  "build03a": "SIDE A 03: READY 17:20 (side_a.md), side/03a head acbefd2: 10 busts, 15 inserts, 3 Cleveland CC0 backgrounds; far-shot figures and forecast redraw not delivered (round 2 fallbacks in use)",
+  "meval03": "SOUND 03 (6 Dec 18:25-18:40, opus high): SOUND 40/50 (+5), iter_03/sound.md (package for round 4: room tone + chandler bell, whoosh -6 dB, chase opens on drums + Music Room 0.85, bite cue ione_fresh or echo fallback); track 4 r3 posted for Parvez msg 38656 (board 5264, replaces d358)"
  },
  "launchers": {
   "lead01": "a703 (task at 2026-12-06 12:05, set by the M1 build job)",
