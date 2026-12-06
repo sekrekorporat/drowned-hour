@@ -44,12 +44,20 @@ run_path() {
   case $path in n2_main|n3_main) tmo=${DH_TIMEOUT_LONG:-600};; esac
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
       timeout -k 10 $tmo xvfb-run -a -n $xn -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+  # the machine has 6 GB and no swap: when another job's load kills our X server the path did not fail, the display
+  # did ("X connection to :N broken"); run that path once more and say so in the log
+  if grep -q "X connection to .* broken" "$out/run.log" && ! grep -q "^ENDING $path " "$out/autoplay.log" 2>/dev/null; then
+    echo "  $path: X display lost (not a game failure), running it again" >> /tmp/dhcheck/xretry.log
+    mv "$out/run.log" "$out/run_xlost.log"; rm -f "$out/autoplay.log"
+    ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
+        timeout -k 10 $tmo xvfb-run -a -n $((xn + 1)) -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+  fi
 }
 # round 4: paths run DH_JOBS at a time (default 3; each one has its own xvfb display and output folder)
 # each path starts its display search at its own number (400, 403, ...): two "xvfb-run -a" starting together
 # (ours or another job's) could pick the same display and kill each other's X ("X connection to :102 broken",
 # iter 04 re-ship run: main_tamsin and ch1_nothungry lost their display)
-xi=0
+xi=0; rm -f /tmp/dhcheck/xretry.log
 for path in $paths; do
   while [ "$(jobs -rp | wc -l)" -ge "${DH_JOBS:-3}" ]; do wait -n; done
   run_path "$path" $((400 + 3 * xi)) &
@@ -57,6 +65,7 @@ for path in $paths; do
   sleep 2
 done
 wait
+if [ -s /tmp/dhcheck/xretry.log ]; then cat /tmp/dhcheck/xretry.log; fi
 for path in $paths; do
   out=/tmp/dhcheck/$path
   got=$(grep -oE "^ENDING $path [A-Z0-9]+" "$out/autoplay.log" 2>/dev/null | awk '{print $3}' | tail -1)
