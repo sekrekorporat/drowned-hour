@@ -2,7 +2,7 @@
  "project": "THE DROWNED HOUR",
  "standard": "/work/gameloop/STANDARD.md v1 (William msg 37809): LEAD + BUILDER + SIDE a + QA + SOUND; models and tier from /work/gameloop/gate.py",
  "iteration": 2,
- "phase": "build",
+ "phase": "judge",
  "max_iterations": 6,
  "repo": "/work/vn",
  "branch": "main",
@@ -19,14 +19,19 @@
   "build01": "M1 build job (Parvez msg 38310, 6 Dec 08:48-12:49): plot v4-v6, PLAN v0.2, M1 prologue + chapter 1 = round 1's build ; shipped b22acc9 (gh-pages + release m1)",
   "lead01": "c9e9 (LEAD 01, 6 Dec 12:05-13:0x): eval 28/50, spec iter_02 (MAIN packages 1-4, SIDE A package 5)",
   "qa01": "74f2 (QA 01: preliminary qa.md only at LEAD time; web play + check.sh were queued behind the heavy queue)",
-  "meval01": "SOUND 01 (run 12:47-13:10): SOUND 30/50, sound.md; package pasted into iter_02/spec.md as Package 6"
+  "meval01": "SOUND 01 (run 12:47-13:10): SOUND 30/50, sound.md; package pasted into iter_02/spec.md as Package 6",
+  "build02": "3429 (BUILDER 02, 6 Dec 13:00-14:30): P3, P6, P1, P2, P4 done; side/02a merged 13:53; code commit bd07bb8 (gh-pages bd07bb8); check.sh ALL OK; dev.md + shots/dev (13 native + 3 web + contact.jpg)",
+  "build02a": "SIDE A 02: READY 13:52, side/02a head 7dec0f6 (8 period backgrounds CC0/Met Open Access + 2 OFL files), merged by BUILDER 02 at ee09989"
  },
  "launchers": {
   "lead01": "a703 (task at 2026-12-06 12:05, set by the M1 build job)",
   "qa01": "854d (task at 12:06)",
   "meval01": "ae24 (task at 12:07)",
   "build02": "565f (task at 2026-12-06 13:00, set by LEAD 01; BUILDER claude-opus-5-5 xhigh)",
-  "build02a": "2212 (task at 2026-12-06 13:01, set by LEAD 01; SIDE BUILDER a claude-opus-5-5 xhigh)"
+  "build02a": "2212 (task at 2026-12-06 13:01, set by LEAD 01; SIDE BUILDER a claude-opus-5-5 xhigh)",
+  "lead02": "8da6 (task at 2026-12-06 14:32, set by BUILDER 02; LEAD fable high)",
+  "qa02": "3748 (task at 14:33; QA claude-opus-5-5 high)",
+  "meval02": "5562 (task at 14:34; SOUND claude-opus-5-5 high)"
  },
  "gate": {
   "01-judge": {
@@ -39,6 +44,13 @@
    "line1": "GATE FULL for drowned-hour build (10 of 10 accounts open; Fable room 1.34)",
    "line2": "START BUILDER marker build02 model claude-opus-5-5 effort xhigh ; START SIDE BUILDER a marker build02a model claude-opus-5-5 effort xhigh",
    "tier": "FULL"
+  },
+  "02-judge": {
+   "at": "2026-12-06 14:28",
+   "line1": "GATE FULL for drowned-hour judge (10 of 10 accounts open; Fable room 1.30)",
+   "line2": "LEAD model: fable (Fable room 1.30 of a week (>= 0.12))",
+   "tier": "FULL",
+   "lead_model": "fable"
   }
  },
  "hold": "",
@@ -46,7 +58,8 @@
  "notes": [
   "Round 1 judges M1 as shipped by the build job (tag m1 on main). Round cap 6 set by the build job as a starting cap; Parvez (requester), the owner or a manager raises it by changing max_iterations.",
   "Music cues are provisional until Parvez reviews them by ear (asked in the M1 report).",
-  "Round 1 (LEAD 01): 28/50. No hard fail. LEAD own check.sh/shots did not run (heavy queue jammed 12:07-13:00, ticket cancelled); scored from the build job tests/shots of the same commit b22acc9 + hand-run banned-term and clue checks. SOUND 01 file missing, QA 01 preliminary. Round 2 = look + staging (MUST 1 figures, MUST 2 period world + composed peaks, MUST 3 no crash/overlap/phone text)."
+  "Round 1 (LEAD 01): 28/50. No hard fail. LEAD own check.sh/shots did not run (heavy queue jammed 12:07-13:00, ticket cancelled); scored from the build job tests/shots of the same commit b22acc9 + hand-run banned-term and clue checks. SOUND 01 file missing, QA 01 preliminary. Round 2 = look + staging (MUST 1 figures, MUST 2 period world + composed peaks, MUST 3 no crash/overlap/phone text).",
+  "Round 2 build (BUILDER 02): heavyq jammed (tickets waiting since 13:00), check.sh/release/shots ran with nice -n 19 directly (free 4.9 GB). Known gaps in dev.md: figures still angular; ch1a/b/d night scenes keep one rain layer; booth_night and echo_layer miss the 3 dB first-vs-last heuristic. Music still provisional (Parvez keep/redo pending)."
  ],
  "not_before": "2026-12-06T13:10",
  "schedules": {
