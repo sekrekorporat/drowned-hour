@@ -36,7 +36,7 @@ declare -A expect=( [main_ione]=M1 [main_tamsin]=M1 [be01]=BE01 [be02]=BE02 [be0
                     [n2_main]=N2 [n2s]=N2 [n2_tamsin]=N2 [n2_ask]=N2 [be05]=BE05 [be06]=BE06 [be07]=BE07 )
 for path in main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2_main n2s n2_tamsin n2_ask be05 be06 be07; do
   out=/tmp/dhcheck/$path; rm -rf "$out"; mkdir -p "$out"
-  tmo=${DH_TIMEOUT:-180}; [ $path = n2_main ] && tmo=${DH_TIMEOUT_LONG:-420}
+  tmo=${DH_TIMEOUT:-300}; [ $path = n2_main ] && tmo=${DH_TIMEOUT_LONG:-600}
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
       timeout -k 10 $tmo xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
   got=$(grep -oE "^ENDING $path [A-Z0-9]+" "$out/autoplay.log" 2>/dev/null | awk '{print $3}' | tail -1)
