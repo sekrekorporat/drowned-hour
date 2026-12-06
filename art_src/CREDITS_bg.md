@@ -40,7 +40,7 @@ Recipe (re-run from the repo root after `bg_fetch2.py get` has put the sources i
     tools/art/bg_grade.sh art_src/dl2/barge_morning.jpg barge_morning dawn   0.02,0.03,0.96,0.94
     GLOW="0.587,0.339,0.008;0.494,0.374,0.007;0.515,0.429,0.006;0.535,0.425,0.006;0.767,0.400,0.006;0.785,0.398,0.006;0.799,0.394,0.006;0.814,0.395,0.006;0.731,0.420,0.006;0.951,0.390,0.006;0.965,0.394,0.006;0.061,0.413,0.006" \
       tools/art/bg_grade.sh art_src/dl2/canal_night.jpg canal_night etch 0.04,0.0619,0.93,0.70
-    tools/art/bg_grade.sh art_src/dl2/pier_blue.jpg     pier_blue     etch   0.42,0.17,0.53,0.62
+    tools/art/bg_grade.sh art_src/dl2/pier_blue.jpg     pier_blue     etch   0.40,0.17,0.52,0.62
 
 Sources: `bg_fetch2.py get <name> <slot> <key>` with keys met:439343, cma:86510, cma:694136, cma:115267,
 met:343038, cma:153388, cma:103151, cma:102790.
