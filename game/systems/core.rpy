@@ -127,7 +127,7 @@ init -20 python:
             if tuple(a[0]) != tuple(b[0]) or (a[0] and abs(a[2] - b[2]) > 0.01):
                 bad.append("%s:%s/%.2f!=%s/%.2f" % (ch, ",".join(a[0]) or "-", a[2], ",".join(b[0]) or "-", b[2]))
         playing = " ".join("%s=%s@%.2f" % (ch, (",".join(now[ch][0]).split("/")[-1] or "-"), now[ch][2]) for ch in DH_AUDIO_CHANNELS if now[ch][0])
-        dh_log("RETRY %s %s (%s)" % (eid, "OK" if not bad else "MISMATCH " + " ".join(bad), playing or "silence"))
+        dh_log("RETRY %s %s (%s) clock %s" % (eid, "OK" if not bad else "MISMATCH " + " ".join(bad), playing or "silence", store.dh_menu_clock or "-"))
         if DH_AUTOPLAY and not DH_QA:
             renpy.quit()
 
@@ -140,6 +140,7 @@ init -20 python:
     def dh_menu(items, **kwargs):
         if store.menu_key != "be_after":
             store.dh_last_audio = dh_audio_snap()
+            store.dh_menu_clock = store.dh_last_clock   # the time on the HUD at the last real choice (for Try again)
             if store.dh_timed:
                 store.dh_trust_before_timed = store.ione_trust
         if DH_AUTOPLAY and not (DH_QA and not store.dh_autoskip):
@@ -594,9 +595,13 @@ screen chapter_card(num, title, sub=""):
                 text sub font "fonts/CormorantGaramond-Italic.ttf" size dh_tsz(26) color "#b8c7c6" xalign 0.5
 
 default dh_last_clock = ""
+default dh_menu_clock = ""
 screen clock(tm):
     zorder 40
+    ## iter 04 fix: "show screen clock(...)" over a clock already showing is a "replace", not a "show"; without the
+    ## replace handler dh_last_clock kept the scene's first time and "Try again" put 02:40 up at a 02:51 choice
     on "show" action SetVariable("dh_last_clock", tm)
+    on "replace" action SetVariable("dh_last_clock", tm)
     ## Round 4: top-right corner, 16 px margins (it used to sit on the booth board's "PIER NINE" header).
     text tm font "fonts/IBMPlexMono-Regular.ttf" size (28 if renpy.variant("small") else 26) color "#e8c27a" xpos 1.0 xanchor 1.0 xoffset -16 ypos 16 outlines [(2, "#0008", 0, 0)]
 

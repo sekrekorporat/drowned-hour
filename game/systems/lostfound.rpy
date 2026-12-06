@@ -84,8 +84,8 @@ label badend(eid):
     menu:
         "Try again from the last choice" if retry_label:
             stop music fadeout 1.0
-            if dh_last_clock:
-                show screen clock(dh_last_clock)
+            if dh_menu_clock or dh_last_clock:
+                show screen clock(dh_menu_clock or dh_last_clock)
             # round 4: the music, ambience, echo and fight stems that were playing at the last choice come back
             $ dh_audio_restore(dh_last_audio)
             $ dh_retry_check(eid)

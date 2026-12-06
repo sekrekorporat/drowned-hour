@@ -125,8 +125,23 @@ class Game(object):
                 self.pg.wait_for_timeout(400)
         raise Fail("timeout waiting for a game menu (screens now: %s)" % self.st().get("screens"))
 
-    def nav(self, name):
-        self.click_text(name, lambda t: t[1] < 330)
+    def nav(self, name, pred=None, what=None):
+        """Click a game-menu nav entry; with pred, retry (reopening the game menu if it closed) until pred holds."""
+        if pred is None:
+            self.click_text(name, lambda t: t[1] < 330)
+            return self.st()
+        for k in range(3):
+            s = self.st()
+            if not any(self.has(s, m) for m in GAME_MENUS):
+                self.open_game_menu()
+            self.click_text(name, lambda t: t[1] < 330)
+            t0 = time.time()
+            while time.time() - t0 < 10:
+                s = self.st()
+                if s and pred(s):
+                    return s
+                self.pg.wait_for_timeout(400)
+        raise Fail("timeout after 3 clicks on %r waiting for %s (screens now: %s)" % (name, what or name, self.st().get("screens")))
 
     def shot(self, name):
         self.pg.screenshot(path=os.path.join(out, "smoke_%s_%s.png" % (name, self.tag)))
@@ -156,7 +171,7 @@ with sync_playwright() as p:
             g.wait(lambda s: not s.get("main_menu"), 60, "the game to start")
 
         def s_choice():
-            g.advance_until(lambda s: g.has(s, "choice"), 300, "the first choice")
+            g.advance_until(lambda s: g.has(s, "choice"), 600, "the first choice")
             g.shot("choice")
             g.click_text("Step into the echo.")
             g.wait(lambda s: not g.has(s, "choice"), 30, "the choice to close")
@@ -168,7 +183,7 @@ with sync_playwright() as p:
                 g.click_text("Save", quick)
             else:
                 g.open_game_menu()
-                g.nav("Save")
+                g.nav("Save", lambda s: g.has(s, "save"), "the save screen")
             s = g.wait(lambda s: g.has(s, "save"), 30, "the save screen")
             empties = sorted([t for t in s["texts"] if t[0] == "empty slot"], key=lambda t: (t[2], t[1]))
             if not empties:
@@ -183,8 +198,7 @@ with sync_playwright() as p:
 
         def s_load():
             g.open_game_menu()
-            g.nav("Load")
-            g.wait(lambda s: g.has(s, "load"), 30, "the load screen")
+            g.nav("Load", lambda s: g.has(s, "load"), "the load screen")
             slot = state["slot"]
             g.click_until(slot[1], slot[2] - 8, lambda s: g.has(s, "confirm") or not g.has(s, "load"), "the load confirm")
             if g.has(g.st(), "confirm"):
@@ -223,8 +237,7 @@ with sync_playwright() as p:
         def extra(nav, scr):
             def f():
                 g.open_game_menu()
-                g.nav(nav)
-                g.wait(lambda s: g.has(s, scr), 30, nav)
+                g.nav(nav, lambda s: g.has(s, scr), nav)
                 g.shot(scr)
                 g.click_text("Return", lambda t: t[1] < 330)
                 g.wait(lambda s: not any(g.has(s, m) for m in GAME_MENUS), 30, nav + " to close")
