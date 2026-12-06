@@ -144,7 +144,7 @@ label ch3_lighterman:
     play sound "audio/sfx/steps_boards.ogg" volume 0.5
     "A man comes along the boards from the gantry end. A big man in a lighterman's jacket and a tall old hat gone soft with rain, with a boathook over his shoulder that isn't there, walking as men walk when somebody has called them by name from a long way off."
     "He passes the booth. He passes me. He doesn't look at me; echoes never look. He walks to the edge of the pier at the deep-water end, by Bollard Nine, where the steps go down into the black."
-    "Two minutes past two. He went in off this pier on Sunday night, and they found him in the morning, standing upright on the bottom of the Cooper's Stair, three hundred yards away, with his hands at his sides."
+    "Two minutes past two. He went in off this pier on Sunday night, and they found him in the morning, standing upright on the bottom of the Cooper's Stair, a hundred and twenty yards away, with his hands at his sides."
     show bione at bust_left
     show cabman as echo_lig at sp_far(0.62), far_dim
     io "Don't."
@@ -275,6 +275,9 @@ label ch3_current_letgo:
 
 ## ---------------- he holds the hour (partly) ----------------
 label ch3_holder:
+    scene bg booth at bgc
+    with dissolve
+    play amb "audio/sfx/amb_rain_harbour.ogg" fadein 2.0 volume 0.35
     show screen clock("02:40")
     show bione at bust_left
     show btamsin at bust_right

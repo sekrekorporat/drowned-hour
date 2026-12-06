@@ -28,6 +28,10 @@ missing=""
 for n in $need; do grep -rqE "clue\($n\)" game/script || missing="$missing $n"; done
 if [ -n "$missing" ]; then say "CLUES missing:$missing"; fail=1; else say "CLUES: ok ($need)"; fi
 
+say "== drowning ledger (SPEC.md canon table: names, stairs, yards, Gazette ordinals)"
+if lres=$(python3 "$ROOT/tools/ledgercheck.py" "$ROOT/game" 2>&1); then say "  $(echo "$lres" | tail -1)"
+else say "$lres" | sed 's/^/  /'; say "LEDGER: FAIL"; fail=1; fi
+
 [ "${1:-}" = quick ] && { [ $fail = 0 ] && say "ALL OK (quick)" || say "FAILED"; exit $fail; }
 
 say "== autoplay (every path must reach its ending; Night 1 paths stop at M1, Night 2 paths at N2, Night 3 at N3)"

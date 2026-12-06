@@ -95,7 +95,7 @@ label ch3_barge:
     show btamsin grin at bust_right
     t "Huh."
     sor "That's all? Huh?"
-    t "It's a funnel. I've thought so since yesterday. You pour something into the wide end and it comes out at the narrow one. I just don't know what's being poured."
+    t "It touches the nine. Forty yards a stair, and it touches the nine. I've thought something like it since yesterday. Things go down the Cut, Sorin, they don't come up it. I just don't know what's being sent."
     show btamsin at bust_right
     "Abena puts a bowl down in front of me hard enough to make a point. Noodles, the brown broth with the star anise in it, a soft egg, the green onions she cuts so thin you can read through them."
     ab "Eat. Then talk about dead people. Not the other way round."

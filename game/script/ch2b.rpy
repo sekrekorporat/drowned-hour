@@ -118,7 +118,7 @@ label ch2_forecast_talk:
     io "An hour's like a full glass. You can drink it, or you can wait for it to be poured. If you smash it before it's poured, it doesn't go away, clerk. It goes everywhere. Early or late, it spills."
     sor "Spills on what?"
     io "On whatever's nearest. On this pier. On the people at the foot of the Tallow stair, and the Cooper's Stair, and all the stairs above it." 
-    "The {i}Gazette{/i}'s dotted line, walking down the Cut. A funnel, Tamsin said. Water goes faster the closer it gets to the neck."
+    "The {i}Gazette{/i}'s dotted line, walking down the Cut, one stair a night. Like water in a funnel, I think, faster the closer it gets to the neck."
     io "So no. I don't kill it early. I wait for it, and I'm standing in the right place when it comes, with the lance, and the line, and—"
     play sound "audio/sfx/bell_far.ogg"
     show bione hungry at bust_right

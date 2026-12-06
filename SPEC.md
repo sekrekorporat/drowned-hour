@@ -27,6 +27,23 @@ Bad ends: BE01 Overtime · BE02 Warm Coin · BE03 Unarmed · BE04 Curiosity · B
 
 New choices (round 4): ch3_noodles (eat / skip) · ch3_rsvp (Linus / pen) · ch3_guest (wet hands / sign → BE11 / let Tamsin sign, bond ≥ 3) · ch3_pell (nothing / tell → BE09 / lie / the tower, trust ≥ 2) · ch3_noodles2 (eat / skip → BE10 at 3 skips) · ch3_stepin, ch3_current, ch3_current2 (drowned ≥ 5 → BE08) · ch3_split (Ione / Shoreline locked).
 
+## The drowning ledger (canon)
+Round 5 (LEAD 04 MUST 1): Nights 1-3 had told this three ways. This table is the truth; `tools/ledgercheck.py game` (a step
+of check.sh, also in `quick`) fails on any line that disagrees.
+
+| # | Who | Went in | Found | Night | Yards from the Pier Nine booth |
+|---|---|---|---|---|---|
+| 1 | Tobias Wend, 20, bonded courier, Marrow & Sons | Lampwick Bridge, 02:58 | Lampwick landing | 7 nights before Night 1 | 200 |
+| 2 | Albert, 44, lighterman, liked eels | off the Stockade, about 03:00 | Stockade steps | the Tuesday before Night 1 | 160 |
+| 3 | Joss, lighterman, tall soft hat | off Pier Nine, 02:02 | foot of Cooper's Stair, standing upright | Night 1 (found 09:00 on Night 2's morning) | 120 |
+| 4 | Peter, 52, sailmaker, widower, two girls | Tallow stair, 03:40 | Tallow stair | Night 2 (read on Night 3's morning) | 80 |
+
+Order of stairs going down the Cut toward the pier: Lampwick, Stockade, Cooper's, Tallow, Pier Nine; 40 yards apart.
+Counts by morning: Night 1 = 2 dead (Gazette: SECOND DROWNING), Night 2 = 3, Night 3 = 4. Night 4's morning: no body
+(the first clean morning in nine). Not on the ledger: the rope-walk girl, 17, drowned last winter in the ordinary way
+(water in her lungs), unclaimed in the cold room at Tallow; Linus keeps her below the ruled line so he doesn't forget
+she isn't on it. Chain + warden (Ruth, Night 1): the Stockade steps.
+
 ## QA flags (round 4)
 - Autoplay paths (tools/check.sh): Night 1 main_ione, main_tamsin, pro_booth, ch1_nothungry, be01-be04; Night 2 n2_main, n2s, n2_tamsin, n2_ask, n2_timeout, be05-be07; Night 3 n3_main (Night 1 → 3 in one run), n3s, n3_low_bond, n3_tamsin, n3_tower, be08-be11. check.sh also asserts RETRY sound per bad end, TIMEOUT_CHECK, doubles 0, staged hits sounded, credits index, title + phone game-menu screens.
 - Native fixed views: `tools/qa_native.sh <outdir>` (marks now include chart, bell2, bell6, gala1, gala7, lighter, padlock, ending3).
