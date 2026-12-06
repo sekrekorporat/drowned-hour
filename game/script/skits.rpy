@@ -4,8 +4,10 @@
 
 define bal = Character("BALLAST", who_color="#1a1406")
 
+## alpha/xoffset set here: the skit replaces bust_in_right before its fade-in has run, and Ren'Py carries the old
+## transform's state (alpha 0, xoffset 40) into this one, which left Wren invisible in every skit (QA shot, round 3).
 transform wren_bounce:
-    xanchor 0.5 yanchor 1.0 xpos 0.78 ypos 572
+    xanchor 0.5 yanchor 1.0 xpos 0.78 ypos 572 alpha 1.0 xoffset 0
     easeout 0.12 yoffset -26
     easein 0.14 yoffset 0
 
