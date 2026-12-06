@@ -211,7 +211,9 @@ init python:
     import math as _dh_math
     def dh_count_text(st, at, label, total):
         left = max(0, int(_dh_math.ceil(total - st)))
-        return Text("%s in %d…" % (label, left), size=dh_tsz(20), color="#d9b26a", kerning=2), 0.1
+        # round 5: dark outline, the count was faint over the pale fog frame of Night 4 (shots/dev/n4/timed4.png)
+        return Text("%s in %d…" % (label, left), size=dh_tsz(20), color="#d9b26a", kerning=2,
+                    outlines=[(3, "#0b0f12d0", 0, 0)]), 0.1
 
 screen choice(items):
     style_prefix "choice"
