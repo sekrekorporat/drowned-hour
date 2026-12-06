@@ -80,6 +80,48 @@ label prologue:
     "I don't remember doing it. I remember that it was the kettle. That's not the same thing, but in this job you learn to take what the night gives you and not count the change."
     $ clue(3)
 
+    # ---- 02:44, the last fare ----
+    show screen clock("02:44")
+    play sound "audio/sfx/steps_boards.ogg"
+    "At a quarter to three, footsteps on the boards. Real ones. The boards answer them, a hollow knock for every stride, the way they have answered every boot that ever came down Pier Nine."
+    "I didn't know until this year that I listen for that. I do. It's the first thing I listen for."
+    "A tidewarden comes out of the rain with her hood up and her bell held flat against her hip so it won't ring. Harbourmaster's Office: oilskin cape, brass whistle, a boathook over one shoulder like a fishing rod she has given up on."
+    "She's young. Younger than me. The rain runs off the peak of her hood in a single silver string."
+    tw "One for the three o'clock. Stockade Quay."
+    sor "One silver, two copper."
+    tw "Board says {i}as the clerk sees fit{/i}."
+    sor "The clerk sees fit to charge one silver, two copper."
+    "She snorts and counts it out onto the brass tray under the glass: a silver bit worn smooth as a pebble, and two coppers gone green at the edges."
+    play sound "audio/sfx/coin.ogg"
+    "I pick them up the way I pick up every coin after midnight. Not looking at them. Weighing them with the pads of my fingers."
+    "Cold. Wet and cold, the way coins ought to be in December. I drop them in the drawer, on top of Dace's rule, and punch her ticket. Ballast opens one eye at the noise of the punch and shuts it again in disgust."
+    tw "You're the clerk who never rings."
+    sor "I'm the clerk who's never needed to."
+    tw "Office says there's a bell on every booth on the lower piers, and only one that's never been pulled."
+    "She nods past me at it. A brass bell on an iron bracket above the window, its rope coming in through a hole in the frame and tied off on a cleat by my elbow so the wind can't play it."
+    "There's verdigris on the knot. I've never touched it."
+    tw "Deputy Calloway's orders, from this week. Anyone on the boards after midnight sees anything they don't like the look of, they pull that rope and keep pulling. Someone'll come."
+    sor "Anything?"
+    tw "Anything."
+    "She says it carefully, like someone handing over a parcel that somebody else has wrapped."
+    sor "This is about the courier."
+    "It was in the {i}Lampwick Gazette{/i} last week, at the bottom of page three, under a notice about the price of lamp oil. {i}Young man drowned at the Lampwick landing. Believed to have slipped.{/i}"
+    "I read it on the noodle barge at breakfast. I thought: the Lampwick landing is just across the water from me. Then I thought about my noodles."
+    tw "It's about the stairs. Office wants the canal stairs walked every hour till dawn, and there aren't enough of us to walk them, so here I am, walking them. And here I am going home."
+    tw "Slipped, the Gazette said. Lot of people slipping this winter."
+    "She doesn't say anything else, and she doesn't need to. In the lower wards you don't ask why, and you especially don't ask a tidewarden, in case she tells you."
+    "She looks out past me at the canal: the black water, the bridge, the empty landing on the far side."
+    tw "Don't know how you stand it. Sitting out here all night, looking at that."
+    sor "I don't look at it. I keep my eyes on my tea."
+    "She laughs, short and surprised, and the bell at her hip gives one small chink before she can catch it. We both go still. Nothing answers."
+    tw "Good tea?"
+    sor "Terrible."
+    tw "Best kind."
+    play sound "audio/sfx/steps_boards.ogg"
+    "She takes her ticket and goes down the boards to the 03:00, and her steps knock all the way to the gangplank, every one of them answered."
+    "The ferryman hands her down under the awning. Her lamp goes into the cabin and turns small and gold behind the steamed glass. The ferry rocks once under her weight and settles, and I pour another cup, and that's the last fare of the night."
+    "I sell forty a night, give or take. You'd think I'd remember them. I remember the coins."
+
     # ---- 02:51, the courier ----
     show screen clock("02:51")
     stop music fadeout 4.0
@@ -125,7 +167,6 @@ label pro_stay:
     "I don't watch the end. I've seen enough ends."
     "When I look up again at three minutes past three, the landing is empty, and the rain has found its old note, and something has changed that I can't name, the way a room changes when somebody in it has stopped pretending to be asleep."
     "He looked at me. Echoes don't look at anyone. I tell myself that twice and believe it neither time."
-    "And because I'm already not keeping my eyes on my tea, I look at the pier instead. Which is how I see it."
     $ forecast = 0
     jump pro_forecast
 
@@ -160,6 +201,11 @@ label pro_step_in:
     nvl clear
     nv "Behind me, nothing."
     nv "That's the problem."
+    nvl clear
+    nv "Eleven letters for Marrow & Sons, bonded, every flap sealed in green wax. Two for the Exchange on Stockade Quay. One for a chandler on Saltpan Row. One for a widow on Heron Stair who tips in barley sugar and calls me {i}young Mercury{/i}, which I had to look up."
+    nv "Bonded means that if a letter goes astray they take it out of my wages, and if I'm late they take it out of my pride. I've been bonded since the spring. I have never once been late."
+    nv "The watch was my father's. It gains nothing and loses nothing. I set it every morning by the Exchange bell, and every morning it's already right, and every morning that pleases me more than it should."
+    nv "The pear is from the fruit woman under the arcade, who gives one to the night boy because I remind her of somebody. I was saving it for the last stair."
     $ stem("str", 0.8, 1.5)
     nv "He was there at the arcade. Tall, in a grey coat, with a voice like a clerk reading out a sum."
     nv "{i}Excuse me. Would you have the time?{/i}"
@@ -276,15 +322,42 @@ label pro_let_go:
     "{font=fonts/IBMPlexMono-Regular.ttf}{size=20}{color=#d9b26a}−1 hour   (drowned [drowned]){/color}{/size}{/font}"
     "That's the price. It has always been the price. Most nights I can even tell myself it's fair."
     "I pour the tea away. I don't look at the water."
-    "I look at the pier instead, which is how I see it."
     jump pro_forecast
 
 label pro_forecast:
-    show screen clock("03:12")
+    # ---- 03:04, closing up ----
+    show screen clock("03:04")
     camera at cam_reset
+    scene bg booth at bgc
+    show rain_far
+    show rain_glass
+    with dissolve
+    "The 03:00 has gone. I watch her lamps shrink down the harbour toward Stockade Quay until the rain closes over them like a lid."
+    "Closing up takes eleven minutes. I know because I've done it three hundred and some nights, and Dace did it for eleven years before me, and nobody in all that time has found a way to make it take ten."
+    "Takings out of the drawer. Silver in the canvas bag, copper in the leather one. Forty-one fares in the tide-ledger, in the column marked RECEIVED. One cake in a hatbox, not charged."
+    play sound "audio/sfx/paper.ogg"
+    "Then the column marked REMARKS, where the clerk writes down anything the Company ought to know about the night."
+    "The pen hangs over it. The nib gathers a bead of ink and holds it, the way the harbour held its breath at nine minutes to three."
+    "{i}02:51 to 02:59. A man who died on the Lampwick landing six nights ago looked at me tonight.{/i}"
+    "I don't write that. The Company doesn't want to know it. Nobody wants to know it, which is a rule as well, the first one anybody in the lower wards ever learns."
+    "{font=fonts/IBMPlexMono-Regular.ttf}{size=22}REMARKS: Rain. Nothing to report.{/size}{/font}"
+    "The column above my entry says the same thing all the way up the page, night after night. {i}Rain. Nothing to report.{/i} It's the most honest lie on the harbour. Everybody who has ever sat in this chair has told it."
+    "Ballast gets up, turns round twice on the ticket punch, and sits facing the window with his tail wrapped over his feet. His ears go flat."
+    "He's looking at the pier."
+    "Cats are supposed to see the drowned. Everybody's grandmother says so. In a year Ballast has never looked at a single echo. He looks at my sandwiches, at the kettle, at the door when it's time for his fish."
+    "He has never looked at the water like this."
+    "Lamp down. Kettle off the ring. Coat on: still damp at the shoulders, the scorched cuff stiff against my wrist."
+    "Last of all, the chain. There's one across the head of the boards when the ferries stop, so that nobody drunk walks off the end of Pier Nine looking for the 03:00. Someone has to go out in the rain and hook it, and the someone is me."
+    play sound "audio/sfx/door.ogg"
     scene bg pier_nine at bgc
     show rain_far
     with dissolve
+    play sound "audio/sfx/steps_boards.ogg"
+    "My boots on the boards. Every step answered."
+    "I catch myself counting them, for no reason, the way you count your change twice in a strange shop."
+    "The chain is cold and heavy and smells of the harbour. I hook it. I turn to go back to the booth."
+    "And because Ballast was looking, I look at the pier."
+    show screen clock("03:12")
     "Bollard Nine, at the end of the boards, where the night ferry ties up. Someone is lying beside it."
     "I know he isn't real before I know anything else. The rain goes into his coat and doesn't come out. His boots point at the sky."
     show forecast_body at Transform(xalign=0.55, yalign=0.86, alpha=0.6) with dissolve

@@ -24,3 +24,4 @@ progress/OFF
 loop/OFF
 loop/iter_*/shots/
 tools/webqa/tq.*
+progressive_download.txt

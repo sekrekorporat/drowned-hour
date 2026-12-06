@@ -125,6 +125,7 @@ define pim = Character("PIM", who_color="#1a1406")
 define w = Character("WREN", who_color="#1a1406", what_color="#dff0ff")
 define cou = Character("COURIER", who_color="#1a1406", what_color="#cfe7ee", what_italic=True)
 define sor = Character("SORIN", who_color="#1a1406")
+define tw = Character("TIDEWARDEN", who_color="#1a1406")
 define vo = Character("???", who_color="#1a1406", what_color="#bfe0d8", what_italic=True)
 define e = Character("THE ECHO", who_color="#1a1406", what_color="#cfe7ee", what_italic=True)
 
@@ -319,7 +320,11 @@ screen clock(tm):
 
 screen placeholder_note():
     zorder 60
-    text "art: PLACEHOLDER (silhouettes + processed CC0 photos)" font "fonts/IBMPlexSansCondensed-Regular.ttf" size 14 color "#ffffff88" xalign 0.01 yalign 0.995
+    # top-left: the bottom-left corner belongs to the textbox's "ADMIT ONE" stamp (they overlapped in the 10:35 shots)
+    frame:
+        background Solid("#00000066")
+        xpos 8 ypos 8 padding (8, 3)
+        text "art: PLACEHOLDER (silhouettes + processed CC0 photos)" font "fonts/IBMPlexSansCondensed-Regular.ttf" size 14 color "#ffffffaa"
 
 init 999 python:
     # QA/autoplay: always open a 1280x720 window (a smaller desktop in an earlier run gets remembered otherwise).
