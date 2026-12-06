@@ -204,9 +204,19 @@ style input:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
+## Round 5 (QA 04 S2 bug 1): the countdown number is drawn by a DynamicDisplayable from the screen's shown time.
+## Round 4 counted it with `timer 1.0 repeat True action SetScreenVariable(...)`, which restarted the interaction
+## every second; on a slow web frame a click on an option fell between those restarts and was lost (6 of 6 tries).
+init python:
+    import math as _dh_math
+    def dh_count_text(st, at, label, total):
+        left = max(0, int(_dh_math.ceil(total - st)))
+        return Text("%s in %d…" % (label, left), size=dh_tsz(20), color="#d9b26a", kerning=2), 0.1
+
 screen choice(items):
     style_prefix "choice"
-    default _dh_left = int(dh_timed + 0.5)
+    ## made once per menu (a screen `default`), so its shown-time clock never restarts while the menu is up
+    default _dh_count = DynamicDisplayable(dh_count_text, (dh_timed_label or items[min(dh_timed_default, len(items) - 1)].caption.rstrip(".")).lower(), dh_timed) if dh_timed else Null()
 
     vbox:
         ypos (dh_choice_y or 440)
@@ -224,8 +234,7 @@ screen choice(items):
                 spacing 6
                 bar value AnimatedValue(0.0, dh_timed, dh_timed, dh_timed) xsize 760 ysize 14 left_bar Solid("#d9b26a") right_bar Solid("#2a2a2a80")
                 ## Round 4: the bar says what happens when it runs out ("hold her straight in 5… 4…").
-                text "%s in %d…" % ((dh_timed_label or items[min(dh_timed_default, len(items) - 1)].caption.rstrip(".")).lower(), _dh_left) size dh_tsz(20) color "#d9b26a" xalign 0.5 kerning 2
-        timer 1.0 repeat True action SetScreenVariable("_dh_left", max(0, _dh_left - 1))
+                add _dh_count xalign 0.5
         timer dh_timed action _dh_def
 
 

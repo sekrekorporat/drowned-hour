@@ -91,6 +91,8 @@ label badend(eid):
                 show screen clock(dh_menu_clock or dh_last_clock)
             # round 4: the music, ambience, echo and fight stems that were playing at the last choice come back
             $ dh_audio_restore(dh_last_audio)
+            ## Round 5 (QA 04 S3 bug 10): Back after "Try again" walked back into the death; the retry is a clean return.
+            $ renpy.block_rollback()
             $ dh_retry_check(eid)
             $ renpy.jump(retry_label)
         "Return to the title":
