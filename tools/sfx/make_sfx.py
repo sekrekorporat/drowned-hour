@@ -32,10 +32,12 @@ def reverb(x, rt=1.6, wet=0.3):
     y = y / (np.max(np.abs(y)) + 1e-9) * np.max(np.abs(x))
     out = np.zeros(len(y)); out[: len(x)] += x * (1 - wet); out += y * wet
     return out
-def save(name, x, stereo_w=0.0, gain=0.9):
+def save(name, x, stereo_w=0.0, gain=0.9, loop=False, af=None):
     x = x / (np.max(np.abs(x)) + 1e-9) * gain
     if stereo_w:
-        d = int(SR * 0.011); r = np.concatenate([np.zeros(d), x])[: len(x)]
+        d = int(SR * 0.011)
+        # loops: the 11 ms widening delay wraps around (round 2: a zero-filled start made a click at the seam)
+        r = np.roll(x, d) if loop else np.concatenate([np.zeros(d), x])[: len(x)]
         st = np.stack([x, x * (1 - stereo_w) + r * stereo_w], 1)
     else:
         st = np.stack([x, x], 1)
@@ -44,8 +46,8 @@ def save(name, x, stereo_w=0.0, gain=0.9):
         with wave.open(wp, "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((st * 32767).astype(np.int16).tobytes())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wp, "-c:a", "libvorbis", "-q:a", "5",
-                        os.path.join(OUT, name + ".ogg")], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wp] + (["-af", af] if af else []) +
+                       ["-c:a", "libvorbis", "-q:a", "5", os.path.join(OUT, name + ".ogg")], check=True)
     print("wrote", name)
 
 def drops(d, rate, lo, hi, amp=0.25):
@@ -72,7 +74,8 @@ d = 16.0; n = int(SR * d)
 x = lp_fast(rng.standard_normal(n), 220) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * np.arange(n) / SR * 0.35)))
 x += drops(d, 14, 300, 700, 0.3)
 xf = int(SR * 1.0); x[:xf] = x[:xf] * np.linspace(0, 1, xf) + x[-xf:] * np.linspace(1, 0, xf); x = x[:-xf]
-save("amb_water", x, 0.5, 0.5)
+xf = int(SR * 0.05); x[:xf] = x[:xf] * np.linspace(0, 1, xf) + x[-xf:] * np.linspace(1, 0, xf); x = x[:-xf]   # + 50 ms seam fold
+save("amb_water", x, 0.5, 0.5, loop=True)
 
 # 3 drawer (wooden slide + knock)
 d = 0.7; n = int(SR * d); tt = t(d)
@@ -124,7 +127,7 @@ save("impact", reverb(imp, 1.2, 0.2))
 d = 2.4; tt = t(d)
 cl = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * dc) for f, a, dc in ((523, 1, 3), (1307, .7, 4), (2190, .5, 5), (3411, .4, 7), (4870, .3, 9)))
 cl += bp_fast(rng.standard_normal(len(tt)), 2000, 9000) * np.exp(-tt * 60) * 2
-save("clang", reverb(cl, 1.6, 0.3), 0.5)
+save("clang", reverb(cl, 1.6, 0.3), 0.5, af="alimiter=limit=0.80:attack=1:release=60:level=disabled")   # was +0.3 dBTP
 
 # 11 whoosh (lance swing / dash)
 d = 0.8; n = int(SR * d); tt = t(d)
