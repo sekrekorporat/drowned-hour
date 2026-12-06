@@ -180,6 +180,21 @@ init -20 python:
             store.dh_autoskip = False
             renpy.config.skipping = None
             renpy.show_screen("qa_snap", name=name)
+        elif DH_QA.startswith("strip:") and name.startswith(DH_QA[6:] + "_"):
+            # round 4: DH_QA=strip:<seq> saves <seq>_1..<seq>_5.png in one launch (5-frame strips of a sequence)
+            store.dh_autoskip = False
+            renpy.config.skipping = None
+            renpy.show_screen("qa_strip", name=name)
+
+    def qa_strip_take(name):
+        dh_log("QA_STRIP " + name)
+        if not renpy.emscripten:
+            renpy.screenshot(os.path.join(DH_OUT, name + ".png"))
+            if name.endswith("_5"):
+                os._exit(0)
+        store.dh_autoskip = True
+        renpy.config.skipping = "fast"
+        renpy.restart_interaction()
 
     def dh_ending(eid):
         persistent.endings = (persistent.endings or set()) | {eid}
@@ -248,6 +263,9 @@ default dh_autoskip = False
 
 screen qa_menus_go():
     timer 5.0 action ShowMenu("history")
+
+screen qa_strip(name):
+    timer 2.2 action [Hide("qa_strip"), Function(qa_strip_take, name)]
 
 screen qa_snap(name):
     timer 3.5 action Function(qa_take, name)

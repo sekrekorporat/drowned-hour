@@ -68,6 +68,7 @@ label ch2_chase:
     with flash
     play sound "audio/sfx/whoosh.ogg"
     show screen clock("02:38")
+    $ qa_mark("sp3_1")
     "The {i}Constance{/i} comes off the pier steps with a shove of her bow and a hiss from her boiler, and the Cut opens in front of us like a street at night: black water, lamps on either bank, the arcades going by on the left in a long colonnade of stone."
     show insert tiller with insert_in
     play sound "audio/sfx/clang.ogg"
@@ -97,6 +98,7 @@ label ch2_chase:
     sor "The arches are lower than the funnel."
     io "Then duck."
     show arch_wipe at arch_pass
+    $ qa_mark("sp3_2")
     play sound "audio/sfx/whoosh.ogg"
     camera at cam_pulse(1.06)
     "We go under the first arch with a foot to spare and the smoke from the funnel rolling back over us, black and hot and full of sparks. Then the second. Then the third. The arcade pillars go by like the teeth of a comb."
@@ -125,6 +127,7 @@ label ch2_chase_arch:
     $ dh_timed_default = 1
     $ dh_timed_label = "hold her straight"
     $ qa_mark("timed")
+    $ qa_mark("sp3_3")
     $ menu_key = "ch2_timed"
     menu:
         "Throw the tiller over. Put the bow on the bank for her.":
@@ -167,10 +170,12 @@ label ch2_bridge:
     show crane bridge at on_bridge
     "And on it, in the middle of the parapet, with his hat back on, stands Crane."
     $ qa_mark("sp3")
+    $ qa_mark("sp3_4")
     "He's not running any more. He's waiting for us, as a man waits on a platform. The {i}Constance{/i} will pass right under him."
     "If he steps down onto her deck, there is nothing Ione can do about it, because on a vessel, with a ticket, he's a passenger, and passengers can go where they like."
     show crane bridge at on_bridge, far_dim
     show bcrane smile at bust_left
+    $ qa_mark("sp3_5")
     cr "Mr Hale! A single to the Tallow stair, if you please. I'll pay on board."
     "He holds out a card over the parapet: one of my tickets, from my booth, sold to somebody on some night I don't remember. The date is blank. It hasn't been punched."
     "My ticket punch is on its cord round my wrist. I don't remember putting it there."

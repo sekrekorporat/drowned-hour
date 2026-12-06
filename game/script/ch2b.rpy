@@ -172,11 +172,13 @@ label ch2_bite_give:
     play sound "audio/sfx/door.ogg"
     "I unlock the booth door. The cold comes in with the rain, and she doesn't."
     "She waits on the threshold the way the people on the drowned steps wait at the waterline, for long enough that I understand she's waiting to be asked."
+    $ qa_mark("bite_1")
     sor "Come in, then. Before the one o'clock boat sees."
     show bione hungry at bust_center
     camera at cam_push(1.1, 2.5)
     show insert ione_kneel with insert_in
     $ qa_mark("bite")
+    $ qa_mark("bite_2")
     "She kneels on the boards of the booth, so that her head is lower than my hand, and takes my wrist in both of hers. Her fingers are cold all the way through, river-cold, cold the way stone is in a crypt."
     "She turns my hand over and looks at the blue lines under the skin, and her face does something I've never seen a face do: it looks grateful and ashamed at once, completely, with nothing held back."
     show insert bite with insert_in
@@ -184,6 +186,7 @@ label ch2_bite_give:
     play sound "audio/sfx/heartbeat.ogg"
     camera at cam_pulse(1.06)
     pause 2.0
+    $ qa_mark("bite_3")
     if ione_trust >= 1:
         "It doesn't hurt the way I thought it would. There's a pressure, then a cold that goes in at a point and spreads, ink in water, and I feel my pulse turn round and go the other way, toward her."
         "She drinks the way you drink from a stream with your hands: carefully, so as not to muddy it. She stops long before she has to. I feel the moment she makes herself stop, a pull and then a letting go, like a fish deciding not to take the hook."
@@ -196,12 +199,14 @@ label ch2_bite_give:
     hide insert_dim
     hide insert bite
     with insert_in
+    $ qa_mark("bite_4")
     play sound "audio/sfx/heartbeat.ogg" volume 0.5
     "And something goes with the blood."
     "This afternoon, on the deck of the {i}Patience{/i}, Abena was singing to the pot."
     "An old ferry song, a tune that went down and down and lifted at the end of every verse, and I was humming it on the way to the towpath and on the way to the pier and while I made the tea."
     "I try to hum it now, and there's nothing. I remember that there was a tune. I remember that I liked it. The notes have gone over to her side of the glass."
     show bione after at bust_center
+    $ qa_mark("bite_5")
     camera at cam_reset
     "She sits back on her heels. There's colour in her face, faint, the colour of a lamp seen through fog. Her hands have stopped shaking."
     "Under her breath, without seeming to know it, she is humming a tune that goes down and down, and lifts."
