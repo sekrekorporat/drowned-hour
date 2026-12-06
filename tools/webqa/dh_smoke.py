@@ -108,15 +108,22 @@ class Game(object):
         raise Fail("timeout %ds advancing to %s (screens now: %s)" % (timeout, what, self.st().get("screens")))
 
     def open_game_menu(self):
-        s = self.st()
-        quick = lambda t: t[2] > 600
-        if self.find("Prefs", quick, s):
-            self.click_text("Prefs", quick)
-        elif self.find("Menu", quick, s):
-            self.click_text("Menu", quick)
-        else:
-            self.pg.keyboard.press("Escape")   # no quick menu on screen (desktop): the game-menu key
-        return self.wait(lambda s: any(self.has(s, m) for m in GAME_MENUS), 30, "a game menu")
+        quick = lambda t: t[2] > 560
+        for k in range(3):
+            self.pg.wait_for_timeout(1200)   # let a closing menu's dissolve finish first
+            s = self.st()
+            t = self.find("Prefs", quick, s) or self.find("Menu", quick, s)
+            if t and k < 2:
+                self.click(t[1], t[2])
+            else:
+                self.pg.keyboard.press("Escape")   # no quick menu on screen (or it did not react): the game-menu key
+            t0 = time.time()
+            while time.time() - t0 < 8:
+                s = self.st()
+                if s and any(self.has(s, m) for m in GAME_MENUS):
+                    return s
+                self.pg.wait_for_timeout(400)
+        raise Fail("timeout waiting for a game menu (screens now: %s)" % self.st().get("screens"))
 
     def nav(self, name):
         self.click_text(name, lambda t: t[1] < 330)
@@ -156,7 +163,7 @@ with sync_playwright() as p:
 
         def s_save():
             g.advance_until(lambda s: g.has(s, "say"), 60, "a say line")
-            quick = lambda t: t[2] > 600
+            quick = lambda t: t[2] > 560
             if g.find("Save", quick):
                 g.click_text("Save", quick)
             else:
@@ -194,14 +201,16 @@ with sync_playwright() as p:
             before = say_text(s)
             g.advance_until(lambda s: g.has(s, "say") and say_text(s) and say_text(s) != before, 30, "the next line")
             now = say_text(g.st())
-            quick = lambda t: t[2] > 600
+            quick = lambda t: t[2] > 560
             g.click_text("Back", quick)
             g.wait(lambda s: say_text(s) and say_text(s) != now, 30, "rollback to change the line")
 
         def s_badend():
             g.advance_until(lambda s: g.has(s, "choice") and g.find("Hold on", None, s), 400, "the pro_hold choice")
             g.click_text("Hold on")
-            g.advance_until(lambda s: g.has(s, "badend_card"), 120, "the bad-end card")
+            # the card is a timed screen, then the retry menu; either one proves the bad end was reached
+            g.advance_until(lambda s: g.has(s, "badend_card") or (g.has(s, "choice") and g.find("Try again", None, s)),
+                            120, "the bad-end card")
             g.shot("badend")
 
         def s_retry():

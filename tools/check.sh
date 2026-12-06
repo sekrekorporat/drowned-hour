@@ -39,16 +39,21 @@ declare -A expect=( [main_ione]=M1 [main_tamsin]=M1 [be01]=BE01 [be02]=BE02 [be0
                     [be08]=BE08 [be09]=BE09 [be10]=BE10 [be11]=BE11 )
 paths="n2_main n3_main main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2s n2_tamsin n2_ask be05 be06 be07 n2_timeout n3s n3_low_bond n3_tamsin n3_tower be08 be09 be10 be11"
 run_path() {
-  local path=$1 out=/tmp/dhcheck/$1 tmo=${DH_TIMEOUT:-300}
+  local path=$1 out=/tmp/dhcheck/$1 tmo=${DH_TIMEOUT:-300} xn=${2:-99}
   rm -rf "$out"; mkdir -p "$out"
   case $path in n2_main|n3_main) tmo=${DH_TIMEOUT_LONG:-600};; esac
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
-      timeout -k 10 $tmo xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+      timeout -k 10 $tmo xvfb-run -a -n $xn -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
 }
 # round 4: paths run DH_JOBS at a time (default 3; each one has its own xvfb display and output folder)
+# each path starts its display search at its own number (400, 403, ...): two "xvfb-run -a" starting together
+# (ours or another job's) could pick the same display and kill each other's X ("X connection to :102 broken",
+# iter 04 re-ship run: main_tamsin and ch1_nothungry lost their display)
+xi=0
 for path in $paths; do
   while [ "$(jobs -rp | wc -l)" -ge "${DH_JOBS:-3}" ]; do wait -n; done
-  run_path "$path" &
+  run_path "$path" $((400 + 3 * xi)) &
+  xi=$((xi + 1))
   sleep 2
 done
 wait
