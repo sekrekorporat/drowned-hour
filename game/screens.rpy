@@ -238,6 +238,7 @@ style choice_vbox:
 style choice_button is default:
     properties gui.button_properties("choice_button")
     yminimum 72
+    activate_sound "audio/sfx/paper.ogg"
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -360,6 +361,7 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    activate_sound "audio/sfx/paper.ogg"
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
@@ -835,6 +837,11 @@ screen preferences():
 
                             if config.sample_sound:
                                 textbutton _("Test") action Play("sound", config.sample_sound)
+
+                    label _("Ambience")
+
+                    hbox:
+                        bar value Preference("mixer ambience volume")
 
 
                     if config.has_voice:

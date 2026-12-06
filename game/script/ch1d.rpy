@@ -15,6 +15,7 @@ label ch1_day:
     "You have to know where to look. The high-water line runs along every wall in the lower wards at the height of a tall man's hat, a brown stripe no limewash will cover. Above it the city is ordinary. Below it, every door was hung twelve years ago in the same month by the same three carpenters, and you can tell, because they all stick in the same weather."
     "I walk under the stripe the whole way home. Most people in the lower wards do. We learned to stoop before we learned to stop noticing."
     camera at cam_whip(-300, 0.5)
+    play sound "audio/sfx/whoosh.ogg"
     "Halfway along the quay, a gang of children is playing Gates."
     "Every child in the lower wards knows Gates. One of them is the Harbourmaster. He stands on a bollard with his arms out like a lock-gate, and the others run up and down the quay, and he counts slowly to twelve, and on twelve he shouts {i}shut!{/i} and brings his arms down."
     "Whoever is on the wrong side of the bollards when the arms come down has to lie flat on the stones and be drowned until the next round."

@@ -45,6 +45,10 @@ for path in main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2
   else say "  $path -> '${got:-none}' (expected ${expect[$path]})  FAIL; see $out/run.log and $ROOT/traceback.txt"; fail=1; fi
 done
 
+say "== every staged hit (whip, cut-in, flash, shake, pulse) has a sound within 2 lines"
+if hres=$(python3 "$ROOT/tools/sound/hits.py" "$ROOT/game/script" 2>&1); then say "  $(echo "$hres" | head -1)  ok"
+else say "  FAIL: $hres"; fail=1; fi
+
 say "== title-menu screens (round 1 shipped a crash here that no test opened)"
 for mark in lostfound musicroom credits; do
   out=/tmp/dhcheck/menu_$mark; rm -rf "$out"; mkdir -p "$out"

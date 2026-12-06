@@ -213,7 +213,7 @@ define e = Character("THE ECHO", who_color="#1a1406", what_color="#cfe7ee", what
 
 ## ---------------- audio ----------------
 init python:
-    renpy.music.register_channel("amb", "music", loop=True)
+    renpy.music.register_channel("amb", "ambience", loop=True)
     renpy.music.register_channel("echo", "music", loop=True)
     renpy.music.register_channel("stem_perc", "music", loop=True, tight=True)
     renpy.music.register_channel("stem_str", "music", loop=True, tight=True)

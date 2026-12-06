@@ -245,10 +245,10 @@ label ch2_baker_in:
     camera at cam_push(1.25, 3.0)
     play sound "audio/sfx/glass.ogg"
     "The echo's edge feels the way the surface of the canal looks: cold, unbroken, waiting. I put my hand on it."
-    play sound "audio/sfx/impact.ogg"
     scene bg bakery at bgc
     show insert_dim
     with flash
+    play sound "audio/sfx/impact.ogg"
     camera at cam_drown
     nvl clear
     nv "Then I'm warm. I'm warm to the bone, an oven-warmth, the heat of a man who has stood at the bake since four in the morning, and my arms ache in a place I've never had an ache, and the loaf under my elbow is still hot through the paper."

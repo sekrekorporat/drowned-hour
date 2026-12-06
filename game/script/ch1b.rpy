@@ -106,6 +106,7 @@ label ch1_shift:
     "He reaches up out of the enormous sleeve and puts a coin on the counter, and slides it across to me with one finger."
     pim "For your trouble."
     show cut_coin at cutin(0.45, 1)
+    play sound "audio/sfx/line.ogg" volume 0.6
     "It's a half-crown, but not the ordinary kind. The face is the sea-wall, not the old king. Around the rim: {b}HIGH WATER MEMORIAL{/b}. On the reverse, in tiny raised numerals, {b}03:12{/b}."
     $ clue(14)
     "They struck them for the tenth anniversary. Nobody spends them; people keep them in drawers."
@@ -269,6 +270,7 @@ label be04:
     "The boards are old. I go through them like a letter through a slot."
     scene deepwater
     with flash
+    play sound "audio/sfx/impact.ogg"
     "The last thing I hear, in the black, is the voice, still calling my name, patiently, to the next one."
     camera at cam_reset
     call badend("BE04")

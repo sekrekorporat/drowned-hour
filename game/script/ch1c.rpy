@@ -39,6 +39,7 @@ label ch1_fight:
     show rain_far
     show rain_near
     with flash
+    play sound "audio/sfx/impact.ogg"
     pause 0.3
     camera at cam_tilt_up(-260, 1.6)
     scene bg gantry at bgc
@@ -60,6 +61,7 @@ label ch1_fight:
     "A whaler's lance as long as she is tall, barbed at the head, a coil of tarred line running from its butt to her hip."
     "A diver's canvas jacket, torn at the shoulder, patched with older patches. Her skin is the colour of a pearl that's been underwater a long time."
     show cut_eyes at cutin(0.32, -1)
+    play sound "audio/sfx/line.ogg" volume 0.6
     "And her eyes, when she lifts her head, are the same low amber I saw over the body by Bollard Nine."
     "It's her. The woman from the forecast. The woman who will stand over me in six nights with that lance, looking down at my body as if it were the end of a very long sentence."
     "Right now, she doesn't look at me at all. She looks back up at the gantry."
@@ -90,6 +92,7 @@ label ch1_fight:
     show cut_barb at cutin(0.62, -1)
     with flash
     camera at shake_small
+    play sound "audio/sfx/boom.ogg" volume 0.5
     "She meets him with the butt of the lance, not the barb (even now, even starving, she's choosing the blunt end), and he folds over it with a sound like a dropped sack."
     show cabman at knocked as t1
     play sound "audio/sfx/impact.ogg"
@@ -166,6 +169,7 @@ label ch1_hook_take:
     show constable at knocked as t2
     show spray_burst
     with flash
+    play sound "audio/sfx/impact.ogg"
     "He goes into the canal with a splash like a dropped piano."
     "The line goes slack. Ione's free."
     $ stem("lead", 1.0, 0.2)
@@ -202,6 +206,7 @@ label ch1_hook_take:
     hide fg_gantry
     with dissolve
     show ione at shake_small
+    play sound "audio/sfx/boom.ogg" volume 0.5
     "Ione flinches."
     "It's not the flinch of a fugitive hearing the police. It's lower in her than that. As each bell rings she shudders, the way a glass shudders when a note is sung at it, as if the sound were going through her and finding something to rattle."
     $ clue(19)
@@ -428,6 +433,7 @@ label ch1_dawn:
     t "Breakfast one of six. Good. You're learning."
     "She sits down on her crate. She opens her mouth to say something rude about my hair."
     camera at shake_small
+    play sound "audio/sfx/boom.ogg" volume 0.5
     stop music
     "And she folds."
     "Not dramatically. She just tips sideways off the crate, and the ledgers go everywhere, and the slide rule rings on the deck."

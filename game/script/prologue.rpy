@@ -152,6 +152,7 @@ label prologue:
     "At nine minutes to three, the rain changes key."
     "I can't tell you how. It's the kind of thing you only notice when you've listened to it every night for a year. A note drops out. The harbour holds its breath, very slightly, like someone who has heard a step on the stair."
     camera at cam_whip(-420, 0.5)
+    play sound "audio/sfx/whoosh.ogg"
     scene bg canal_night at bgc
     show rain_far
     show courier at sp_far(0.38) as courier_far
@@ -241,6 +242,7 @@ label pro_step_in:
     nv "My wrist hurts."
     show cut_wrist at cutin(0.45, -1)
     with redflash
+    play sound "audio/sfx/line.ogg" volume 0.6
     pause 0.6
     nv "Two neat marks above the watch strap. Around them the skin is not bleeding. It's {i}draining{/i}, the way a tide goes out."
     nv "I can feel minutes leaving me. Not blood. Minutes. A slack grey hollowness where the last quarter of an hour ought to be, like a page torn out of a ledger."
@@ -260,6 +262,7 @@ label pro_step_in:
     $ renpy.music.set_volume(0.3, 1.0, channel="echo")
     nvl clear
     camera at cam_whip(-700, 0.28)
+    play sound "audio/sfx/whoosh.ogg"
     scene bg pier_nine at bgc
     show rain_far
     show rain_near
@@ -285,6 +288,7 @@ label pro_step_in:
     show fg_bollards at fgpan
     camera at cam_tilt_up(300, 2.4)
     with flash
+    play sound "audio/sfx/impact.ogg"
     nv "On the water below the stairs, a punt. In it, under his own lamp, the grey coat."
     camera at shake_small
     play sting "audio/music/sting_count.ogg"
@@ -296,6 +300,7 @@ label pro_step_in:
     $ qa_mark("sp1")
     cr "Thank you. For waiting."
     camera at cam_pulse(1.05)
+    play sound "audio/sfx/heartbeat.ogg"
     cr "It's so rare, these days, to meet a man who keeps proper time."
     $ clue(11)
     jump pro_choice_hold
@@ -420,6 +425,7 @@ label pro_forecast:
     "Above him stands a woman with a lance."
     "It's a whaler's lance, long and barbed, with a coil of line at her hip. Her hair is plastered black against her neck. Her eyes, even through the rain, are the amber of a lamp turned down low."
     show cut_eyes at cutin(0.3, 1)
+    play sound "audio/sfx/line.ogg" volume 0.6
     "And she's looking down at him, at {i}me{/i}, with an expression I have never seen on anyone's face, and I have seen a great many faces in their last hour."
     camera at cam_push(1.25, 6.0)
     "It looks like grief."
