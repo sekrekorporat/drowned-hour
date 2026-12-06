@@ -150,6 +150,7 @@ init -20 python:
             ok = store.ione_trust == store.dh_trust_before_timed
             dh_log("TIMEOUT_CHECK %s ione_trust %d -> %d" % ("ok" if ok else "FAIL", store.dh_trust_before_timed, store.ione_trust))
 
+    import time as _dh_qtime
     def dh_menu(items, **kwargs):
         if store.menu_key != "be_after":
             store.dh_last_audio = dh_audio_snap()
@@ -175,7 +176,11 @@ init -20 python:
         _old_window = store._window
         store._window = False
         try:
-            return renpy.display_menu(items, **kwargs)
+            _t0 = _dh_qtime.time()
+            rv = renpy.display_menu(items, **kwargs)
+            if DH_QA.startswith("smoke"):
+                dh_log("SMOKE_MENU %s -> %r after %.2fs (t=%.2f)" % (store.menu_key, rv, _dh_qtime.time() - _t0, _dh_qtime.time()))
+            return rv
         finally:
             store._window = _old_window
             store.dh_timed = 0.0

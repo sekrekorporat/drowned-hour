@@ -67,6 +67,8 @@ class Game(object):
 
     def click(self, x, y, adv=False):
         px, py = self.xy(x, y)
+        if not adv:
+            self.logs.append("[driver] %s %d,%d t=%.2f" % ("tap" if self.touch else "click", x, y, time.time()))
         if self.touch and not adv:
             self.pg.touchscreen.tap(px, py)
         else:
@@ -189,7 +191,9 @@ with sync_playwright() as p:
             else:
                 g.open_game_menu()
                 g.nav("Save", lambda s: g.has(s, "save"), "the save screen")
-            s = g.wait(lambda s: g.has(s, "save"), 30, "the save screen")
+            # round 5: 90 s, not 30: the web save screen first takes the save thumbnail (a GPU read-back on the
+            # software-GL page); round 4 needed 28 s and round 5's first run opened it just after 30 s (smoke_FAIL shot)
+            s = g.wait(lambda s: g.has(s, "save"), 90, "the save screen")
             empties = sorted([t for t in s["texts"] if t[0] == "empty slot"], key=lambda t: (t[2], t[1]))
             if not empties:
                 raise Fail("no empty slot on the save page")
@@ -283,6 +287,9 @@ with sync_playwright() as p:
                  ("music room open+close", extra("Music Room", "music_room")),
                  ("credits open+close", extra("Credits", "credits")), ("quit to title", s_quit),
                  ("timed choice takes a click", s_timed)]
+        only = [x.strip() for x in os.environ.get("DH_SMOKE_ONLY", "").split(",") if x.strip()]
+        if only:   # round 5: DH_SMOKE_ONLY=timed runs just the steps whose name contains one of these words (a probe)
+            steps = [(n, f) for (n, f) in steps if any(o in n for o in only)]
         broken = False
         for name, fn in steps:
             t0 = time.time()

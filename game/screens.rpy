@@ -204,21 +204,78 @@ style input:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
-## Round 5 (QA 04 S2 bug 1): the countdown number is drawn by a DynamicDisplayable from the screen's shown time.
-## Round 4 counted it with `timer 1.0 repeat True action SetScreenVariable(...)`, which restarted the interaction
-## every second; on a slow web frame a click on an option fell between those restarts and was lost (6 of 6 tries).
+## Round 5 (QA 04 S2 bug 1): the timed choice's clock is one displayable, DhCountdown.
+## Round 4 counted the number with `timer 1.0 repeat True action SetScreenVariable(...)`, which restarted the
+## interaction every second, and its AnimatedValue bar redrew every frame. Round 5's first fix (a DynamicDisplayable at
+## 0.1 s) still left the bar redrawing every frame: on the software-GL web page of the QA machine the 5 s window ran
+## 20.4 s of wall time and the driver's click landed 2 s after the menu had closed (smoke probe log, 05:39).
+## DhCountdown draws the bar and the "hold her straight in 3…" line 4 times a second, and it counts only time the
+## page actually showed: each frame adds at most 0.75 s, so a page that stalls (slow phone, busy tab) does not eat
+## the player's window. When the time is up it runs the default option's action (the same ChoiceReturn as a click).
 init python:
     import math as _dh_math
-    def dh_count_text(st, at, label, total):
-        left = max(0, int(_dh_math.ceil(total - st)))
-        # round 5: dark outline, the count was faint over the pale fog frame of Night 4 (shots/dev/n4/timed4.png)
-        return Text("%s in %d…" % (label, left), size=dh_tsz(20), color="#d9b26a", kerning=2,
-                    outlines=[(3, "#0b0f12d0", 0, 0)]), 0.1
+
+    class DhCountdown(renpy.Displayable):
+        STEP = 0.25   # redraw every 0.25 s
+        CAP = 0.75    # a frame counts at most 0.75 s: normal slow frames count in full, a stall does not
+
+        def __init__(self, total, label, action, **kw):
+            super(DhCountdown, self).__init__(**kw)
+            self.total = float(total)
+            self.label = label
+            self.action = action
+            self.elapsed = 0.0
+            self.last = None
+            self.fired = False
+            self._texts = {}
+            self.bar_full = Solid("#d9b26a")
+            self.bar_back = Solid("#2a2a2a80")
+
+        def left(self):
+            return max(0.0, self.total - self.elapsed)
+
+        def text_for(self, n):
+            t = self._texts.get(n)
+            if t is None:
+                # round 5: dark outline, the count was faint over the pale fog frame of Night 4 (shots/dev/n4/timed4.png)
+                t = Text("%s in %d…" % (self.label, n), size=dh_tsz(20), color="#d9b26a", kerning=2,
+                         outlines=[(3, "#0b0f12d0", 0, 0)])
+                self._texts[n] = t
+            return t
+
+        def render(self, width, height, st, at):
+            if self.last is not None:
+                self.elapsed += min(max(st - self.last, 0.0), self.CAP)
+            self.last = st
+            w = 760
+            frac = self.left() / self.total if self.total else 0.0
+            tr = renpy.render(self.text_for(int(_dh_math.ceil(self.left()))), w, 80, st, at)
+            rv = renpy.Render(w, 14 + 6 + tr.height)
+            rv.blit(renpy.render(self.bar_back, w, 14, st, at), (0, 0))
+            fw = int(round(w * frac))
+            if fw > 0:
+                rv.blit(renpy.render(self.bar_full, fw, 14, st, at), (0, 0))
+            rv.blit(tr, (int((w - tr.width) / 2), 20))
+            if not self.fired:
+                renpy.redraw(self, self.STEP)
+            return rv
+
+        def event(self, ev, x, y, st):
+            if self.fired:
+                return None
+            if self.elapsed >= self.total:
+                self.fired = True
+                return renpy.run(self.action)
+            renpy.timeout(self.STEP)
+            return None
+
+        def visit(self):
+            return list(self._texts.values())
 
 screen choice(items):
     style_prefix "choice"
-    ## made once per menu (a screen `default`), so its shown-time clock never restarts while the menu is up
-    default _dh_count = DynamicDisplayable(dh_count_text, (dh_timed_label or items[min(dh_timed_default, len(items) - 1)].caption.rstrip(".")).lower(), dh_timed) if dh_timed else Null()
+    ## made once per menu (a screen `default`), so its count is kept while the menu is up
+    default _dh_cd = DhCountdown(dh_timed, (dh_timed_label or items[min(dh_timed_default, len(items) - 1)].caption.rstrip(".")).lower(), items[min(dh_timed_default, len(items) - 1)].action) if dh_timed else None
 
     vbox:
         ypos (dh_choice_y or 440)
@@ -226,18 +283,9 @@ screen choice(items):
             textbutton i.caption action i.action
 
     ## Round 3: timed choice (set piece ③). A countdown bar under the options; when it runs out the default is taken.
-    if dh_timed:
-        $ _dh_def = items[min(dh_timed_default, len(items) - 1)].action
-        frame:
-            style "empty"
-            xalign 0.5 ypos 618 xsize 760
-            vbox:
-                style "vbox"
-                spacing 6
-                bar value AnimatedValue(0.0, dh_timed, dh_timed, dh_timed) xsize 760 ysize 14 left_bar Solid("#d9b26a") right_bar Solid("#2a2a2a80")
-                ## Round 4: the bar says what happens when it runs out ("hold her straight in 5… 4…").
-                add _dh_count xalign 0.5
-        timer dh_timed action _dh_def
+    ## Round 4: the bar says what happens when it runs out ("hold her straight in 5… 4…").
+    if _dh_cd is not None:
+        add _dh_cd xalign 0.5 ypos 618
 
 
 style choice_vbox is vbox

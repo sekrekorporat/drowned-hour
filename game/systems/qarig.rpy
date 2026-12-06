@@ -215,3 +215,25 @@ init python:
             dh_smoke_tick()
     if DH_QA == "smoke" or DH_QA.startswith("smoke@"):
         config.periodic_callbacks.append(_dh_smoke_periodic)
+
+    ## round 5: in smoke mode every mouse press/release is logged with the widget that has focus, so a lost click
+    ## (QA 04 S2 bug 1) shows where it went. An overlay displayable sees each event first and passes it on.
+    import pygame_sdl2 as _dh_pg
+    class _DhClickLog(renpy.Displayable):
+        def render(self, w, h, st, at):
+            return renpy.Render(1, 1)
+        def event(self, ev, x, y, st):
+            if ev.type in (_dh_pg.MOUSEBUTTONDOWN, _dh_pg.MOUSEBUTTONUP):
+                f = renpy.display.focus.get_focused()
+                cap = ""
+                try:
+                    cap = "".join(str(s) for s in getattr(getattr(f, "child", None), "text", []))[:32]
+                except Exception:
+                    pass
+                dh_log("SMOKE_CLICK %s %d,%d t=%.2f focus=%s %r" % ("down" if ev.type == _dh_pg.MOUSEBUTTONDOWN else "up",
+                       x, y, _dh_time.time(), type(f).__name__ if f is not None else None, cap))
+            return None
+    def _dh_click_overlay():
+        ui.add(_DhClickLog())
+    if DH_QA == "smoke" or DH_QA.startswith("smoke@"):
+        config.overlay_functions.append(_dh_click_overlay)
