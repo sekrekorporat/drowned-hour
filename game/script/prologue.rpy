@@ -111,7 +111,7 @@ label prologue:
     "Cold. Wet and cold, the way coins ought to be in December. I drop them in the drawer, on top of Dace's rule, and punch her ticket. Ballast opens one eye at the noise of the punch and shuts it again in disgust."
     tw "You're the clerk who never rings."
     sor "I'm the clerk who's never needed to."
-    tw "Office says there's a bell on every booth on the lower piers, and only one that's never been pulled."
+    tw "Deputy Calloway's orders: anything on the water, you ring the booth bell three times and you stay in the booth. There's a bell on every booth on the lower piers, and only one that's never been pulled."
     "She nods past me at it. A brass bell on an iron bracket above the window, its rope coming in through a hole in the frame and tied off on a cleat by my elbow so the wind can't play it."
     "There's verdigris on the knot. I've never touched it."
     tw "Deputy Calloway's orders, from this week. Anyone on the boards after midnight sees anything they don't like the look of, they pull that rope and keep pulling. Someone'll come."
@@ -157,7 +157,7 @@ label prologue:
     "The courier reaches the middle of the bridge and looks over his shoulder."
     "He has the face of a man who has realised that the footsteps behind him have stopped, and that this is worse."
     sor "Hey."
-    "I say it to nobody, through glass, the way you talk to a photograph."
+    "I say it to nobody, through glass, as people talk to photographs."
     camera at cam_push(1.2, 1.2)
     "He turns and looks straight at the booth. Straight at me."
     play sting "audio/music/sting_count.ogg"
@@ -393,7 +393,7 @@ label pro_forecast:
     with dissolve
     play sound "audio/sfx/steps_boards.ogg"
     "My boots on the boards. Every step answered."
-    "I catch myself counting them, for no reason, the way you count your change twice in a strange shop."
+    "I catch myself counting them, for no reason, like counting change twice in a strange shop."
     "The chain is cold and heavy and smells of the harbour. I hook it. I turn to go back to the booth."
     "And because Ballast was looking, I look at the pier."
     show screen clock("03:12")

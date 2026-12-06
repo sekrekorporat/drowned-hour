@@ -10,7 +10,7 @@ label ch1_shift:
     with slowfade
     show screen clock("22:50")
     play amb "audio/sfx/amb_rain_harbour.ogg" fadein 3.0
-    "I sleep through the day the way you sleep on a ferry: badly, and with one ear open for the bell."
+    "I sleep through the day as I'd sleep on a ferry: badly, and with one ear open for the bell."
     "At ten to eleven I walk down to Pier Nine along the Tallow Cut, with my coat buttoned to the throat and the scorched cuff turned under so the dockers won't laugh at it."
     $ clue(3)
     "Kettle in October. I tell myself so every time I turn it under. It is beginning to sound like a prayer."
@@ -63,8 +63,8 @@ label ch1_shift:
     "He taps the anchor on his map with the end of his pencil. Tap. Tap. Like someone knocking politely on a door."
     "Under the map there's a list, ruled off in columns like a ferry manifest. Four names. Four ages. Four trades."
     "{i}Courier, 20. Lighterman, 44. Rope-walk girl, 17. Lamplighter, 31.{/i} The rope-walk girl has no name, only a question mark, and the question mark has been gone over so many times the pencil has cut through the page."
-    li "Nobody's claimed her. Twelve days in the cold room at Tallow and nobody's come. I go and stand there on my way to work. Somebody ought to."
-    "He says it lightly, the way you mention the weather, and turns the page before I can see his face."
+    li "Nobody's claimed her. Six days in the cold room at Tallow and nobody's come. I go and stand there on my way to work. Somebody ought to."
+    "He says it lightly, as if it were the weather, and turns the page before I can see his face."
     li "I went to your Office. The Harbourmaster's. Deputy Calloway gave me four minutes and a cup of tea I wasn't allowed to drink."
     li "She said, and I wrote it down: {i}The Office does not comment on the deaths of private citizens on public stairs.{/i}"
     sor "That sounds like Ruth."
@@ -73,7 +73,7 @@ label ch1_shift:
     li "So I'm asking. As one night worker to another. Have you seen anything on the water?"
     "{i}Don't look at the water after 2:00.{/i}"
     sor "It's not two yet."
-    "Linus looks at me for a long moment, then laughs, short and surprised, and writes something down."
+    "Linus looks at me for a long moment, then laughs, one bark through the nose, and writes something down."
     li "That's the best non-answer I've had all week. I'll be on the Sluice Bridge till four if you change your mind. Look for the hat."
     hide linus with dissolve
     "He goes off into the rain with his collar up, and I watch the hat bob away along the boards, and I think: {i}that is a man who would step into the water just to find out how cold it is.{/i}"
@@ -206,13 +206,13 @@ label ch1_coin_back:
     "When the pot is done (or shoved aside) she leans on the counter beside me and looks out at the boards."
     "And she stops."
     camera at cam_push(1.2, 3.0)
-    "It's a small thing. She doesn't gasp, doesn't point. Her chopsticks just stop halfway to the pot, and her eyes go down the length of the pier to the end of the boards."
+    "It's a small thing. She doesn't gasp, doesn't point. Her hand just stops on the lid of the pot, and her eyes go down the length of the pier to the end of the boards."
     "To Bollard Nine. Exactly to the place where, last night at 03:12, I watched myself lie in the rain."
     $ clue(9)
     "It's only one o'clock. There's nothing there now. Just a squat iron post with a ring of wet rope."
     sor "What is it?"
     t "Nothing."
-    "She says it too fast. Then, carefully, lightly, the way you test ice:"
+    "She says it too fast. Then, carefully, lightly, testing ice:"
     t "Sorin. If you wanted a week off, just this week, I could square it with Pell. He likes you. He'd find somebody for the booth."
     sor "Why would I want a week off?"
     t "Because it's the anniversary. Because you look like a lamp somebody's turned down." 
@@ -225,7 +225,7 @@ label ch1_coin_back:
     sor "Ruth said ring and stay in the booth."
     t "Ruth isn't your friend. I am."
     hide tamsin with dissolve
-    "She takes the empty pot and goes. I watch her small lantern all the way along the boards and up the Tallow stair. She doesn't look back at the bollard. She very carefully doesn't."
+    "She takes the pot and goes. I watch her small lantern all the way along the boards and up the Tallow stair. She doesn't look back at the bollard. She very carefully doesn't."
 
     # ---- the voice in the canal ----
     jump ch1_voice_beat
@@ -265,7 +265,7 @@ label be04:
     play sound "audio/sfx/splash.ogg"
     "And the voice is still hers, exactly hers, every hoarse breath of it, but it's coming from something that's wearing her the way you'd wear a borrowed coat: a little loose at the shoulders, the sleeves rolled up."
     "Something that has tasted her last hour, somewhere, once, and kept the voice as a souvenir."
-    "Hands come up between the boards. They are very cold. They take my wrists gently, the way you'd lift a teacup, and they pull."
+    "Hands come up between the boards. They are very cold. They take my wrists gently, as a nurse would, and they pull."
     "The boards are old. I go through them like a letter through a slot."
     scene deepwater
     with flash

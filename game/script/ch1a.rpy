@@ -26,7 +26,7 @@ label ch1:
     "I sit down on the crate that has been my crate since I was fourteen."
     sor "Good morning, Mrs Oduya."
     ab "It's a morning. I'll allow it's yours. True story or copper?"
-    "The true story would be: {i}last night I watched myself die at a quarter past three, and the date on my wrist was a week from now.{/i}"
+    "The true story would be: {i}last night I watched myself die at twelve minutes past three, and the date on my wrist was a week from now.{/i}"
     "I put a copper on the counter."
     ab "Cowardice. Noted."
     "She ladles. She has arms like mooring ropes and a laugh you can hear from the Sluice Bridge, and she has fed me more often than anyone alive. The blank places in me are many and smooth, but she isn't in any of them. I've checked."
@@ -118,7 +118,7 @@ label ch1:
     sor "It rained."
     ru "It always rains. That's not why."
     "She taps the {i}Gazette{/i} folded on her blotter: the map, the crosses, the curve."
-    ru "From tonight there'll be wardens on the canal stairs from midnight. Two to a stair. Bells." 
+    ru "From tonight it's two wardens to a stair, not one, from midnight till the light. Bells."
     ru "If you see anything on the water, Hale, you ring the booth bell three times and you stay in the booth."
     sor "What would I see?"
     "She looks up at me then, properly, for perhaps a whole second."
@@ -150,7 +150,7 @@ label ch1:
     "The hands aren't moving."
     "They stand at {b}eleven minutes past three{/b}. Not twelve. Eleven. I'd have thought a man who saved the city at 03:12 would at least stop his watch at the right minute."
     $ clue(12)
-    "Pell sees me looking. He closes the lid gently, the way you'd close a door on a sleeping child."
+    "Pell sees me looking. He closes the lid gently, as if a child were asleep inside."
     p "It keeps the only time I need, Mr Hale."
     "Behind his desk there is a small portrait in a brass frame, the only thing in the room that isn't a gauge or a ledger. A girl of about fifteen in a lock-keeper's jacket three sizes too big for her, grinning, holding up a brass key as long as her forearm as if she'd won it at a fair."
     $ clue(13)

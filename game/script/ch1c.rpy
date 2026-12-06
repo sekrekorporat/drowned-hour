@@ -58,9 +58,9 @@ label ch1_fight:
     play sting "audio/music/sting_count.ogg"
     "She lands crouched, one hand flat on the boards, the boards cracking under it in a star. The rain goes white where it hits her."
     "A whaler's lance as long as she is tall, barbed at the head, a coil of tarred line running from its butt to her hip."
-    "Hair plastered black against her neck. A diver's canvas jacket, torn at the shoulder, patched with older patches. Her skin is the colour of a pearl that's been underwater a long time."
+    "A diver's canvas jacket, torn at the shoulder, patched with older patches. Her skin is the colour of a pearl that's been underwater a long time."
     show cut_eyes at cutin(0.32, -1)
-    "And her eyes, when she lifts her head, are the amber of a lamp turned down very low."
+    "And her eyes, when she lifts her head, are the same low amber I saw over the body by Bollard Nine."
     "It's her. The woman from the forecast. The woman who will stand over me in six nights with that lance, looking down at my body as if it were the end of a very long sentence."
     "Right now, she doesn't look at me at all. She looks back up at the gantry."
     io "{i}Stay in your box, clerk.{/i}"
@@ -129,7 +129,7 @@ label ch1_hook_choice:
 label be03:
     "No time. I run."
     camera at cam_run
-    "I run at the clerk with my bare hands, the way you'd run at a man about to step off a roof, and I get there."
+    "I run at the clerk with my bare hands, as if he were a man about to step off a roof, and I get there."
     play sound "audio/sfx/impact.ogg"
     camera at shake_big
     "I get my arms around him from behind. He's thin. I'm stronger than him. For one second, I'm winning."
@@ -210,14 +210,14 @@ label ch1_hook_take:
     hide crane_far with dissolve
     "And he's not under the lamp any more. The two men still on their feet (the cabman's up again, swaying) turn as one and walk away up the boards, past the wardens, who stop them and ask their names and get the right answers, given in a slow, polite, faraway voice."
     $ fight_stop(3.0)
-    "It's over. That's the strange thing about fights: they're over so fast, and then you're standing in the rain with your heart going like a ferry engine and an eight-foot stick in your hands, and nobody gives you anything to do next."
+    "It's over in less time than it takes the kettle to boil. My hands won't open on the boathook. I look at them and tell them to, one finger at a time, and they don't listen."
     play music "audio/music/booth_night.ogg" fadein 4.0 volume 0.5
     camera at cam_push(1.15, 6.0)
     show ione -guard at sp_center
     with dissolve
     "Ione straightens. She coils the line, hand over elbow, the way a sailor does. She doesn't look at me until it's coiled."
     "Then she does."
-    "It's a very short look. It goes over my face like a hand over a familiar wall in the dark, finding the light-switch exactly where it expects it."
+    "It's a very short look. It goes over my face like a hand over a familiar wall in the dark, finding the gas-tap exactly where it expects it."
     io "Still keeping your eyes on your tea, clerk?"
     $ clue(6)
     "I've never seen her before last night. I'd swear to that in front of Pell, in front of the Exchange, in front of the sea."
@@ -306,7 +306,7 @@ label ch1_after_ione:
     io "Clerks smell of ink and wet wool. You smell like—"
     "She stops. Her lip has drawn back from those two long teeth without her meaning it to, the way your mouth waters at a bakery door."
     io "Like a clock somebody's wound too tight. Like the minute before a bell."
-    "She turns her whole face away into the wind, deliberately, the way you'd turn from a shop window when you have no money and know it."
+    "She turns her whole face away into the wind, deliberately, as a hungry child turns from a shop window when she has no money and knows it."
     io "Put your cuff down."
     "I put my cuff down."
     io "And put that tea away. It's insulting."
@@ -339,7 +339,7 @@ label ch1_after_tamsin:
     "Abena isn't there. The barge is dark. She's saying it to the step."
     sor "Who were you talking to?"
     t "Myself. Reckoners talk to themselves. It's how we carry the ones."
-    "She puts her hand on the step below her, flat, gently, the way you'd put your hand on someone's shoulder to say {i}wait here a minute{/i}."
+    "She puts her hand on the step below her, flat, gently, as if on someone's shoulder, to say {i}wait here a minute{/i}."
     "There's nothing on the step. There never has been, not for me. But she leaves her hand there."
     t "I heard the bell. I heard three, and I came out, and I couldn't make my legs go down to the pier. I sat here like a stone. Some friend."
     sor "You'd have been in the way. There was a woman with a spear."
@@ -419,7 +419,7 @@ label ch1_dawn:
     "{i}At two o'clock this morning, on the lower Lampwick, a woman fell sixty feet from the coal gantry at Pier Nine, and got up again.{/i}"
     "{i}Your correspondent did not see it. Your correspondent was on the Sluice Bridge, as advertised, in the hat, as advertised, and saw nothing but rain; he is told this is a lesson about advertising.{/i}"
     "{i}Three wardens saw the aftermath. One ferry clerk saw the whole of it. None of them will say a word in print, which, in this ward, is as good as a signed statement.{/i}"
-    "{i}Three men went into the canal off Pier Nine at two minutes past two. The tidewardens dragged until half past three. They found a boot, a dead dog, and a great deal of silt. They did not find three men. Perhaps the men can swim. Perhaps they are swimming still.{/i}"
+    "{i}One man went into the canal off Pier Nine at two minutes past two; two more walked away and gave their names to the wardens in voices like sleepwalkers. The tidewardens dragged until half past three. They found a boot, a dead dog, and a great deal of silt. They did not find the man. Perhaps he can swim. Perhaps he is swimming still.{/i}"
     "{i}Meanwhile the Office does not comment, the Exchange does not comment, and the coroner, a kind man, has run out of ways to write the word drowned. The anniversary is in six nights. The city will ring its bells at 03:12 and stand still for one minute. Your correspondent suggests that this year, during that minute, we all look at the water.{/i}"
     "I read it twice. He's left me out. Not {i}a ferry clerk{/i}: one ferry clerk, no name, no pier but the one everyone knows. It's the kindest thing anybody's done for me in a year, and it's also, I realise, a message. {i}I know you saw. I'm not printing it. Yet.{/i}"
     "The lighterman turns the page to the racing, and the column folds away into the herring prices."
@@ -430,7 +430,7 @@ label ch1_dawn:
     camera at shake_small
     stop music
     "And she folds."
-    "Not dramatically. She just goes sideways off the crate like a coat slipping off a hook, and the ledgers go everywhere, and the slide rule rings on the deck."
+    "Not dramatically. She just tips sideways off the crate, and the ledgers go everywhere, and the slide rule rings on the deck."
     show tamsin at Transform(xalign=0.18, yalign=1.0, yoffset=120, rotate=-8, alpha=0.8) with dissolve
     show abena at sp_right with dissolve
     ab "{i}Tamsin!{/i}"
