@@ -31,3 +31,4 @@ loop/iter_*/qa_work/
 loop/iter_*/*.sh
 loop/iter_*/check_lead.log
 loop/iter_*/sound_work/
+loop/iter_*/heartbeat

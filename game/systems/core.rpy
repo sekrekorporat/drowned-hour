@@ -266,18 +266,36 @@ define hardcut = None
 define slowfade = Fade(1.0, 0.6, 1.4)
 define drift = Dissolve(1.2)
 
-## Sprites: placeholder silhouettes, labelled PLACEHOLDER on screen.
-image ione = "images/sprites/ione.png"
-image tamsin = "images/sprites/tamsin.png"
-image pell = "images/sprites/pell.png"
-image crane = "images/sprites/crane.png"
-image pim = "images/sprites/pim.png"
-image abena = "images/sprites/abena.png"
-image wren = "images/sprites/wren.png"
-image linus = "images/sprites/linus.png"
-image ruth = "images/sprites/ruth.png"
-image courier = "images/sprites/courier.png"
-image forecast_body = "images/sprites/forecast_body.png"
+## Sprites: lamplit paper-cut figures drawn in code (tools/art/make_fig.py).
+## One shared zoom keeps the cast in scale: an adult stands ~86% of the 720 frame,
+## head clear of the top, feet under the textbox. Pim (a child) gets a little extra.
+define SPZ = 0.66
+image ione = Transform("images/sprites/ione.png", zoom=SPZ)
+image ione guard = Transform("images/sprites/ione_guard.png", zoom=SPZ)
+image ione lunge = Transform("images/sprites/ione_lunge.png", zoom=SPZ)
+image tamsin = Transform("images/sprites/tamsin.png", zoom=SPZ)
+image tamsin lean = Transform("images/sprites/tamsin_lean.png", zoom=SPZ)
+image tamsin arms = Transform("images/sprites/tamsin_arms.png", zoom=SPZ)
+image pell = Transform("images/sprites/pell.png", zoom=SPZ)
+image pell point = Transform("images/sprites/pell_point.png", zoom=SPZ)
+image crane = Transform("images/sprites/crane.png", zoom=SPZ)
+image crane offer = Transform("images/sprites/crane_offer.png", zoom=SPZ)
+image crane tip = Transform("images/sprites/crane_tip.png", zoom=SPZ)
+image pim = Transform("images/sprites/pim.png", zoom=0.78)
+image pim point = Transform("images/sprites/pim_point.png", zoom=0.78)
+image abena = Transform("images/sprites/abena.png", zoom=SPZ)
+image abena ladle = Transform("images/sprites/abena_ladle.png", zoom=SPZ)
+image wren = Transform("images/sprites/wren.png", zoom=SPZ)
+image wren delight = Transform("images/sprites/wren_delight.png", zoom=SPZ)
+image linus = Transform("images/sprites/linus.png", zoom=SPZ)
+image linus lean = Transform("images/sprites/linus_lean.png", zoom=SPZ)
+image ruth = Transform("images/sprites/ruth.png", zoom=SPZ)
+image ruth write = Transform("images/sprites/ruth_write.png", zoom=SPZ)
+image courier = Transform("images/sprites/courier.png", zoom=SPZ)
+image courier fall = Transform("images/sprites/courier_fall.png", zoom=SPZ)
+image cabman = Transform("images/sprites/cabman.png", zoom=SPZ)
+image constable = Transform("images/sprites/constable.png", zoom=SPZ)
+image sorin_lying = Transform("images/sprites/sorin_lying.png", zoom=SPZ)
 
 transform sp_left:
     xalign 0.18 yalign 1.0
