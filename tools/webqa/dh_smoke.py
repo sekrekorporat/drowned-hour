@@ -152,7 +152,7 @@ with sync_playwright() as p:
                 raise Fail("no empty slot on the save page")
             slot = empties[0]
             state["slot"] = slot
-            g.click(slot[1], slot[2] - 40)
+            g.click(slot[1], slot[2] - 8)
             g.wait(lambda s: len([t for t in s["texts"] if t[0] == "empty slot"]) < len(empties), 30, "the slot to fill")
             g.shot("save")
             g.click_text("Return")
@@ -163,7 +163,7 @@ with sync_playwright() as p:
             g.nav("Load")
             g.wait(lambda s: g.has(s, "load"), 30, "the load screen")
             slot = state["slot"]
-            g.click(slot[1], slot[2] - 40)
+            g.click(slot[1], slot[2] - 8)
             g.wait(lambda s: g.has(s, "confirm") or not g.has(s, "load"), 30, "the load confirm")
             if g.has(g.st(), "confirm"):
                 g.click_text("Yes")

@@ -205,9 +205,13 @@ init python:
                 dh_log("SMOKE " + j)
         except Exception as e:
             dh_log("SMOKE {\"error\": %s}" % _dh_json.dumps(str(e)[:80]))
+    # a periodic callback, not an overlay screen: overlays are suppressed in the main and game menus
+    import time as _dh_time
+    _dh_smoke_t = [0.0]
+    def _dh_smoke_periodic():
+        now = _dh_time.time()
+        if now - _dh_smoke_t[0] >= 0.5:
+            _dh_smoke_t[0] = now
+            dh_smoke_tick()
     if DH_QA == "smoke":
-        config.overlay_screens.append("dh_smoke_watch")
-
-screen dh_smoke_watch():
-    zorder 300
-    timer 0.6 repeat True action Function(dh_smoke_tick)
+        config.periodic_callbacks.append(_dh_smoke_periodic)
