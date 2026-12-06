@@ -257,15 +257,36 @@ with sync_playwright() as p:
             g.wait(lambda s: s.get("main_menu") and g.find("Start", None, s), 60, "the title screen")
             g.shot("title_again")
 
+        def s_timed():
+            # round 5 (QA 04 S2 bug 1): the timed choice must take a real click on the NON-default option.
+            # Fresh page through the harness (?path=n2s&qa=smoke@timed reaches the scene with the reporter on; play after the mark is by hand).
+            try:
+                pg.close()   # one Ren'Py web game at a time (6 GB machine)
+            except Exception:
+                pass
+            pg2 = ctx.new_page()
+            g2 = Game(pg2, touch, tag)
+            pg2.goto(base + "?path=n2s&qa=smoke@timed&v=%d" % int(time.time()), wait_until="load", timeout=180000)
+            try:
+                g2.advance_until(lambda s: g2.has(s, "choice") and g2.find("Throw the tiller", None, s), 420,
+                                 "the timed choice")
+                g2.click_text("Throw the tiller")
+                g2.wait(lambda s: g2.find("I throw the tiller over", None, s), 40, "the bank branch ('I throw the tiller over')")
+                pg2.screenshot(path=os.path.join(out, "smoke_timed_%s.png" % tag))
+            finally:
+                g.logs.extend(["[timed page] " + l for l in g2.logs])
+                pg2.close()
+
         steps = [("title", s_title), ("start", s_start), ("a choice", s_choice), ("save", s_save), ("load", s_load),
                  ("rollback", s_rollback), ("bad end", s_badend), ("try again", s_retry),
                  ("lost & found open+close", extra("Lost & Found", "lost_found")),
                  ("music room open+close", extra("Music Room", "music_room")),
-                 ("credits open+close", extra("Credits", "credits")), ("quit to title", s_quit)]
+                 ("credits open+close", extra("Credits", "credits")), ("quit to title", s_quit),
+                 ("timed choice takes a click", s_timed)]
         broken = False
         for name, fn in steps:
             t0 = time.time()
-            if broken:
+            if broken and name != "timed choice takes a click":
                 rows.append("%-26s %-9s SKIP (an earlier step failed)" % (name, tag))
                 continue
             try:

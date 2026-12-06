@@ -190,7 +190,13 @@ init -20 python:
             os._exit(0)  # renpy.quit() sometimes hung at the end card; QA needs no save on exit
 
     def qa_mark(name):
-        if DH_QA and DH_QA == name:
+        if DH_QA.startswith("smoke@") and DH_QA[6:] == name:
+            # round 5: ?qa=smoke@<mark> = the harness reaches <mark>, then play is by hand with the smoke reporter on
+            # (tools/webqa/dh_smoke.py "timed choice takes a click"); no snapshot, nothing quits
+            store.dh_autoskip = False
+            renpy.config.skipping = None
+            dh_log("QA_READY " + name)
+        elif DH_QA and DH_QA == name:
             store.dh_autoskip = False
             renpy.config.skipping = None
             renpy.show_screen("qa_snap", name=name)

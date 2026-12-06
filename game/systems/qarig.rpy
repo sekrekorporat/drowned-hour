@@ -213,5 +213,5 @@ init python:
         if now - _dh_smoke_t[0] >= 0.5:
             _dh_smoke_t[0] = now
             dh_smoke_tick()
-    if DH_QA == "smoke":
+    if DH_QA == "smoke" or DH_QA.startswith("smoke@"):
         config.periodic_callbacks.append(_dh_smoke_periodic)
