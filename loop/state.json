@@ -17,7 +17,8 @@
  "sound_scores": {
   "01": 30,
   "02": 35,
-  "03": 40
+  "03": 40,
+  "04": 41
  },
  "jobs": {
   "build01": "M1 build job (Parvez msg 38310, 6 Dec 08:48-12:49): plot v4-v6, PLAN v0.2, M1 prologue + chapter 1 = round 1's build ; shipped b22acc9 (gh-pages + release m1)",
@@ -33,7 +34,8 @@
   "meval03": "SOUND 03 (6 Dec 18:25-18:40, opus high): SOUND 40/50 (+5), iter_03/sound.md (package for round 4: room tone + chandler bell, whoosh -6 dB, chase opens on drums + Music Room 0.85, bite cue ione_fresh or echo fallback); track 4 r3 posted for Parvez msg 38656 (board 5264, replaces d358)",
   "lead03": "LEAD 03, second restart (watchdog ask 21:14, fable high; 6 Dec 21:16-21:35): eval 36/50 (+4), ref_compare, try.md, spec iter_04 (MAIN packages 1-4, SIDE A package 5), qa_brief; reused the dropped runs' check_lead.log (ALL OK), 18 eval shots and iter_04/visual briefs; look options sheet posted for Parvez msg 38708 (board 2214)",
   "build04": "f04b (BUILDER 04, 6 Dec 21:37 - 7 Dec ~01:20): P1 retry sound / timed default / desktop menu / phone text / history / clock / version / rig / smoke done; P2 Night 3 The Gala (ch3a-c, BE08-11, Almanac 3, split 03:00) done; P4 picture-story wiring done; P3 SOUND 03 package done (bite music fallback). Shipped a59e3e2 23:04, re-shipped 8efd5f6 00:48 (gala crowd silhouettes, Crane alpha fix, lighterman hat, 10 Night 3 lines trimmed to the 3-line box). check.sh ALL OK (run 3 01:01); rig 0 problems (a59e3e2); smoke desktop 12/12 PASS, phone not passed (timeout under load, re-run in smoke_phone.txt). Unshipped on main: 30e8f10 retry restores the last choice's HUD time. Head 30e8f10+loop commit; dev.md + shots/dev (26 + contact + strips), shots/rig, shots/smoke",
-  "build04a": "9407 (SIDE A 04a, 21:38-22:03): READY, side/04a d401b84 merged at 5680c9e (bust fade x20, chase/bridge scenery, crane_bridge, ledger lines, 3 rooms, 7 inserts, 10 faces, forecast redraw; CREDITS_art4)"
+  "build04a": "9407 (SIDE A 04a, 21:38-22:03): READY, side/04a d401b84 merged at 5680c9e (bust fade x20, chase/bridge scenery, crane_bridge, ledger lines, 3 rooms, 7 inserts, 10 faces, forecast redraw; CREDITS_art4)",
+  "meval04": "be9b (SOUND 04, 7 Dec 01:26-02:00, opus high): SOUND 41/50 (+1), iter_04/sound.md (package for round 5: gala_quadrille cue for the gala + main_theme restarts, 5 effect files limited to <= -3.5 dBTP, baker coda rain, clock bell 0.7) + audition.md with 5 clips (not posted: M1 ask open, no music changed); new silence scan iter_04/sound_work/walk.py (label-graph walk)"
  },
  "launchers": {
   "lead01": "a703 (task at 2026-12-06 12:05, set by the M1 build job)",
