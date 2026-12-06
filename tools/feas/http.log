@@ -1,0 +1,17 @@
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /web-presplash.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /renpy-pre.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /renpy.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /service-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /renpy.data HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /renpy.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /icons/icon-72x72.png HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:27] "GET /icons/icon-144x144.png HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:29] "GET /game.zip HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:54] "GET /icons/icon-96x96.png HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:54] "GET /game/illurock.opus HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:55] "GET /game/images/sylvie%20green%20smile.png HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:55] "GET /game/images/sylvie%20green%20normal.png HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:55] "GET /game/images/bg%20uni.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 01:57:55] "GET /game/images/bg%20lecturehall.jpg HTTP/1.1" 200 -
