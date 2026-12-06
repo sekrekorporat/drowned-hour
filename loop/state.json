@@ -2,7 +2,7 @@
  "project": "THE DROWNED HOUR",
  "standard": "/work/gameloop/STANDARD.md v1 (William msg 37809): LEAD + BUILDER + SIDE a + QA + SOUND; models and tier from /work/gameloop/gate.py",
  "iteration": 3,
- "phase": "build",
+ "phase": "judge",
  "max_iterations": 6,
  "repo": "/work/vn",
  "branch": "main",
@@ -25,7 +25,9 @@
   "build02": "3429 (BUILDER 02, 6 Dec 13:00-14:30): P3, P6, P1, P2, P4 done; side/02a merged 13:53; code commit bd07bb8 (gh-pages bd07bb8); check.sh ALL OK; dev.md + shots/dev (13 native + 3 web + contact.jpg)",
   "build02a": "SIDE A 02: READY 13:52, side/02a head 7dec0f6 (8 period backgrounds CC0/Met Open Access + 2 OFL files), merged by BUILDER 02 at ee09989",
   "meval02": "eaa6 (SOUND 02, 6 Dec 14:34-14:46): SOUND 35/50, iter_02/sound.md (package for round 3); track 4 re-render posted for Parvez msg 38505, board d358",
-  "lead02": "de0f (LEAD 02 RESTART by watchdog 4179, 6 Dec 16:05, fable high; finished 16:22: eval 32/50, spec for round 3 written)"
+  "lead02": "de0f (LEAD 02 RESTART by watchdog 4179, 6 Dec 16:05, fable high; finished 16:22: eval 32/50, spec for round 3 written)",
+  "build03": "d994 (BUILDER 03, 6 Dec 16:25-18:05): P1 phone menus, P2 Night 2 Settling (9.5k words, BE05-07, timed choice, Almanac 1-2), P3 sound, P4 busts/inserts/text box/staging all done; side/03a merged 17:2x (76b9289 + a2ab63c credits); fixes 91645cf (stems cut on leaving Music Room) and 40bb7b3 (Wren visible in skits); gh-pages 40bb7b3 (phone menu check 8/8, stems 0); head c56b16d; dev.md + shots/dev (18 native + contact_sheet + web/)",
+  "build03a": "SIDE A 03: READY 17:20 (side_a.md), side/03a head acbefd2: 10 busts, 15 inserts, 3 Cleveland CC0 backgrounds; far-shot figures and forecast redraw not delivered (round 2 fallbacks in use)"
  },
  "launchers": {
   "lead01": "a703 (task at 2026-12-06 12:05, set by the M1 build job)",
@@ -37,7 +39,10 @@
   "qa02": "3748 (task at 14:33; QA claude-opus-5-5 high)",
   "meval02": "5562 (task at 14:34; SOUND claude-opus-5-5 high)",
   "build03": "9f08 (task at 2026-12-06 16:25, set by LEAD 02 de0f; BUILDER claude-opus-5-5 xhigh)",
-  "build03a": "2b49 (task at 2026-12-06 16:26, set by LEAD 02 de0f; SIDE BUILDER a claude-opus-5-5 xhigh)"
+  "build03a": "2b49 (task at 2026-12-06 16:26, set by LEAD 02 de0f; SIDE BUILDER a claude-opus-5-5 xhigh)",
+  "lead03": "50e6 (task at 2026-12-06 18:06, set by BUILDER 03 d994; LEAD fable high)",
+  "qa03": "635d (task at 18:07; QA claude-opus-5-5 high)",
+  "meval03": "e50f (task at 18:08; SOUND claude-opus-5-5 high)"
  },
  "gate": {
   "01-judge": {
@@ -63,6 +68,13 @@
    "line1": "GATE FULL for drowned-hour build (9 of 10 accounts open; Fable room 1.23)",
    "line2": "START BUILDER marker build03 model claude-opus-5-5 effort xhigh ; START SIDE BUILDER a marker build03a model claude-opus-5-5 effort xhigh",
    "tier": "FULL"
+  },
+  "03-judge": {
+   "at": "2026-12-06 18:02",
+   "line1": "GATE FULL for drowned-hour judge (9 of 10 accounts open; Fable room 1.13)",
+   "line2": "LEAD model: fable (Fable room 1.13 of a week (>= 0.12))",
+   "tier": "FULL",
+   "lead_model": "fable"
   }
  },
  "hold": "",
@@ -74,7 +86,8 @@
   "Music cues are provisional until Parvez reviews them by ear (asked in the M1 report).",
   "Round 1 (LEAD 01): 28/50. No hard fail. LEAD own check.sh/shots did not run (heavy queue jammed 12:07-13:00, ticket cancelled); scored from the build job tests/shots of the same commit b22acc9 + hand-run banned-term and clue checks. SOUND 01 file missing, QA 01 preliminary. Round 2 = look + staging (MUST 1 figures, MUST 2 period world + composed peaks, MUST 3 no crash/overlap/phone text).",
   "Round 2 build (BUILDER 02): heavyq jammed (tickets waiting since 13:00), check.sh/release/shots ran with nice -n 19 directly (free 4.9 GB). Known gaps in dev.md: figures still angular; ch1a/b/d night scenes keep one rain layer; booth_night and echo_layer miss the 3 dB first-vs-last heuristic. Music still provisional (Parvez keep/redo pending).",
-  "Round 2 (LEAD 02, restart de0f after 835b died on the usage limit): 32/50 (+4). No hard fail. Own check.sh ALL OK and 13 own shots on a clean worktree of b6b7660; QA 02 and SOUND 02 (35/50) folded in. Rubric: prose 4, mystery 4, staging 3, characters 4, bad ends 3, music 3, visual 2, UI 2, tech 3, originality 4. Round 3 = MUST 1 phone menus never crash (5 screens crash on touch 844x390), MUST 2 Night 2 Settling (>= 7,000 words, first bite, canal chase with a timed choice, BE05-BE07), MUST 3 closer camera (bust figures with faces, inserts, close cuts; SIDE A draws, MAIN wires). Reference blocker unchanged: benchmark trailers age-gated, no frames for title menu/choice/skit/ending list."
+  "Round 2 (LEAD 02, restart de0f after 835b died on the usage limit): 32/50 (+4). No hard fail. Own check.sh ALL OK and 13 own shots on a clean worktree of b6b7660; QA 02 and SOUND 02 (35/50) folded in. Rubric: prose 4, mystery 4, staging 3, characters 4, bad ends 3, music 3, visual 2, UI 2, tech 3, originality 4. Round 3 = MUST 1 phone menus never crash (5 screens crash on touch 844x390), MUST 2 Night 2 Settling (>= 7,000 words, first bite, canal chase with a timed choice, BE05-BE07), MUST 3 closer camera (bust figures with faces, inserts, close cuts; SIDE A draws, MAIN wires). Reference blocker unchanged: benchmark trailers age-gated, no frames for title menu/choice/skit/ending list.",
+  "Round 3 build (BUILDER 03 d994): all 4 MAIN packages done, side/03a merged. check.sh at 40bb7b3 under heavy machine load (PALE ATLAS, LANEBREAK, Mili FMV jobs running) timed main_ione/main_tamsin out at 180 s; c56b16d raises path timeouts to 300 s (n2_main 600 s); re-run results in iter_03/dev.md Results. CREDITS.md now has a per-file index enforced by check.sh (tools/credits_index.py)."
  ],
  "not_before": "2026-12-06T13:10",
  "schedules": {
