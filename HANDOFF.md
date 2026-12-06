@@ -1,6 +1,8 @@
 # HANDOFF — THE DROWNED HOUR
 
-State on 6 Dec 2026 (M1 = first playable). Read SPEC.md (what exists) and PLAN.md v0.2 (what is planned).
+State on 7 Dec 2026: version 0.4 = Prologue + Nights 1-4 (Route A to the end of Night 4, "Next: Night Five"), 13 bad
+ends, Almanac pages 1-4. Read SPEC.md (what exists), PLAN.md v0.2 (what is planned), loop/LOOP.md (the build loop).
+The "Next steps" list at the bottom is the M1-era list; the live MUSTs are in loop/iter_NN/spec.md.
 
 ## How to work on it
 - Ren'Py SDK (ARM) lives in `tools/renpy-8.6.2-sdkarm` (not in git; download Ren'Py 8.6.2 SDK + web DLC).
@@ -14,6 +16,14 @@ State on 6 Dec 2026 (M1 = first playable). Read SPEC.md (what exists) and PLAN.m
 - Web QA shots: serve or use the live URL, then
   `python3 tools/webqa/dh_web.py <url> <outdir> title::1280x800 sp1:main_ione:1280x800 dialogue:main_ione:390x844:mobile`
   (waits for the game's console line "DH QA_READY <mark>"; SwiftShader needs 2–3 min per view to start).
+- Web smoke play (STANDARD §13.2): `HOME=/tmp/pwhome python3 tools/webqa/dh_smoke.py <url> <outdir> <smoke.txt> 1280x800`
+  (or `844x390:touch`): 13 steps with real clicks/taps driven by the game's "DH SMOKE {...}" console lines (`?qa=smoke`).
+  `?path=<autopath>&qa=smoke@<mark>` = the harness plays to `qa_mark("<mark>")`, then stops and reports for hand play
+  (step 13 uses `?path=n2s&qa=smoke@timed` to click the timed choice's non-default option).
+  Screen rig: `tools/webqa/dh_rig.py` (`?qa=rig`, every screen x 3 viewports → loop/iter_NN/rig.txt).
+  Per-input timing probe: `tools/webqa/tap_probe.py <url> <out.txt> 844x390 6` (tap vs click vs key per say line).
+- Continuity checks (in check.sh): `tools/ledgercheck.py game` (the drowning ledger in SPEC.md), `tools/wrapcheck.py`
+  (no ADV line over 3 lines), `tools/credits_index.py` (every asset has a CREDITS line), `tools/simile.py <rpy>` (rate).
 - Music: `music_src/render_m1.py` (sfizz + CC0/CC-BY samples). SFX: `tools/sfx/make_sfx.py`. Art: `tools/art/`.
 - Heavy steps on the shared box: `/work/pale-atlas-ops/heavyq vn-<marker> -- <cmd>` (or `nice -n 19` when the queue is jammed).
 

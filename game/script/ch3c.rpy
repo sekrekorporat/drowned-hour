@@ -9,7 +9,8 @@ default dh_lock_seen = False
 screen padlock_ticket():
     zorder 50
     frame:
-        xalign 0.5 yalign 0.40 xsize 680 ypadding 22 xpadding 36
+        ## round 5 (SHOULD 5): top at y 400, under both faces at the split (was yalign 0.40 = y ~228, over Tamsin's chin)
+        xalign 0.5 ypos 400 xsize 680 ypadding 22 xpadding 36
         background Frame("gui/namebox.png", 20, 9, 44, 9)
         vbox:
             spacing 8

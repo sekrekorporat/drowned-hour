@@ -97,14 +97,14 @@ label ch1_fight:
     with flash
     camera at shake_small
     play sound "audio/sfx/boom.ogg" volume 0.5
-    "She meets him with the butt of the lance, not the barb (even now, even starving, she's choosing the blunt end), and he folds over it with a sound like a dropped sack."
+    "She meets him with the butt of the lance, not the barb (even now, even starving, she's choosing the blunt end), and he folds over it and goes down."
     show cabman at knocked as t1
     play sound "audio/sfx/impact.ogg"
     "The second one, the constable, catches the line."
     "He hauls. She's light, so much lighter than she should be, a girl made of rain and hunger, and the line snaps taut and drags her toward the edge of the pier, toward the black running water."
     $ stem("lead", 0.9, 0.4)
     "She digs in. The boards splinter under her heels. Her teeth are bared; they're very white, and two of them are longer than the others."
-    "She's losing. I can see it from the booth. Whatever's in her that lets a woman fall sixty feet and land on her feet is running down like a clock, and the third man, the clerk in sleeve-garters, is walking up behind her with something glinting in his hand."
+    "She's losing. I can see it from the booth. Whatever's in her that lets a woman fall sixty feet and land on her feet is running down, and the third man, the clerk in sleeve-garters, is walking up behind her with something glinting in his hand."
     "A pen-knife. A clerk's knife, for sharpening quills."
     "{i}Ring the bell three times. Stay in the booth.{/i}"
     play sound "audio/sfx/bell_far.ogg"
@@ -176,7 +176,7 @@ label ch1_hook_take:
     show spray_burst
     with flash
     play sound "audio/sfx/impact.ogg"
-    "He goes into the canal with a splash like a dropped piano."
+    "He goes into the canal with a splash that soaks me to the knees."
     "The line goes slack. Ione's free."
     $ stem("lead", 1.0, 0.2)
     hide speedlines
@@ -226,7 +226,7 @@ label ch1_hook_take:
     show ione at shake_small
     play sound "audio/sfx/boom.ogg" volume 0.5
     "Ione flinches."
-    "It's not the flinch of a fugitive hearing the police. It's lower in her than that. As each bell rings she shudders, the way a glass shudders when a note is sung at it, as if the sound were going through her and finding something to rattle."
+    "It's not the flinch of a fugitive hearing the police. It's lower in her than that. As each bell rings she shudders, the way a glass shudders when a note is sung at it."
     $ clue(19)
     cr "Saturday, then. The 03:00."
     cr "Keep my seat warm, clerk."
@@ -266,7 +266,7 @@ label ch1_after_choice:
             $ ch1_choice = "ione"
             $ ione_trust += 1
             jump ch1_after_ione
-        "Go and find Tamsin, like she asked.":
+        "Go and find Tamsin, as she asked.":
             $ ch1_choice = "tamsin"
             $ tamsin_bond += 1
             jump ch1_after_tamsin
@@ -298,7 +298,7 @@ label ch1_after_ione:
     "Her hands tighten on the lance. Her knuckles are white as salt."
     io "Then you know more than is good for you, and less than you need. That's the worst amount."
     io "Stay out of the water, clerk. Don't take coins. Don't answer voices. Don't climb things after women with spears."
-    sor "Will you tell me why you were looking at me like that?"
+    sor "Will you tell me why you looked at me that way?"
     "She looks at me now, and for a second it's there again, the thing from the forecast, the thing that isn't hatred."
     io "Ask me on the seventh night."
     sor "Who pushed you?"
@@ -326,21 +326,21 @@ label ch1_after_ione:
     "Her eyes don't go to my face. They go to my wrist, where the cuff has ridden up and my watch is ticking, loud in the quiet between the bells."
     io "What {i}are{/i} you?"
     sor "A clerk."
-    io "Clerks smell of ink and wet wool. You smell like—"
+    io "Clerks smell of ink and wet wool. You smell of—"
     "She stops. Her lip has drawn back from those two long teeth without her meaning it to, the way your mouth waters at a bakery door."
-    io "Like a clock somebody's wound too tight. Like the minute before a bell."
+    io "A clock somebody's wound too tight. The minute before a bell."
     "She turns her whole face away into the wind, deliberately, as a hungry child turns from a shop window when she has no money and knows it."
     io "Put your cuff down."
     "I put my cuff down."
     io "And put that tea away. It's insulting."
     camera at cam_reset
     "I put the tea away. My hand is not quite steady either, and for once it isn't from the cold."
-    "Below us, a warden's bell. Then another, one stair along. She flinches at each as though it had been rung inside her skull."
+    "Below us, a warden's bell. Then another, one stair along. She flinches at each one, hard, with her eyes shut."
     "I notice other things, because I'm a clerk and noticing is all I'm paid for. She came up the gantry on the warehouse side, not the canal side, though the canal side is shorter."
     "When she shifts on the girder, the iron doesn't ring. Her breath doesn't smoke in the cold, and mine does."
     show insert watch_stopped with insert_in
     show insert_dim
-    "And when she leans forward, something swings out of her collar on a cord: a watch, cheap brass, the glass starred like ice on a puddle. Its hands aren't moving. Before I can read them she closes her fist round it."
+    "And when she leans forward, something swings out of her collar on a cord: a watch, cheap brass, the glass starred. Its hands aren't moving. Before I can read them she closes her fist round it."
     hide insert_dim
     hide insert watch_stopped with insert_in
     "She sees me see it. She doesn't put it away."
@@ -356,7 +356,7 @@ label ch1_after_tamsin:
     camera at cam_push(1.08, 10.0)
     with dissolve
     play sound "audio/sfx/steps_boards.ogg"
-    "I leave the boathook against the booth and run. Not toward it. Away. Like she said."
+    "I leave the boathook against the booth and run. Not toward it. Away. As she said."
     "The Tallow stair is full of wardens coming down. I go up through them. At the top, the barge's lantern is lit on its pole, swinging in the wind."
     "She isn't on the barge. She's on the barge stairs, the stone steps that go down from the quay to where the {i}Patience{/i} is moored, sitting on the third step from the bottom with her knees drawn up and her slide rule in her hands."
     show tamsin at sp_left with dissolve
@@ -378,7 +378,7 @@ label ch1_after_tamsin:
     sor "You know him?"
     t "Everybody at the Office knows {i}of{/i} him. He lends money to people who can't pay it back. Then they pay." 
     t "Sorin, if he's asked for you by name—"
-    "She stops. She takes my hand. Hers is so cold it's like holding a key."
+    "She stops. She takes my hand. Hers is so cold my fingers ache."
     t "Six nights. Whatever happens, you come here for breakfast every morning. Every single one. That's not a gift. That's a debt. You owe me six breakfasts."
     sor "Is that how reckoning works?"
     t "That's how {i}I{/i} work."
@@ -401,7 +401,7 @@ label ch1_after_tamsin:
     t "He'd wax the ends. He'd write to the {i}Gazette{/i} about it."
     "She laughs, and it's his laugh, and the lantern swings on its pole, and for half a second something moves on the bottom step that is only the light on the wet stone."
     "Only the light. I'd know. Echoes are the one thing in this city I'm any good at, and there has never been one on these stairs."
-    "So I don't know why, for half a second, it looked like a boy with his boots in the water. Or why Tamsin, who didn't look, said {i}hush{/i} under her breath at exactly the same moment."
+    "So I don't know why, for half a second, I saw a boy with his boots in the water. Or why Tamsin, who didn't look, said {i}hush{/i} under her breath at exactly the same moment."
     sor "Tamsin. Your hands are cold."
     t "My hands are always cold. It's the sums. You carry the ones and they're heavy, and something has to give, so it's the circulation. Ask any reckoner. We all wear gloves in August."
     "She tucks the slide rule into her sleeve and stands, and brushes off the step, carefully, the step below hers too, as if somebody were sitting on it whose coat she didn't want to dirty."

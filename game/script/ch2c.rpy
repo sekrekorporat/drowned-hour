@@ -102,7 +102,7 @@ label ch2_chase:
     $ qa_mark("sp3_2")
     play sound "audio/sfx/whoosh.ogg"
     camera at cam_pulse(1.06)
-    "We go under the first arch with a foot to spare and the smoke from the funnel rolling back over us, black and hot and full of sparks. Then the second. Then the third. The arcade pillars go by like the teeth of a comb."
+    "We go under the first arch with a foot to spare and the smoke from the funnel rolling back over us, black and hot and full of sparks. Then the second. Then the third. The arcade pillars flick past, too fast to count."
     hide arch_wipe
     "Between the fourth and fifth, the {i}Constance{/i}'s side scrapes the arcade steps, iron on stone, a long shriek."
     play sound "audio/sfx/clang.ogg"
@@ -150,7 +150,7 @@ label ch2_timed_bank:
 label ch2_timed_straight:
     play sound "audio/sfx/boom.ogg" volume 0.5
     camera at shake_big
-    "I hold her straight. The Fuller's arch takes the top off the funnel with a bang like a gun, and a shower of sparks and soot comes down over the deck, and for a moment I can't see anything at all."
+    "I hold her straight. The Fuller's arch takes the top off the funnel with a bang, and a shower of sparks and soot comes down over the deck, and for a moment I can't see anything at all."
     if DH5_HAS["constance_bow_ione"]:
         show constance_bow_ione with dissolve
     "When I can, Ione is clinging to the bow rail, where she landed off the end of the roof, having jumped for a ferry that wasn't coming to meet her."
