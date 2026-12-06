@@ -22,7 +22,8 @@ from scipy import ndimage
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "images", "bust")
 NAMES = ["ione", "ione_hungry", "ione_soft", "ione_after", "tamsin", "tamsin_grin", "tamsin_tired", "tamsin_reckon",
          "crane", "crane_smile", "crane_cold", "ruth", "ruth_stern", "wren", "wren_delight", "wren_sad",
-         "pell", "pell_stern", "hester", "hester_smile"]
+         "pell", "pell_stern", "hester", "hester_smile",
+         "abena", "abena_worried", "linus", "linus_keen"]                      # round 5 (spec iter_05 P5 item 6)
 LEADS = ["ione", "tamsin", "crane", "ruth", "pell", "hester"]
 
 

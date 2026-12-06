@@ -541,9 +541,14 @@ def tallied(kind="courier", pose="idle"):
     else:
         P = {"courier": dict(armL=(-20, -100), armR=(-30, -60), legL=(-6, -2), legR=(8, 3)),
              "cabman": dict(armL=(10, 4), armR=(115, 150), legL=(-5, -1), legR=(5, 2)),
-             "constable": dict(armL=(14, 40), armR=(-14, -40), legL=(-4, -1), legR=(4, 1))}[kind]
-    f = Fig(H_AD * (0.98 if kind != "constable" else 1.05), W=1300, build=1.0 if kind != "constable" else 1.15)
-    J = f.body(P, coat_hem={"courier": 0.45, "cabman": 0.15, "constable": 0.30}[kind], coat_flare={"courier": 1.0, "cabman": 1.5, "constable": 1.2}[kind])
+             "constable": dict(armL=(14, 40), armR=(-14, -40), legL=(-4, -1), legR=(4, 1)),
+             # round 5 (spec iter_05 P5 item 5): Crane's two dockers in the market, eyes shut, one hand out
+             "docker_a": dict(armL=(6, 10), armR=(78, 92), legL=(-7, -2), legR=(7, 3)),
+             "docker_b": dict(armL=(-74, -88), armR=(-8, -14), legL=(-9, -3), legR=(6, 2))}[kind]
+    big = kind in ("constable", "docker_a", "docker_b")
+    f = Fig(H_AD * (0.98 if not big else 1.02), W=1300, build=1.0 if not big else (1.15 if kind == "constable" else 1.22))
+    J = f.body(P, coat_hem={"courier": 0.45, "cabman": 0.15, "constable": 0.30, "docker_a": 0.62, "docker_b": 0.58}[kind],
+               coat_flare={"courier": 1.0, "cabman": 1.5, "constable": 1.2, "docker_a": 1.0, "docker_b": 1.05}[kind])
     hh = f.hh; hx, hy = J["head"]; nk = J["neck"]
     if kind == "courier":
         f.poly([(hx - hh * 0.45, hy + hh * 0.18), (hx - hh * 0.35, hy + hh * 0.52), (hx + hh * 0.35, hy + hh * 0.52), (hx + hh * 0.70, hy + hh * 0.20)])
@@ -555,6 +560,12 @@ def tallied(kind="courier", pose="idle"):
                 (hx + hh * 0.45, hy + hh * 1.10), (hx - hh * 0.45, hy + hh * 1.10), (hx - hh * 0.42, hy + hh * 0.36)])
         f.poly([(J["shL"][0] - hh * 0.5, J["shL"][1] - hh * 1.2), (J["shL"][0], nk[1] + hh * 0.2), (J["shR"][0], nk[1] + hh * 0.2), (J["shR"][0] + hh * 0.5, J["shR"][1] - hh * 1.2)])
         h = J["handR"]; f.line([h, (h[0] + 40, h[1] + 200), (h[0] + 150, h[1] + 260), (h[0] + 280, h[1] + 200)], 4, layer="m")
+    elif kind == "docker_a":                                   # flat cap with a peak, a sack hook at the belt
+        f.poly([(hx - hh * 0.50, hy + hh * 0.16), (hx - hh * 0.42, hy + hh * 0.50), (hx + hh * 0.42, hy + hh * 0.52), (hx + hh * 0.80, hy + hh * 0.30), (hx + hh * 0.50, hy + hh * 0.16)])
+        hp = J["hipL"]; f.line([(hp[0] - 10, hp[1] - 10), (hp[0] - 24, hp[1] + 60), (hp[0] - 4, hp[1] + 80)], 6, layer="m")
+    elif kind == "docker_b":                                   # bare head, knotted neckerchief, a coil of rope over the shoulder
+        f.poly([(nk[0] - hh * 0.35, nk[1] + hh * 0.05), (nk[0] + hh * 0.35, nk[1] + hh * 0.05), (nk[0] + hh * 0.1, nk[1] - hh * 0.55), (nk[0] - hh * 0.1, nk[1] - hh * 0.55)])
+        s_ = J["shR"]; f.line([(s_[0] - 40, s_[1] + 20), (s_[0] + 30, s_[1] - 20), (s_[0] + 60, s_[1] - 140), (s_[0] + 20, s_[1] - 180), (s_[0] - 30, s_[1] - 120), (s_[0] - 40, s_[1] + 20)], 10, layer="m")
     else:
         f.poly([(hx - hh * 0.46, hy + hh * 0.20), (hx - hh * 0.40, hy + hh * 0.75), (hx, hy + hh * 1.05),
                 (hx + hh * 0.40, hy + hh * 0.75), (hx + hh * 0.46, hy + hh * 0.20)])            # dome helmet
@@ -569,7 +580,7 @@ def tallied(kind="courier", pose="idle"):
     # wrist mark: a tally of four strokes and a slash, the dull red of the Tally
     h = J["handL"]
     f.accent("line", None, None, (180, 50, 44, 255), w=3, pts=[(h[0] - 14, h[1] + 30), (h[0] + 14, h[1] + 42)])
-    f.eyes((150, 170, 176, 200), r=3.4, shut=(pose == "fall"))
+    f.eyes((150, 170, 176, 200), r=3.4, shut=(pose == "fall" or kind.startswith("docker")))
     return f.render(light="L")
 
 
