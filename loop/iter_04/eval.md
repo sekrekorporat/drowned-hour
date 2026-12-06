@@ -7,7 +7,7 @@ Parvez in thread 38063 since msg 38310; his look pick (1-4) and scope A/B from m
 
 How it was checked: `tools/check.sh quick` on the worktree = ALL OK (lint 0 errors, 36,908 words, banned terms clean,
 clues 1-19). The full check.sh could not run in my window: the heavy queue was held by other projects from 01:26
-(my ticket vn-lead04 was 4th; `iter_04/check_lead.log` is empty), so the 25-path result is the builder's
+(my ticket vn-lead04 was 4th and never started; withdrawn at the end), so the 25-path result is the builder's
 `check_reship.log` (ALL OK on 8efd5f6), not mine. My 26 native shots (`shots/eval/`, 24-46 s per view,
 `timing.txt`) ran directly at nice 19, outside the queue, because of that jam.
 
