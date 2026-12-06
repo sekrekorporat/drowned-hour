@@ -12,16 +12,27 @@
  "scores": {},
  "sound_scores": {},
  "jobs": {
-  "build01": "M1 build job (Parvez msg 38310, 6 Dec 08:48-12:49): plot v4-v6, PLAN v0.2, M1 prologue + chapter 1 = round 1's build"
+  "build01": "M1 build job (Parvez msg 38310, 6 Dec 08:48-12:49): plot v4-v6, PLAN v0.2, M1 prologue + chapter 1 = round 1's build ; shipped b22acc9 (gh-pages + release m1)"
  },
- "launchers": {},
- "gate": {},
+ "launchers": {
+  "lead01": "a703 (task at 2026-12-06 12:05, set by the M1 build job)",
+  "qa01": "854d (task at 12:06)",
+  "meval01": "ae24 (task at 12:07)"
+ },
+ "gate": {
+  "at": "2026-12-06 11:23",
+  "tier": "FULL",
+  "lead_model": "fable"
+ },
  "hold": "",
  "lost": {},
  "notes": [
   "Round 1 judges M1 as shipped by the build job (tag m1 on main). Round cap 6 set by the build job as a starting cap; Parvez (requester), the owner or a manager raises it by changing max_iterations.",
   "Music cues are provisional until Parvez reviews them by ear (asked in the M1 report)."
  ],
- "not_before": "2026-12-06T13:05",
- "schedules": {}
+ "not_before": "2026-12-06T12:45",
+ "schedules": {
+  "watchdog": "4179 (script vn/loop/watchdog.py every 600 s until 2026-12-13 23:59)",
+  "progress": "1e51 (script vn/progress/post.py cron 25,55 until 2026-12-13 23:59)"
+ }
 }
