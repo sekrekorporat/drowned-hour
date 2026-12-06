@@ -145,8 +145,11 @@ so the "no new music" line below still holds; the notes, melodies and instrument
 Files (MAIN only): `music_src/render_m1.py`, `game/audio/music/*.ogg`, `game/audio/sfx/clang.ogg`, `game/audio/sfx/amb_water.ogg`.
 1. **Fight percussion is silent.** `pier_fight()` sends frame-drum notes 48/52/55, but VCSL `Frame Drum.sfz` only maps
    keys 60-65 (transpose 0), so the "perc" stem is 4 timpani hits per 58 s loop (-39.1 LUFS, 24 of 32 bars below
-   -68 dBFS, last 12.7 s silent). Remap to keys 60 (low), 62, 64 (rim accent on beat 3), fill 65; keep the timpani.
-   Check: re-rendered `pier_fight_perc.ogg` alone >= -24 LUFS, every one of the 32 bars has RMS > -45 dBFS.
+   -68 dBFS, last 12.7 s silent). Remap to keys 60 (beats 1, 2.5), 64 (beat 3 accent), 62 (beats 4, 4.5), fill 65;
+   keep the timpani, and raise the drum: `(perc,"frame_drum",6)` in the mix call (SOUND tested the remap: at gain 0
+   the stem lands at -28.7 LUFS, 12 dB under the lead; prototype `iter_01/sound_work/proto_perc.py`).
+   Check: re-rendered `pier_fight_perc.ogg` alone >= -24 LUFS and within 8 dB of `pier_fight_lead.ogg`; every one
+   of the 32 bars has RMS > -45 dBFS.
 2. **Loops restart audibly.** `write()` crossfades only 40 ms, and the cues end on a fade: last 0.5 s vs first 0.5 s =
    main_theme -33.1/-18.3 dB, booth_night -27.9/-13.5, echo_layer -18.0/-27.8. The 3 fight stems get no crossfade at all
    (lead stem: 0.096 sample jump at the seam vs 0.054 normal). Render one extra bar and fold that tail over the head with
@@ -156,7 +159,15 @@ Files (MAIN only): `music_src/render_m1.py`, `game/audio/music/*.ogg`, `game/aud
    <= p999_step for every looping file; the 3 stems keep identical frame counts.
 3. **Levels.** Normalise every music file to -16 +-1 LUFS integrated, true peak <= -1.0 dBTP (now -13.3 to -17.4;
    sting_count -13.3, bad_end -14.5 are the loudest). clang.ogg peaks at +0.3 dBTP (clips): limit to -1.0 dBTP.
-   Check: `ffmpeg -i F -af ebur128=peak=true -f null -` on every music file and clang.ogg.
+   amb_rain_harbour.ogg is -15.6 LUFS on the music mixer at volume 1.0, i.e. LOUDER than booth_night (-17.4) under
+   it in the prologue: bring the file to -24 LUFS (amb_water -21.2 is fine at its 0.5-0.7 volumes).
+   Check: `ffmpeg -i F -af ebur128=peak=true -f null -` on every music file, clang.ogg and amb_rain_harbour.ogg.
+4. **Staged hits with no sound (only if time is left after 1-3).** 10 of 26 camera whips / cut-ins / flashes have no
+   sound within 2 lines: whips prologue.rpy:141, :246, ch1d.rpy:17 -> `play sound "audio/sfx/whoosh.ogg"`; cut-ins
+   prologue.rpy:226, :382, ch1b.rpy:109, ch1c.rpy:49, :64 -> `play sting "audio/music/sting_count.ogg"` is too long,
+   so use `play sound "audio/sfx/line.ogg" volume 0.6`; flashes prologue.rpy:201, ch1b.rpy:272, ch1c.rpy:32 ->
+   `impact.ogg`. `boom.ogg` ships but is never played: use it or delete it. Check: the ±2-line scan in
+   `iter_01/sound.md` reports 0 unsounded beats.
 Acceptance for the package: tools/check.sh ALL OK; Music Room track 4 plays drums audibly in the first 2 s.
 
 ## Order and merge
