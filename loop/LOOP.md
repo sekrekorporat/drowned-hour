@@ -71,3 +71,14 @@ Music M1 (6 cues + stems, rendered with sfizz from CC0/CC-BY samples, music_src/
 keep or redo (asked in the M1 report; do not ask again while that ask is open on the waiting board). Check loop
 seams, loudness (-16 LUFS target for music, effects not drowning dialogue), and which scenes have no sound.
 Free routes only.
+
+## CHECKS (STANDARD §13, v1.1 6 Dec 2026, Parvez msg 38609) — for every job that starts after 6 Dec 19:00
+Findings: /work/gameloop/research/eval_drowned-hour.md. Parvez's VN rules above are unchanged.
+- **Rig = tools/check.sh + webqa:** add (a) every screen/menu opened in the SHIPPED web build at 1280x800, 390x844 and
+  844x390 (eval 2: 5 menu screens crashed on phones while autoplay was 8/8 green); (b) every staged sound call
+  resolves to a real file that plays (eval 2: 16 of 34 staged hits silent). Results in `iter_NN/rig.txt`.
+- **Smoke play:** the web build at 1280x800 and 390x844 with real clicks: title → start → a choice → save → load →
+  rollback → Extras → quit.
+- **Audition (SOUND):** cue clips for Parvez only through the open M1 ask (don't re-ask while it is on the board).
+- **Options sheet:** character looks (eval 2: figures read as small mannequins) go to Parvez as 4 numbered options.
+- Scope note from the eval (Parvez decides): reach one complete ending before widening.
