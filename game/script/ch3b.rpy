@@ -43,7 +43,7 @@ label ch3_guest_door:
     with slowfade
     show screen clock("21:05")
     play amb "audio/sfx/amb_gala.ogg" fadein 2.0 volume 0.55
-    "Inside the doors, the warm hits me full in the face. I've spent four years in a booth with a stove the size of a hatbox. This room has a fire at each end that you could stable a horse in, and the light comes down off the chandeliers yellow and thick, as if it had been poured."
+    "Inside the doors, the warm hits me full in the face. Four years in a booth with a stove the size of a hatbox, and this room has a fire at each end you could stable a horse in, and the light comes down off the chandeliers yellow and thick, as if it had been poured."
     "Just inside the doors, before you're allowed onto the Floor, there's a lectern with a book on it, and a clerk in a violet armband standing behind the book with a pen."
     show insert guest_book with insert_in
     play sound "audio/sfx/paper.ogg"
@@ -115,7 +115,7 @@ label ch3_floor:
     # shot 2: Hester enters frame right, violet accent
     show bhester smile at bust_in_right
     play sound "audio/sfx/glass.ogg" volume 0.4
-    "A woman comes through the crowd toward me without once stepping aside. Tall, in grey silk with a high collar, a violet ribbon at her throat, violet stones in her ears. Her hair is the colour of iron and done up very plainly, and she is the only person in the room who isn't holding a glass."
+    "A woman comes through the crowd toward me without once stepping aside. Tall, in grey silk with a high collar, violet at her throat and in her ears. Iron-coloured hair, done up very plainly; the only person in the room without a glass."
     hv "Mr Hale. I'm so glad. Hester Vane; I keep the Rolls here. I sent you a card."
     sor "You sent me a pen."
     show bhester at bust_right
@@ -159,7 +159,7 @@ label ch3_floor:
     show bhester at bust_at(0.8)
     with dissolve
     $ qa_mark("gala7")
-    "For a moment, without anybody arranging it, the three of them are in one line across the Floor: the Harbourmaster at his pillar, the gentleman in grey in front of me, the Master of the Rolls by the band, each one looking at me, as if I were a sum the three of them had been set to do."
+    "Without anybody arranging it, the three of them are in one line across the Floor: the Harbourmaster at his pillar, the gentleman in grey in front of me, the Master of the Rolls by the band. All three look at me as if I were a sum they'd been set to do."
     hide bpell
     hide bhester
     with dissolve
@@ -214,7 +214,7 @@ label ch3_pell:
     p "The man in grey. He spoke to you."
     sor "He offered me a coin. I didn't take it."
     p "Good. Second sensible thing."
-    p "Listen to me, Hale. I've kept the harbour twelve years. In that time I've buried more people than a parish priest. I don't intend to bury you. Something is coming up the Cut toward your pier, one stair a night, and the people in this room are betting on what happens when it gets there."
+    p "Listen to me, Hale. Twelve years I've kept this harbour, and buried more people than a parish priest. I don't intend to bury you. Something is coming up the Cut toward your pier, one stair a night, and this room is betting on what happens when it gets there."
     p "So I'm asking you, as the man who signs your wages: is there anything you know that I ought to? Anyone who's been near your pier at night that you haven't told Ruth about?"
     "I think of Ione at the window, outside the glass. Of Tamsin on the Bell Stair saying {i}she carries paper{/i}. Of Pell's grip on my elbow, which hasn't let go."
     jump ch3_pell_beat
@@ -262,7 +262,7 @@ label ch3_pell_lie:
 label ch3_pell_tower:
     $ retry_label = None
     sor "Sir. What's the room at the top of the Clock Tower for?"
-    "On the second night, when the wardens' bells went down the Cut, Ione flinched, and looked up: not at the bells, at the Clock Tower, at one lit window under the face. I asked her what it was. {i}Pell's spare room,{/i} she said. {i}One chair. Ask him who it's for, if you ever want to see him frightened.{/i}"
+    "On the second night, when the wardens' bells went down the Cut, Ione looked up: not at the bells, at one lit window under the Clock Tower's face. {i}Pell's spare room,{/i} she said. {i}One chair. Ask him who it's for, if you ever want to see him frightened.{/i}"
     show bpell stern at bust_left
     "His hand closes on the watch. For a second he looks every one of the seventy years his face pretends to."
     p "Who told you there was a room?"
@@ -300,7 +300,7 @@ label ch3_chart_table:
     sor "The last hour of someone who died. Playing over."
     hv "An open wound in time. A fresh echo is soft, like a new-dug grave; the ground hasn't settled. If you pour anything near a fresh echo, it runs in. Water. Hours."
     show bhester smile at bust_left
-    hv "Twelve years ago, on the night of the High Water, at twelve minutes past three, this city borrowed an hour. A very large hour, against a great many accounts. On Saturday night, at the same minute, the loan falls due and the account closes. When an account closes, everything in it pours out."
+    hv "Twelve years ago, on the night of the High Water, at twelve minutes past three, this city borrowed an hour. A very large hour, against a great many accounts. On Saturday, at the same minute, the loan falls due and the account closes, and everything in it pours out."
     t "Into the nearest fresh echoes."
     hv "Miss Oduya has been reading things she oughtn't. Yes. Into the nearest fresh echoes. And whoever is standing among those echoes with a cup can drink a whole city's hour at one swallow."
     sor "Crane."
@@ -346,7 +346,7 @@ label be11:
     "Every clock in the Exchange stops. I hear them stop. Fifty clocks, at five past nine."
     t "You can't. He didn't read it. You can't—"
     hv "A signature is consent, Miss Oduya. You of all people know that. Your mother's daughter."
-    "Hester closes the book. She tucks it under her arm, as you'd carry a parcel home from market. Behind her the band is still playing, and nobody on the Floor has noticed that their watches have stopped, and the last thing I see clearly is Tamsin's face, as white as her lock."
+    "Hester closes the book and tucks it under her arm like a parcel from market. The band is still playing; nobody on the Floor has noticed that their watches have stopped. The last thing I see clearly is Tamsin's face, as white as her lock."
     call badend("BE11")
     return
 

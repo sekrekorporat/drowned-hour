@@ -55,7 +55,7 @@ label ch3_noodles2_beat:
 
 label ch3_noodles2_eat:
     $ retry_label = None
-    "I eat them. I eat the second egg first, out of order, the way I did when I was nine and nobody could stop me. I drink the broth from the bowl, which Abena would slap my hand for, and Tamsin watches me do it with the face of an accountant watching a column come out."
+    "I eat them, the second egg first, the way I did at nine when nobody could stop me. I drink the broth from the bowl, which Abena would slap my hand for, and Tamsin watches me with the face of an accountant watching a column come out."
     show btamsin grin at bust_right
     t "Good. Now you're a man with a future. I'll tell her you ate everything and said something nice about the star anise."
     sor "The star anise was very good."
@@ -142,7 +142,7 @@ label ch3_lighterman:
     show cabman as echo_lig at sp_far(0.62), ghost
     $ qa_mark("lighter")
     play sound "audio/sfx/steps_boards.ogg" volume 0.5
-    "A man comes along the boards from the gantry end. A big man in a lighterman's jacket and a flat cap, with a boathook over his shoulder that isn't there, walking as men walk when somebody has called them by name from a long way off."
+    "A man comes along the boards from the gantry end. A big man in a lighterman's jacket and a tall old hat gone soft with rain, with a boathook over his shoulder that isn't there, walking as men walk when somebody has called them by name from a long way off."
     "He passes the booth. He passes me. He doesn't look at me; echoes never look. He walks to the edge of the pier at the deep-water end, by Bollard Nine, where the steps go down into the black."
     "Two minutes past two. He went in off this pier on Sunday night, and they found him in the morning, standing upright on the bottom of the Cooper's Stair, three hundred yards away, with his hands at his sides."
     show bione at bust_left
@@ -278,7 +278,7 @@ label ch3_holder:
     show screen clock("02:40")
     show bione at bust_left
     show btamsin at bust_right
-    "We go back into the booth, the three of us, which it was never built for. Ione stands by the door, where the warm can't quite reach her. Tamsin takes the stool by the stove. I take my own stool, and I sit on it, and I can feel it now: nothing, an ordinary stool. Whatever the dead can see on it, I can't."
+    "We go back into the booth, the three of us, which it was never built for. Ione stands by the door, where the warm can't quite reach her; Tamsin takes the stool by the stove. I sit on my own stool: nothing, an ordinary stool. Whatever the dead see on it, I can't."
     sor "Say it, then. One of you."
     io "Say what?"
     sor "An account closes where its holder stands. Only something that has died can hold an hour. And every night at three, the only thing standing on this pier is me."

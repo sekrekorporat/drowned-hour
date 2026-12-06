@@ -82,8 +82,14 @@ init 2 python:
             parts += [(x + w // 2 - 15, 720 - h - 34), Solid(col, xysize=(30, 36))]
             x += w + r.randint(4, 40)
         return Composite((2600, 720), *parts)
-    renpy.image("crowd_far", dh_crowd_plane(31, 0, 250, 330, "#120d0acc"))
-    renpy.image("crowd_near", dh_crowd_plane(57, 0, 380, 470, "#070504ee"))
+    # round 4 (iter 04): drawn guest silhouettes from tools/art/make_crowd4.py; the code-drawn bars stay only as a fallback
+    for dh_n, dh_args in (("crowd_far", (31, 0, 250, 330, "#120d0acc")), ("crowd_near", (57, 0, 380, 470, "#070504ee"))):
+        dh4_p = "images/fx/%s.png" % dh_n
+        if dh_has(dh4_p):
+            renpy.image(dh_n, dh4_p)
+        else:
+            DH4_MISSING.append(dh4_p)
+            renpy.image(dh_n, dh_crowd_plane(*dh_args))
 
 ## gala crowd planes: far 12 px/s, near 24 px/s (spec round 4, ★5 shot 1)
 transform crowd_drift_far:
@@ -119,7 +125,7 @@ transform bell_fall_zoom:
 transform bust_low:
     xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 760
 transform bust_at(x=0.5):
-    xanchor 0.5 yanchor 1.0 xpos x ypos 572
+    xanchor 0.5 yanchor 1.0 xpos x ypos 572 alpha 1.0
 transform bust_window:
     xanchor 0.5 yanchor 1.0 xpos 0.74 ypos 300 zoom 0.42 alpha 0.0
     linear 0.4 alpha 0.6

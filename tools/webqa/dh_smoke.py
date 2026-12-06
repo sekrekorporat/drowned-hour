@@ -44,7 +44,7 @@ class Game(object):
             s = self.st()
             if s and pred(s):
                 return s
-            time.sleep(0.4)
+            self.pg.wait_for_timeout(400)   # sync playwright only delivers console events inside its own calls
         raise Fail("timeout %ds waiting for %s (screens now: %s)" % (timeout, what, self.st().get("screens")))
 
     def has(self, s, scr):
@@ -72,14 +72,28 @@ class Game(object):
         else:
             self.pg.mouse.click(px, py)
 
+    def click_until(self, x, y, pred, what, tries=3, each=8):
+        for k in range(tries):
+            self.pg.wait_for_timeout(1200)   # let the screen's dissolve finish: a click during it only skips it
+            self.click(x, y)
+            t0 = time.time()
+            while time.time() - t0 < each:
+                s = self.st()
+                if s and pred(s):
+                    return s
+                self.pg.wait_for_timeout(400)
+        raise Fail("timeout after %d clicks waiting for %s (screens now: %s)" % (tries, what, self.st().get("screens")))
+
     def click_text(self, text, where=None, timeout=20):
         t0 = time.time()
         while time.time() - t0 < timeout:
             t = self.find(text, where)
             if t:
+                self.pg.wait_for_timeout(700)   # a click during a screen's dissolve only ends the dissolve
+                t = self.find(text, where) or t
                 self.click(t[1], t[2])
                 return t
-            time.sleep(0.5)
+            self.pg.wait_for_timeout(500)
         raise Fail("no text %r on screen (screens: %s)" % (text, self.st().get("screens")))
 
     def advance_until(self, pred, timeout, what):
@@ -90,7 +104,7 @@ class Game(object):
                 return s
             if s and (self.has(s, "say") or self.has(s, "nvl") or not s.get("screens")) and not self.has(s, "choice"):
                 self.click(640, 330)   # the middle of the picture: advances the say line, hits no button
-            time.sleep(0.9)
+            self.pg.wait_for_timeout(900)
         raise Fail("timeout %ds advancing to %s (screens now: %s)" % (timeout, what, self.st().get("screens")))
 
     def open_game_menu(self):
@@ -149,13 +163,13 @@ with sync_playwright() as p:
                 g.open_game_menu()
                 g.nav("Save")
             s = g.wait(lambda s: g.has(s, "save"), 30, "the save screen")
-            empties = [t for t in s["texts"] if t[0] == "empty slot"]
+            empties = sorted([t for t in s["texts"] if t[0] == "empty slot"], key=lambda t: (t[2], t[1]))
             if not empties:
                 raise Fail("no empty slot on the save page")
-            slot = empties[0]
+            slot = empties[0]   # the top-left empty slot
             state["slot"] = slot
-            g.click(slot[1], slot[2] - 8)
-            g.wait(lambda s: len([t for t in s["texts"] if t[0] == "empty slot"]) < len(empties), 30, "the slot to fill")
+            g.click_until(slot[1], slot[2] - 8, lambda s: len([t for t in s["texts"] if t[0] == "empty slot"]) < len(empties),
+                          "the slot to fill")
             g.shot("save")
             g.click_text("Return")
             g.wait(lambda s: not g.has(s, "save"), 30, "the save screen to close")
@@ -165,8 +179,7 @@ with sync_playwright() as p:
             g.nav("Load")
             g.wait(lambda s: g.has(s, "load"), 30, "the load screen")
             slot = state["slot"]
-            g.click(slot[1], slot[2] - 8)
-            g.wait(lambda s: g.has(s, "confirm") or not g.has(s, "load"), 30, "the load confirm")
+            g.click_until(slot[1], slot[2] - 8, lambda s: g.has(s, "confirm") or not g.has(s, "load"), "the load confirm")
             if g.has(g.st(), "confirm"):
                 g.click_text("Yes")
             g.wait(lambda s: not g.has(s, "load") and not g.has(s, "confirm") and g.has(s, "say"), 60, "the loaded game")

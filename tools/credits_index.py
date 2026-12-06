@@ -41,6 +41,8 @@ FILES = {
 }
 for _n in ("chase_piers", "ferry_bow", "bridge_parapet", "ledger_line_1", "ledger_line_2", "ledger_line_3", "ledger_line_4"):
     FILES["game/images/fx/%s.png" % _n] = "own work, tools/art/make_scenery4.py (round 4), CC0"
+for _n in ("crowd_far", "crowd_near"):
+    FILES["game/images/fx/%s.png" % _n] = "own work, tools/art/make_crowd4.py (round 4), CC0"
 for _n in ("ione_kneel", "map_pins", "rsvp_card", "bell_falling", "white_strand", "guest_book", "gala_gloves"):
     FILES["game/images/inserts/%s.jpg" % _n] = "own work, tools/art/make_inserts4.py (round 4), CC0"
 for _n in ("pell", "pell_stern", "hester", "hester_smile", "ione_soft", "ione_after", "tamsin_tired", "tamsin_reckon",

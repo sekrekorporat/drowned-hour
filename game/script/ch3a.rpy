@@ -41,7 +41,7 @@ label ch3_gazette:
     show insert_dim
     play sound "audio/sfx/paper.ogg"
     "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}{color=#d9b26a}FOURTH FROM THE WATER · TALLOW STAIR{/color}{/size}{/font}"
-    "A sailmaker. Fifty-two, a widower, two girls at the ragged school on Ship Lane. He went down the Tallow stair at twenty to four this morning in his shirtsleeves, with his palm-iron still strapped to his hand, as if he'd got up from his bench in the middle of a seam."
+    "A sailmaker. Fifty-two, a widower, two girls at the ragged school on Ship Lane. He went down the Tallow stair at twenty to four this morning in his shirtsleeves, his palm-iron still strapped to his hand, as if he'd got up mid-seam."
     "Twenty to four. We had pulled the violinist out of that same water at ten to three, and gone home, and left the stair standing there with nobody on it."
     "L. Faro writes that the constable who found him says the dead man had a half-crown in his waistcoat pocket, and that it was \"warmer than it had any business being.\" So Linus says it after all. The editor must have been asleep."
     hide insert_dim

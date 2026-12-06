@@ -65,12 +65,13 @@ init 1 python:
     renpy.image(("crane", "leap"), Transform(dh_img("images/sprites/crane_leap.png", "images/sprites/crane_tip.png"), zoom=SPZ))
 
 ## Bust placement: bottom edge on the top of the text box (ypos 570 at 1280x720), heads clear of the top edge.
+## the bust positions set alpha 1.0: a bust_in_* entrance cut short (skip, fast reading) must not leave alpha 0 to inherit
 transform bust_left:
-    xanchor 0.5 yanchor 1.0 xpos 0.22 ypos 572
+    xanchor 0.5 yanchor 1.0 xpos 0.22 ypos 572 alpha 1.0
 transform bust_right:
-    xanchor 0.5 yanchor 1.0 xpos 0.78 ypos 572
+    xanchor 0.5 yanchor 1.0 xpos 0.78 ypos 572 alpha 1.0
 transform bust_center:
-    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 572
+    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 572 alpha 1.0
 transform bust_in_left:
     xanchor 0.5 yanchor 1.0 xpos 0.22 ypos 572 alpha 0.0 xoffset -40
     easeout 0.35 alpha 1.0 xoffset 0
