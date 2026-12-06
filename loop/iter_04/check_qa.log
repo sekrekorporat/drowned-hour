@@ -1,0 +1,69 @@
+== lint
+LINT: ok
+  The game contains 1,836 dialogue blocks, containing 37,045 words and 190,876
+  characters, for an average of 20.2 words and 104 characters per block.
+== banned terms
+BANNED: ok
+== clues planted (clue(n) calls)
+CLUES: ok (1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+== drowning ledger (SPEC.md canon table: names, stairs, yards, Gazette ordinals)
+  ledger OK (65 lines checked)
+== autoplay (every path must reach its ending; Night 1 paths stop at M1, Night 2 paths at N2, Night 3 at N3)
+  main_ione: X display lost (not a game failure), running it again
+  ch1_nothungry: X display lost (not a game failure), running it again
+  n2_main -> N2  ok (14 menus)
+  n3_main -> N3  ok (14 menus)
+  main_ione -> 'none' (expected M1)  FAIL; see /tmp/dhcheck/main_ione/run.log and /work/vn/traceback.txt
+  main_tamsin -> 'none' (expected M1)  FAIL; see /tmp/dhcheck/main_tamsin/run.log and /work/vn/traceback.txt
+  be01 -> BE01  ok (3 menus)
+  be02 -> BE02  ok (4 menus)
+  be03 -> BE03  ok (7 menus)
+  be04 -> BE04  ok (6 menus)
+  pro_booth -> 'none' (expected M1)  FAIL; see /tmp/dhcheck/pro_booth/run.log and /work/vn/traceback.txt
+  ch1_nothungry -> 'none' (expected M1)  FAIL; see /tmp/dhcheck/ch1_nothungry/run.log and /work/vn/traceback.txt
+  n2s -> N2  ok (7 menus)
+  n2_tamsin -> N2  ok (7 menus)
+  n2_ask -> N2  ok (7 menus)
+  be05 -> BE05  ok (7 menus)
+  be06 -> BE06  ok (8 menus)
+  be07 -> BE07  ok (3 menus)
+  n2_timeout -> N2  ok (8 menus)
+  n3s -> N3  ok (7 menus)
+  n3_low_bond -> N3  ok (7 menus)
+  n3_tamsin -> N3  ok (7 menus)
+  n3_tower -> N3  ok (9 menus)
+  be08 -> BE08  ok (9 menus)
+  be09 -> BE09  ok (5 menus)
+  be10 -> BE10  ok (6 menus)
+  be11 -> BE11  ok (4 menus)
+== Try again after every bad end brings back the sound of the last choice (QA 03 S2)
+  RETRY BE01 OK (echo=echo_layer.ogg@0.30) clock 02:51
+  RETRY BE02 OK (amb=amb_rain_harbour.ogg@1.00) clock 00:21
+  RETRY BE03 OK (amb=amb_rain_harbour.ogg@1.00 stem_perc=pier_fight_perc.ogg@0.85 stem_str=pier_fight_str.ogg@0.80 stem_lead=pier_fight_lead.ogg@0.90) clock 02:00
+  RETRY BE04 OK (amb=amb_water.ogg@1.00) clock 01:34
+  RETRY BE05 OK (amb=amb_rain_harbour.ogg@1.00) clock 02:00
+  RETRY BE06 OK (stem_perc=pier_fight_perc.ogg@0.90 stem_str=pier_fight_str.ogg@1.00 stem_lead=pier_fight_lead.ogg@0.85) clock 02:47
+  RETRY BE07 OK (music=noodle_barge.ogg@1.00 amb=amb_water.ogg@1.00) clock 15:05
+  RETRY BE08 OK (amb=amb_rain_harbour.ogg@1.00 echo=echo_layer.ogg@1.00) clock 02:02
+  RETRY BE09 OK (amb=amb_gala.ogg@1.00) clock 22:30
+  RETRY BE10 OK (music=booth_night.ogg@1.00 amb=amb_rain_harbour.ogg@1.00) clock 01:05
+  RETRY BE11 OK (amb=amb_gala.ogg@1.00) clock 21:05
+== the timed choice runs out (n2_timeout: default taken, no trust gained)
+  TIMEOUT_CHECK ok ione_trust 1 -> 1  ok
+== one of each person on screen (a far figure and a bust of the same person at one say line)
+  doubles: 0
+== every staged hit (whip, cut-in, flash, shake, pulse) has a sound within 2 lines
+  staged hits 83 unsounded 0  ok
+== every asset under game/ has its own CREDITS.md line
+  credits index: 253 assets, 0 without a CREDITS line  ok
+== title-menu screens (round 1 shipped a crash here that no test opened)
+  lostfound -> screen shot  ok
+  musicroom -> screen shot  ok
+  credits -> screen shot  ok
+/work/vn/tools/check.sh: line 117: ay: command not found
+== every staged hit (whip, cut-in, flash, shake, pulse) has a sound within 2 lines
+  staged hits 83 unsounded 0  ok
+== every asset under game/ has its own CREDITS.md line
+  credits index: 253 assets, 0 without a CREDITS line  ok
+== title-menu screens (round 1 shipped a crash here that no test opened)
+/work/vn/tools/check.sh: line 130: OUT: unbound variable

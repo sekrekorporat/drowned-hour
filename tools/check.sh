@@ -63,9 +63,14 @@ paths=${DH_PATHS:-"n2_main n3_main main_ione main_tamsin be01 be02 be03 be04 pro
 run_path() {
   local path=$1 out=$OUT/$1 tmo=${DH_TIMEOUT:-300} xn=${2:-99}
   rm -rf "$out"; mkdir -p "$out"
-  case $path in n2_main|n3_main) tmo=${DH_TIMEOUT_LONG:-600};; esac
+  # round 5: the Night 1 paths (Prologue + Night 1) need 330 s on a loaded machine (pro_booth 328 s, 05:48); at 300 s
+  # the timeout killed xvfb-run, which read as "X connection broken" (4 FAILs in /tmp/dhcheck.full05b)
+  case $path in n2_main|n3_main|main_ione|main_tamsin|pro_booth|ch1_nothungry) tmo=${DH_TIMEOUT_LONG:-600};; esac
+  local t0=$(date +%s)
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
       timeout -k 10 $tmo xvfb-run -a -n $xn -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+  [ $? -eq 124 ] && echo "TIMEOUT after $(( $(date +%s) - t0 )) s (limit $tmo s)" >> "$out/run.log"
+  if grep -q "^TIMEOUT after" "$out/run.log"; then return; fi   # a timeout is not a lost display: do not re-run
   # the machine has 6 GB and no swap: when another job's load kills our X server the path did not fail, the display
   # did ("X connection to :N broken"); run that path once more and say so in the log
   if grep -q "X connection to .* broken" "$out/run.log" && ! grep -q "^ENDING $path " "$out/autoplay.log" 2>/dev/null; then
@@ -93,7 +98,7 @@ for path in $paths; do
   got=$(grep -oE "^ENDING $path [A-Z0-9]+" "$out/autoplay.log" 2>/dev/null | awk '{print $3}' | tail -1)
   menus=$(grep -c '^menu ' "$out/autoplay.log" 2>/dev/null)
   if [ "$got" = "${expect[$path]}" ]; then say "  $path -> $got  ok ($menus menus)"
-  else say "  $path -> '${got:-none}' (expected ${expect[$path]})  FAIL; see $out/run.log and $ROOT/traceback.txt"; fail=1; fi
+  else say "  $path -> '${got:-none}' (expected ${expect[$path]})  FAIL $(grep -h '^TIMEOUT after' "$out/run.log" 2>/dev/null); see $out/run.log and $ROOT/traceback.txt"; fail=1; fi
 done
 
 say "== Try again after every bad end brings back the sound of the last choice (QA 03 S2)"
