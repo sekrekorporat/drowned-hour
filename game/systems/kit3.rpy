@@ -126,9 +126,10 @@ transform leap_arc1:
 transform leap_arc2:
     subpixel True xanchor 0.5 yanchor 1.0 pos (760, 600) zoom 0.42
     easein 0.7 pos (330, 650) knot (560, 210)
-## Crane standing on the parapet coping of fx/bridge_parapet.png (coping at y 300-330 of 720)
+## Crane standing on the parapet coping of fx/bridge_parapet.png (coping top y 300 of 720): his boot soles (8 px of
+## transparent margin under them in sprites/crane_bridge.png, 3 px at zoom 0.38) land on y 300.
 transform on_bridge:
-    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 308 zoom 0.38
+    xanchor 0.5 yanchor 1.0 xpos 0.5 ypos 303 zoom 0.38
 
 ## ---------------- timed choice ----------------
 ## $ dh_timed = 5.0 ; $ dh_timed_default = 0  before a menu: the choice screen shows a countdown bar and takes the
