@@ -118,7 +118,7 @@ label ch1_coin_choice:
     $ retry_label = "ch1_coin_choice"
     scene bg booth at bgc
     show rain_glass
-    show pim at sp_center
+    show pim point at sp_center
     show screen clock("00:21")
     "The boy waits. He has a lot of patience, for a child. It's the patience of something that has never once in its life been hungry for long."
     $ menu_key = "ch1_coin"
@@ -171,7 +171,7 @@ label ch1_coin_back:
     # ---- Tamsin's noodles ----
     show screen clock("01:05")
     "Tamsin comes at five past one with a covered pot in a string bag and her slide rule behind her ear, slipping in under the booth's side door the way she has since we were children and I was not allowed visitors."
-    show tamsin at sp_left with drop_in
+    show tamsin lean at sp_left with drop_in
     t "Late rush. Six dockers and a bishop. Don't ask about the bishop."
     "She sets the pot on the counter and lifts the lid, and the booth fills with steam and ginger and pork, and for a minute it's just a booth on a pier, and there's no curve on any map."
     t "Eat it while it's hot. Mama says you're getting thin. Mama says it like it's a moral failing."
@@ -290,7 +290,7 @@ label ch1_voice_ignore:
     # ---- Crane at the window ----
     show screen clock("01:52")
     "At eight minutes to two, a gentleman comes to the window to book a ticket."
-    show crane at sp_center with dissolve
+    show crane offer at sp_center with dissolve
     stop music fadeout 2.0
     "Tall. A grey coat, beautifully cut, darkened at the shoulders by no rain at all. A grey hat, which he lifts. A face like a pleasant clerk's, smooth and patient, with eyes the colour of a ledger's lined paper."
     "I've seen him before. I've seen him from the bottom of a stair, through the eyes of a boy with a pear in his satchel. I've seen him take a wrist like a teacup."

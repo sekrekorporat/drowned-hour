@@ -54,6 +54,7 @@ label prologue:
     scene bg booth at bgc
     show rain_far
     show rain_glass
+    show fg_window at fgpan
     camera at cam_push(1.04, 20.0)
     with slowfade
     show screen clock("02:40")
@@ -144,6 +145,7 @@ label prologue:
     scene bg canal_night at bgc
     show rain_far
     show courier at sp_far(0.38) as courier_far
+    show rain_near
     with dissolve
     "The courier comes over the Lampwick Bridge at a run."
     "I know he isn't real before I know anything else about him. It isn't that he's pale or wet, or that the rain passes through him like a rumour through a crowd. He's none of those things. He's solid and red-cheeked, with a satchel bouncing on his hip."
@@ -174,6 +176,7 @@ label pro_stay:
     scene bg booth at bgc
     show rain_far
     show rain_glass
+    show fg_window at fgpan
     with dissolve
     "I stay where I am. It's what the rules are for."
     "I lift my cup and keep my eyes on my tea, and across the canal a young man with eleven letters in his satchel runs out of bridge, and out of stairs, and out of time."
@@ -198,6 +201,7 @@ label pro_step_in:
     pause 0.08
     window hide
     scene bg canal_night at bgc
+    show rain_far
     show rain_near
     camera at cam_run
     with flash
@@ -248,6 +252,8 @@ label pro_step_in:
     camera at cam_whip(-700, 0.28)
     scene bg pier_nine at bgc
     show rain_far
+    show rain_near
+    show fg_lamp at fgpan
     with hardcut
     nv "Across the water there is a booth. A light. A clerk with a kettle, his head bent over a cup, not looking at the water."
     nv "Oh."
@@ -259,17 +265,27 @@ label pro_step_in:
     nvl clear
     $ fight_stop(0.2)
     scene bg canal_night at bgc
+    show ferry_lamps at lampsdrift
     show rain_far
+    show water_line at waterdrift(470)
+    show sp1_reflect at reflect_bob(0.40, 500)
+    show sp1_punt at punt_bob(0.40, 505)
+    show lamp_glow at glow_at(0.325, 0.135, 0.8)
+    show rain_near
+    show fg_bollards at fgpan
     camera at cam_tilt_up(300, 2.4)
-    show crane at sp_far(0.52)
     with flash
-    nv "On the stairs above, the grey coat."
+    nv "On the water below the stairs, a punt. In it, under his own lamp, the grey coat."
+    camera at shake_small
     play sting "audio/music/sting_count.ogg"
-    nv "He comes down slowly.{w=0.6} There's no hurry.{w=0.6} His footsteps make no sound either."
-    $ qa_mark("sp1")
+    with vpunch
+    nv "He poles closer slowly.{w=0.6} There's no hurry.{w=0.6} The water makes no sound under him either."
     nvl clear
     window show
+    camera at cam_slowpush(1.0, 1.10, 14.0)
+    $ qa_mark("sp1")
     cr "Thank you. For waiting."
+    camera at cam_pulse(1.05)
     cr "It's so rare, these days, to meet a man who keeps proper time."
     $ clue(11)
     jump pro_choice_hold
@@ -278,8 +294,14 @@ label pro_choice_hold:
     $ retry_label = "pro_choice_hold"
     camera at cam_push(1.14, 6.0)
     scene bg canal_night at bgc
+    show ferry_lamps at lampsdrift
     show rain_far
-    show crane at sp_far(0.52)
+    show water_line at waterdrift(470)
+    show sp1_reflect at reflect_bob(0.40, 500)
+    show sp1_punt at punt_bob(0.40, 505)
+    show lamp_glow at glow_at(0.325, 0.135, 0.8)
+    show rain_near
+    show fg_bollards at fgpan
     if not renpy.music.is_playing(channel="echo"):
         play echo "audio/music/echo_layer.ogg" volume 0.3
     "The courier's watch says 02:59."
@@ -321,6 +343,7 @@ label pro_let_go:
     scene bg booth at bgc
     show rain_far
     show rain_glass
+    show fg_window at fgpan
     with flash_long
     play music "audio/music/booth_night.ogg" fadein 3.0
     play amb "audio/sfx/amb_rain_harbour.ogg" fadein 2.0
@@ -344,6 +367,7 @@ label pro_forecast:
     scene bg booth at bgc
     show rain_far
     show rain_glass
+    show fg_window at fgpan
     with dissolve
     "The 03:00 has gone. I watch her lamps shrink down the harbour toward Stockade Quay until the rain closes over them like a lid."
     "Closing up takes eleven minutes. I know because I've done it three hundred and some nights, and Dace did it for eleven years before me, and nobody in all that time has found a way to make it take ten."
@@ -363,8 +387,9 @@ label pro_forecast:
     "The boathook out of its corner, because Regulation Fourteen says so and because the pier is long."
     "Last of all, the chain. There's one across the head of the boards when the ferries stop, so that nobody drunk walks off the end of Pier Nine looking for the 03:00. Someone has to go out in the rain and hook it, and the someone is me."
     play sound "audio/sfx/door.ogg"
-    scene bg pier_nine at bgc
+    scene bg pier_nine at bgc, desat_bg
     show rain_far
+    show rain_near
     with dissolve
     play sound "audio/sfx/steps_boards.ogg"
     "My boots on the boards. Every step answered."
@@ -374,10 +399,13 @@ label pro_forecast:
     show screen clock("03:12")
     "Bollard Nine, at the end of the boards, where the night ferry ties up. Someone is lying beside it."
     "I know he isn't real before I know anything else. The rain goes into his coat and doesn't come out. His boots point at the sky."
-    show forecast_body at Transform(xalign=0.55, yalign=0.86, alpha=0.6) with dissolve
+    show forecast_comp at fc_drift(0.0, -18.0, 16.0)
+    show rain_near
+    show fg_bollards at fgpan
+    with dissolve
     "And he's wearing my coat: the green one with the brass ferry-company buttons, and the left cuff I scorched on the kettle in October."
     play sting "audio/music/sting_count.ogg"
-    show ione as ione_echo at Transform(xalign=0.66, yalign=1.0), ghost
+    show forecast_far at fc_drift(0.0, -8.0, 16.0) behind forecast_comp
     with dissolve
     "Above him stands a woman with a lance."
     "It's a whaler's lance, long and barbed, with a coil of line at her hip. Her hair is plastered black against her neck. Her eyes, even through the rain, are the amber of a lamp turned down low."

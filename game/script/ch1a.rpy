@@ -67,7 +67,7 @@ label ch1:
     # ---- the Gazette ----
     play sound "audio/sfx/paper.ogg"
     "A boy goes along the quay shouting the {i}Lampwick Gazette{/i}, and Abena buys one for the barge, because she says a kitchen without a newspaper is a kitchen without a fire."
-    show abena at sp_right with dissolve
+    show abena ladle at sp_right with dissolve
     ab "Another one on the stairs."
     "She lays it on the counter between our bowls."
     "{font=fonts/IBMPlexMono-Regular.ttf}{size=22}FOURTH DROWNING IN SIX NIGHTS{p}Body of a lamplighter recovered from Cooper's Stair. Police say misadventure. Our Night Correspondent asks: whose misadventure?{/size}{/font}"
@@ -110,7 +110,7 @@ label ch1:
     "Everything in it is brass, or green, or both. Brass tide-gauges on the walls, their needles trembling. Green ledgers in green cases. A brass orrery of the moon and the tides, which nobody is allowed to touch and which Tamsin touches every morning on her way past, for luck."
     "There are bells, too: a row of small brass hand-bells on a rack by the door, each one tagged with a ward. The tidewardens carry them on their rounds. Tamsin says the bells are tuned, and that the tuning matters. She has never told me what for."
     $ clue(19)
-    show ruth at sp_right with dissolve
+    show ruth write at sp_right with dissolve
     ru "Hale. Manifest."
     "Deputy Harbourmaster Ruth Calloway holds out a hand without looking up from her desk. She is a broad, grey-eyed woman in a tidewarden's oilskin who has never in my hearing said a sentence longer than it needed to be."
     "I give her the manifest. She reads it the way other people read letters from home."
@@ -161,7 +161,7 @@ label ch1:
     "It is the same advice as Dace's drawer, in better handwriting."
     "I sign the ledger. My twos ride at anchor at the foot of the page."
     hide pell with dissolve
-    show tamsin at sp_left with dissolve
+    show tamsin arms at sp_left with dissolve
     t "Well?"
     sor "He told me to keep the kettle on."
     t "He tells everyone that. He told the {i}sea-wall committee{/i} that." 

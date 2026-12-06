@@ -68,7 +68,7 @@ label ch1_statement:
     play amb "audio/sfx/amb_rain_harbour.ogg" fadein 2.0 volume 0.7
     play sound "audio/sfx/door.ogg"
     "Ruth Calloway takes statements the way other people take soundings: quickly, without fuss, and with the clear expectation that the bottom is further down than you think."
-    show ruth at sp_right with dissolve
+    show ruth write at sp_right with dissolve
     "She hangs her sou'wester on the hook where Dace's used to hang, pours herself a cup from the pot I made and didn't drink, and sits on the stool with her notebook on her knee and her pencil already moving."
     ru "From the top, Mr Hale. Leave out what you think. Give me what you saw."
     "So I give her what I saw. Some of it."

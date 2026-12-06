@@ -208,8 +208,80 @@ image vignette = "images/fx/vignette.png"
 
 ## ---------------- ATL kit (camera, shakes, flashes, cut-ins) ----------------
 ## Backgrounds are 1440x810, shown centred so the camera can push and pan without edges.
+## Depth (round 2). Backgrounds (1440 wide) drift 96 px in 30 s = 3.2 px/s; foreground props
+## (2560 wide) move 192 px in 30 s = 6.4 px/s, i.e. 2.0x the background, the same way.
 transform bgc:
+    subpixel True xalign 0.2 yalign 0.5
+    block:
+        easein_quad 30.0 xalign 0.8
+        easein_quad 30.0 xalign 0.2
+        repeat
+transform bg_still:
     xalign 0.5 yalign 0.5
+transform desat_bg:
+    matrixcolor SaturationMatrix(0.0) * BrightnessMatrix(0.03)
+transform fgpan(y=1.0):
+    subpixel True xalign 0.425 yalign y
+    block:
+        easein_quad 30.0 xalign 0.575
+        easein_quad 30.0 xalign 0.425
+        repeat
+## far lamps on the water: 1280 px of travel range, 0.04 in 30 s = 51 px / 30 s = 1.7 px/s (half the bg)
+transform lampsdrift:
+    subpixel True xalign 0.48 yalign 0.5
+    block:
+        easein_quad 30.0 xalign 0.52
+        easein_quad 30.0 xalign 0.48
+        repeat
+## water surface: 0.12 of 1280 in 30 s = 5.1 px/s (1.6x the bg)
+transform waterdrift(y=470):
+    subpixel True xalign 0.44 yanchor 0.0 ypos y
+    block:
+        easein_quad 30.0 xalign 0.56
+        easein_quad 30.0 xalign 0.44
+        repeat
+transform glow_at(x=0.5, y=0.3, z=1.0):
+    xanchor 0.5 yanchor 0.5 xpos x ypos y zoom z blend "add" alpha 0.9
+    block:
+        linear 1.7 alpha 0.7
+        linear 2.3 alpha 0.95
+        repeat
+transform punt_bob(x=0.40, y=505):
+    subpixel True rotate_pad False xanchor 0.5 yanchor 1.0 xpos x ypos y
+    block:
+        easein_quad 1.6 yoffset -5 rotate 0.6
+        easein_quad 1.8 yoffset 3 rotate -0.5
+        repeat
+transform reflect_bob(x=0.40, y=505):
+    subpixel True xanchor 0.5 yanchor 0.0 xpos x ypos y alpha 0.9
+    block:
+        easein_quad 1.6 yoffset 4 alpha 0.7
+        easein_quad 1.8 yoffset -2 alpha 0.95
+        repeat
+transform fc_drift(x0=0.0, x1=-24.0, t=14.0):
+    subpixel True xpos 0 ypos 0 xoffset x0
+    linear t xoffset x1
+transform cam_slowpush(z0=1.0, z1=1.1, t=12.0):
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 rotate None matrixcolor None
+    zoom z0 xoffset 0 yoffset 0
+    ease t zoom z1
+transform cam_pulse(z=1.05):
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 rotate None matrixcolor None xoffset 0 yoffset 0
+    zoom 1.0
+    easeout 0.07 zoom z
+    easein 0.4 zoom 1.0
+image fg_lamp = "images/fg/fg_lamp_rail.png"
+image fg_bollards = "images/fg/fg_bollards.png"
+image fg_gantry = "images/fg/fg_gantry_iron.png"
+image fg_window = "images/fg/fg_booth_window.png"
+image lamp_glow = "images/fx/lamp_glow.png"
+image ferry_lamps = "images/fx/ferry_lamps.png"
+image water_line = "images/fx/water_line.png"
+image sp1_punt = Transform("images/fx/sp1_punt.png", zoom=0.42)
+image sp1_reflect = Transform("images/fx/sp1_reflect.png", zoom=0.42)
+image forecast_comp = "images/fx/forecast_comp.png"
+image forecast_far = "images/fx/forecast_far.png"
+image spray_burst = SnowBlossom("images/fx/spray.png", count=60, border=40, xspeed=(-260, 260), yspeed=(-520, -220), start=0, fast=True, horizontal=False)
 
 transform cam_reset:
     subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.0 xoffset 0 yoffset 0 rotate None matrixcolor None
@@ -287,6 +359,7 @@ image abena = Transform("images/sprites/abena.png", zoom=SPZ)
 image abena ladle = Transform("images/sprites/abena_ladle.png", zoom=SPZ)
 image wren = Transform("images/sprites/wren.png", zoom=SPZ)
 image wren delight = Transform("images/sprites/wren_delight.png", zoom=SPZ)
+image wren deadpan = Transform("images/sprites/wren.png", zoom=SPZ)
 image linus = Transform("images/sprites/linus.png", zoom=SPZ)
 image linus lean = Transform("images/sprites/linus_lean.png", zoom=SPZ)
 image ruth = Transform("images/sprites/ruth.png", zoom=SPZ)
@@ -296,6 +369,7 @@ image courier fall = Transform("images/sprites/courier_fall.png", zoom=SPZ)
 image cabman = Transform("images/sprites/cabman.png", zoom=SPZ)
 image constable = Transform("images/sprites/constable.png", zoom=SPZ)
 image sorin_lying = Transform("images/sprites/sorin_lying.png", zoom=SPZ)
+image forecast_body = "images/fx/forecast_comp.png"
 
 transform sp_left:
     xalign 0.18 yalign 1.0

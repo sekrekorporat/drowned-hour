@@ -239,7 +239,7 @@ def ione(pose="idle"):
         d = rot(-98 if pose == "guard" else -102)
         p0 = (J["handR"][0] - d[0] * L * 0.30, J["handR"][1] - d[1] * L * 0.30)
         p1 = (p0[0] + d[0] * L, p0[1] + d[1] * L)
-    f.line([p0, p1], 7, layer="m")
+    f.line([p0, p1], 7 if pose == "idle" else 11, layer="m")
     ux, uy = p1[0] - p0[0], p1[1] - p0[1]; n = math.hypot(ux, uy); ux, uy = ux / n, uy / n; nx, ny = -uy, ux
     tip = (p1[0] + ux * 70, p1[1] + uy * 70)
     f.poly([tip, (p1[0] + nx * 16, p1[1] + ny * 16), (p1[0] - ux * 10, p1[1] - uy * 10), (p1[0] - nx * 16, p1[1] - ny * 16)])

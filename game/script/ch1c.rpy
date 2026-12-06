@@ -10,6 +10,14 @@ transform lunge(x0=0.9, x1=0.55):
     easein 0.18 xalign x1
 transform knocked:
     easeout 0.25 xoffset 260 yoffset 80 rotate 14 alpha 0.0
+## SP2 peak: the lance levelled across the frame on a diagonal, head kept in frame
+transform sp2_lunge:
+    subpixel True rotate_pad False xanchor 0.5 yanchor 1.0 xpos 0.60 ypos 1.0 rotate -11 zoom 0.95
+    easein 0.18 xpos 0.54
+## a Tallied caught mid-fall (stays in the air for the held beat, then drops)
+transform fall_mid(x=0.84):
+    subpixel True rotate_pad False xanchor 0.5 yanchor 1.0 xpos x ypos 0.95 rotate 0 alpha 1.0 zoom 0.8
+    easeout 0.22 xpos (x - 0.03) ypos 0.86 rotate -16
 
 label ch1_fight:
     # ======== SET PIECE ② PIER NINE 02:00 ========
@@ -28,19 +36,24 @@ label ch1_fight:
     play sound "audio/sfx/impact.ogg"
     camera at shake_big
     scene bg pier_nine at bgc
+    show rain_far
     show rain_near
     with flash
     pause 0.3
     camera at cam_tilt_up(-260, 1.6)
     scene bg gantry at bgc
     show rain_far
+    show rain_near
+    show fg_gantry at fgpan
     with hardcut
     "Above Pier Nine stands the old coal gantry, sixty feet of rusted iron and rope that hasn't moved a cargo since the High Water. Something came off the top of it."
     "{i}Someone.{/i}"
     camera at cam_reset
     scene bg pier_nine at bgc
     show rain_far
-    show ione at sp_center
+    show ione guard at sp_center
+    show rain_near
+    show fg_lamp at fgpan
     with flash
     play sting "audio/music/sting_count.ogg"
     "She lands crouched, one hand flat on the boards, the boards cracking under it in a star. The rain goes white where it hits her."
@@ -56,29 +69,29 @@ label ch1_fight:
     $ fight_start()
     $ stem("perc", 0.85, 0.1)
     play sound "audio/sfx/steps_boards.ogg"
-    show courier at tallied(0.15, 0.85) as t1 with dissolve
-    show courier at tallied(0.86, 0.82) as t2 with dissolve
+    show cabman at tallied(0.15, 0.85) as t1 behind rain_near with dissolve
+    show constable at tallied(0.86, 0.82) as t2 behind rain_near with dissolve
     "They come down the gantry stairs after her: three men. A cabman in a caped coat. A tidewarden constable with his bell still on his belt. A thin clerk in sleeve-garters, with his pen behind his ear."
     "Living men. Their boots ring on the iron. Their breath smokes. But their faces have the slack, listening look of men walking in their sleep toward a bell only they can hear."
     "On each of their wrists, above the cuff, two small marks."
     show cut_wrist at cutin(0.55, 1)
     "Tallied. I've heard the dockers use the word as a curse. I never knew it was a description."
     $ stem("str", 0.8, 0.6)
-    show crane at sp_far(0.82) as crane_far with dissolve
+    show crane tip at sp_far(0.82) as crane_far behind t2 with dissolve
     "And across the Cut, on the far bank, beyond the running water he can't cross without a boat, a man in a grey coat stands under a lamp with his hands folded on the head of a cane, watching, the way you'd watch a game of chess in a park."
     cr "Miss Marrick. You're trespassing on my clerk."
 
     camera at cam_run
     show speedlines
     play sound "audio/sfx/whoosh.ogg"
-    show courier at lunge(0.15, 0.4) as t1
+    show cabman at lunge(0.15, 0.4) as t1
     "The cabman goes for her first."
     play sound "audio/sfx/clang.ogg"
     show cut_barb at cutin(0.62, -1)
     with flash
     camera at shake_small
     "She meets him with the butt of the lance, not the barb (even now, even starving, she's choosing the blunt end), and he folds over it with a sound like a dropped sack."
-    show courier at knocked as t1
+    show cabman at knocked as t1
     play sound "audio/sfx/impact.ogg"
     "The second one, the constable, catches the line."
     "He hauls. She's light, so much lighter than she should be, a girl made of rain and hunger, and the line snaps taut and drags her toward the edge of the pier, toward the black running water."
@@ -95,10 +108,12 @@ label ch1_hook_choice:
     $ retry_label = "ch1_hook_choice"
     camera at cam_reset
     scene bg pier_nine at bgc
+    show rain_far
+    show crane tip at sp_far(0.82) as crane_far
+    show constable at tallied(0.86, 0.82) as t2
+    show ione guard at sp_center
     show rain_near
-    show ione at sp_center
-    show courier at tallied(0.86, 0.82) as t2
-    show crane at sp_far(0.82) as crane_far
+    show fg_lamp at fgpan
     if not renpy.music.is_playing(channel="stem_perc"):
         $ fight_start()
         $ stem("perc", 0.85, 0.1)
@@ -140,7 +155,7 @@ label ch1_hook_take:
     "I grab the boathook on the way past. Eight feet of wet ash. It's heavier than I remember, and lighter than it should be, the way things are when your blood's up."
     camera at cam_whip(-600, 0.3)
     show speedlines
-    show courier at lunge(0.86, 0.6) as t2
+    show constable at lunge(0.86, 0.6) as t2
     "I don't go for the clerk. I go for the line."
     play sound "audio/sfx/line.ogg"
     "The hook catches the tarred rope between Ione and the constable, and I twist it the way Dace showed me to pull in a mooring line in a gale, and I {i}heave.{/i}"
@@ -148,14 +163,17 @@ label ch1_hook_take:
     play sound "audio/sfx/impact.ogg"
     "The constable comes off his feet. He's a big man and the line is wet and the boards are wetter, and the pier simply isn't there under him any more."
     play sound "audio/sfx/splash.ogg"
-    show courier at knocked as t2
+    show constable at knocked as t2
+    show spray_burst
     with flash
     "He goes into the canal with a splash like a dropped piano."
     "The line goes slack. Ione's free."
     $ stem("lead", 1.0, 0.2)
     hide speedlines
-    camera at cam_push(1.25, 0.8)
-    show ione at lunge(0.5, 0.35)
+    camera at cam_slowpush(1.0, 1.04, 6.0)
+    show ione lunge at sp2_lunge
+    show courier fall at fall_mid(0.16) as t3 behind ione
+    show fg_gantry at fgpan
     "She doesn't waste it."
     "She turns on her heel in one movement, the lance swinging round on its line like the hand of a clock, and the clerk with the knife is suddenly holding nothing, and then he's sitting on the boards holding his wrist, looking very surprised."
     show cut_barb at cutin(0.5, 1)
@@ -166,6 +184,8 @@ label ch1_hook_take:
     "I see her {i}want{/i} it. I see her decide not to."
     $ qa_mark("sp2")
     io "Go home."
+    hide spray_burst
+    hide t3 with dissolve
     "She says it to the clerk, quietly. Then, louder, without taking her eyes off him, across the water:"
     io "{i}Your men are leaking, Crane.{/i}"
     cr "They're borrowed. I'll return them."
@@ -178,6 +198,9 @@ label ch1_hook_take:
     $ stem("lead", 0.0, 1.5)
     play sound "audio/sfx/bell_far.ogg"
     "From the Tallow stair, then from Cooper's, then from the bridge: bells. The tidewardens, answering my three rings, one stair after another, coming down the Cut at a run with their lanterns swinging."
+    show ione guard at sp_center
+    hide fg_gantry
+    with dissolve
     show ione at shake_small
     "Ione flinches."
     "It's not the flinch of a fugitive hearing the police. It's lower in her than that. As each bell rings she shudders, the way a glass shudders when a note is sung at it, as if the sound were going through her and finding something to rattle."
@@ -190,7 +213,8 @@ label ch1_hook_take:
     "It's over. That's the strange thing about fights: they're over so fast, and then you're standing in the rain with your heart going like a ferry engine and an eight-foot stick in your hands, and nobody gives you anything to do next."
     play music "audio/music/booth_night.ogg" fadein 4.0 volume 0.5
     camera at cam_push(1.15, 6.0)
-    show ione at sp_center
+    show ione -guard at sp_center
+    with dissolve
     "Ione straightens. She coils the line, hand over elbow, the way a sailor does. She doesn't look at me until it's coiled."
     "Then she does."
     "It's a very short look. It goes over my face like a hand over a familiar wall in the dark, finding the light-switch exactly where it expects it."
