@@ -229,3 +229,45 @@ label skit_BE11:
     play sound "audio/sfx/drawer.ogg"
     bal "{i}Mrp.{/i}"
     return
+
+label skit_BE12:
+    show bwren sad at wren_bounce
+    w "Sit down. No, on the crate. The chair's for customers who are still all there."
+    "I sit on the crate. Ballast climbs into my lap, turns round twice and settles, heavy and warm, like a sandbag that has opinions."
+    w "She asked you. Did you hear that part? She asked. Hungry ones don't ask, Mister Clerk. Hungry ones say {i}please{/i} once, very nicely, and then they stop saying anything."
+    sor "She said she'd hold till dawn."
+    w "She said that to be polite. Unclocked are always polite right up to the last minute. It's how you can tell it's the last minute."
+    show bwren at wren_bounce
+    w "I'll tell you a thing nobody tells clerks. Wearing echoes isn't greed. It's the only thing that's kept her out of the water this long. Every hour she wears is an hour she didn't have to take off somebody living."
+    w "So when there's no hour on a shelf and no glass in her hand, there's only you. And you said no."
+    $ qa_mark("skit")
+    w "Here's the rule: a starving Unclocked doesn't choose. Feed her before she reaches five, or don't be there when she does."
+    "Ballast yawns, enormously, and shows me every one of his teeth, and none of them is a good tooth."
+    w "He's not hungry. He's showing you what the inside of a yawn looks like, so you'll know it next time."
+    show bwren delight at wren_bounce
+    w "Now give me back my crate. You're sitting on the thing I keep the spare buttons in, and they're all from drowned coats, and they don't like being sat on."
+    play sound "audio/sfx/drawer.ogg"
+    bal "{i}Mrp.{/i}"
+    return
+
+label skit_BE14:
+    show bwren at wren_bounce
+    w "Do you know who I am?"
+    sor "Wren."
+    w "Good. Do you know who you are?"
+    sor "Sorin Hale. Night clerk. Pier Nine."
+    w "Good. Now you're doing better than she is."
+    "She takes a coat down from a peg on the wall. A good one, grey, with a dry patch on the shoulder where a lance would rest. She holds it up against herself and it reaches the floor."
+    w "This came in this morning. Nobody's in it. It was handed in by a pilot, a skater and a man in a topmast, all talking at once, and none of them could say whose it was."
+    show bwren sad at wren_bounce
+    w "That's what wearing does. One hour is a coat. Two is a coat over a coat. Three, and there's nobody underneath any more to take them off."
+    $ qa_mark("skit")
+    w "Here's the rule: wearing burns the self. Three hours worn in one night, and nobody comes back."
+    w "And here's a thing for nothing: the lighthouse she keeps going on about, the one with the lamp and the hands and the counting? That isn't hers either. It's the old lock-keeper's. She's been wearing it so long she thinks it fits."
+    sor "Then what's hers?"
+    w "That's the question, isn't it? Ask her before she spends it."
+    show bwren delight at wren_bounce
+    w "I'm keeping the coat. It's got very good pockets. Ballast has already been in one of them and found a fish bone and an opinion."
+    play sound "audio/sfx/drawer.ogg"
+    bal "{i}Mrp.{/i}"
+    return

@@ -21,6 +21,8 @@ init python:
         ("BE09", "Benefactor", "Pell will cage you. Keep what you know about your pier on your pier."),
         ("BE10", "Terminal Hunger", "Eat. When someone who loves you puts a bowl in front of you, eat it."),
         ("BE11", "Guest Book", "A signature is consent. Never sign the Exchange's paper in ink."),
+        ("BE12", "Thirst", "A starving Unclocked doesn't choose. Feed her before she reaches five."),
+        ("BE14", "Strangers", "Wearing burns the self. Three hours worn in a night, and nobody comes back."),
     ]
     BE_NAMES = dict((k, n) for (k, n, r) in BADENDS)
     BE_RULES = dict((k, r) for (k, n, r) in BADENDS)
@@ -102,7 +104,9 @@ screen lost_found():
             spacing 14
             text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size dh_tsz(24)
             text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size dh_tsz(22) color dh_tcol("#b8c7c6")
-            if "N3" in (persistent.endings or set()):
+            if "M4" in (persistent.endings or set()):
+                text "Milestone: Night 4 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
+            elif "N3" in (persistent.endings or set()):
                 text "Milestone: Night 3 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
             elif "N2" in (persistent.endings or set()):
                 text "Milestone: Night 2 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"

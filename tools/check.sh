@@ -10,6 +10,18 @@ SDK=${RENPY_SDK:-$ROOT/tools/renpy-8.6.2-sdkarm}
 export HOME=${DH_HOME:-/tmp/rphome}
 fail=0
 say() { printf '%s\n' "$*"; }
+# round 5: every run writes under its own folder and kills only its own processes, so two runs (or a hand-started
+# Ren'Py) can share the machine. DHCHECK_OUT sets the folder; /tmp/dhcheck.last points at the latest full run.
+OUT=${DHCHECK_OUT:-/tmp/dhcheck.$$}
+mkdir -p "$OUT"
+own_kill() {  # every process whose environment carries DH_OUT under $OUT (Ren'Py, xvfb-run, Xvfb of this run only)
+  local d
+  for d in /proc/[0-9]*; do
+    [ "${d#/proc/}" = "$$" ] && continue
+    grep -qzE "^DH_OUT=$OUT(/|$)" "$d/environ" 2>/dev/null && kill "${d#/proc/}" 2>/dev/null
+  done
+  return 0
+}
 
 say "== lint"
 lint=$(cd "$SDK" && timeout -k 10 180 ./renpy.sh "$ROOT" lint 2>&1)
@@ -22,17 +34,22 @@ banned='Tsukihime|Mahoyo|Type-?Moon|\bShiki\b|Arcueid|\bCiel\b|\bAoko\b|\bAlice\
 hits=$(grep -rniE "$banned" game --include=*.rpy | grep -v '^game/tl/' || true)
 if [ -n "$hits" ]; then say "$hits"; say "BANNED: FAIL"; fail=1; else say "BANNED: ok"; fi
 
-say "== clues planted (clue(n) calls)"
-need="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19"
+say "== clues planted (clue(n) calls; 20 and 21 are planted twice each in Night 4)"
+need="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21"
 missing=""
 for n in $need; do grep -rqE "clue\($n\)" game/script || missing="$missing $n"; done
-if [ -n "$missing" ]; then say "CLUES missing:$missing"; fail=1; else say "CLUES: ok ($need)"; fi
+for n in 20 21; do c=$(grep -rhoE "clue\($n\)" game/script | wc -l); [ "$c" -ge 2 ] || missing="$missing $n(planted $c, need 2)"; done
+if [ -n "$missing" ]; then say "CLUES missing:$missing"; fail=1; else say "CLUES: ok ($need; 20 and 21 twice)"; fi
+
+say "== textbox fit (no ADV line wraps to 4+ lines in the 3-line box)"
+if wres=$(python3 "$ROOT/tools/wrapcheck.py" 2>&1); then say "  $(echo "$wres" | tail -1)  ok"
+else say "$wres" | sed 's/^/  /'; say "WRAP: FAIL"; fail=1; fi
 
 say "== drowning ledger (SPEC.md canon table: names, stairs, yards, Gazette ordinals)"
 if lres=$(python3 "$ROOT/tools/ledgercheck.py" "$ROOT/game" 2>&1); then say "  $(echo "$lres" | tail -1)"
 else say "$lres" | sed 's/^/  /'; say "LEDGER: FAIL"; fail=1; fi
 
-[ "${1:-}" = quick ] && { [ $fail = 0 ] && say "ALL OK (quick)" || say "FAILED"; exit $fail; }
+[ "${1:-}" = quick ] && { rm -rf "$OUT"; [ $fail = 0 ] && say "ALL OK (quick)" || say "FAILED"; exit $fail; }
 
 say "== autoplay (every path must reach its ending; Night 1 paths stop at M1, Night 2 paths at N2, Night 3 at N3)"
 # n2_main plays from Start through Night 1 into Night 2; n2s/n2_tamsin/n2_ask/be05-07 start at Night 2 with seeded stats.
@@ -40,10 +57,11 @@ say "== autoplay (every path must reach its ending; Night 1 paths stop at M1, Ni
 declare -A expect=( [main_ione]=M1 [main_tamsin]=M1 [be01]=BE01 [be02]=BE02 [be03]=BE03 [be04]=BE04 [pro_booth]=M1 [ch1_nothungry]=M1
                     [n2_main]=N2 [n2s]=N2 [n2_tamsin]=N2 [n2_ask]=N2 [be05]=BE05 [be06]=BE06 [be07]=BE07 [n2_timeout]=N2
                     [n3_main]=N3 [n3s]=N3 [n3_low_bond]=N3 [n3_tamsin]=N3 [n3_tower]=N3
-                    [be08]=BE08 [be09]=BE09 [be10]=BE10 [be11]=BE11 )
-paths="n2_main n3_main main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2s n2_tamsin n2_ask be05 be06 be07 n2_timeout n3s n3_low_bond n3_tamsin n3_tower be08 be09 be10 be11"
+                    [be08]=BE08 [be09]=BE09 [be10]=BE10 [be11]=BE11
+                    [n4s]=M4 [n4_bites]=M4 [be12]=BE12 [be14]=BE14 [n4_coin]=M4 [n4_timeout]=M4 )
+paths=${DH_PATHS:-"n2_main n3_main main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2s n2_tamsin n2_ask be05 be06 be07 n2_timeout n3s n3_low_bond n3_tamsin n3_tower be08 be09 be10 be11 n4s n4_bites be12 be14 n4_coin n4_timeout"}
 run_path() {
-  local path=$1 out=/tmp/dhcheck/$1 tmo=${DH_TIMEOUT:-300} xn=${2:-99}
+  local path=$1 out=$OUT/$1 tmo=${DH_TIMEOUT:-300} xn=${2:-99}
   rm -rf "$out"; mkdir -p "$out"
   case $path in n2_main|n3_main) tmo=${DH_TIMEOUT_LONG:-600};; esac
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
@@ -51,7 +69,7 @@ run_path() {
   # the machine has 6 GB and no swap: when another job's load kills our X server the path did not fail, the display
   # did ("X connection to :N broken"); run that path once more and say so in the log
   if grep -q "X connection to .* broken" "$out/run.log" && ! grep -q "^ENDING $path " "$out/autoplay.log" 2>/dev/null; then
-    echo "  $path: X display lost (not a game failure), running it again" >> /tmp/dhcheck/xretry.log
+    echo "  $path: X display lost (not a game failure), running it again" >> $OUT/xretry.log
     mv "$out/run.log" "$out/run_xlost.log"; rm -f "$out/autoplay.log"
     ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
         timeout -k 10 $tmo xvfb-run -a -n $((xn + 1)) -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
@@ -61,17 +79,17 @@ run_path() {
 # each path starts its display search at its own number (400, 403, ...): two "xvfb-run -a" starting together
 # (ours or another job's) could pick the same display and kill each other's X ("X connection to :102 broken",
 # iter 04 re-ship run: main_tamsin and ch1_nothungry lost their display)
-xi=0; rm -f /tmp/dhcheck/xretry.log
+xi=0; rm -f $OUT/xretry.log
 for path in $paths; do
   while [ "$(jobs -rp | wc -l)" -ge "${DH_JOBS:-3}" ]; do wait -n; done
-  run_path "$path" $((400 + 3 * xi)) &
+  run_path "$path" $((${DH_XBASE:-$((400 + ($$ % 40) * 40))} + 3 * xi)) &
   xi=$((xi + 1))
   sleep 2
 done
 wait
-if [ -s /tmp/dhcheck/xretry.log ]; then cat /tmp/dhcheck/xretry.log; fi
+if [ -s $OUT/xretry.log ]; then cat $OUT/xretry.log; fi
 for path in $paths; do
-  out=/tmp/dhcheck/$path
+  out=$OUT/$path
   got=$(grep -oE "^ENDING $path [A-Z0-9]+" "$out/autoplay.log" 2>/dev/null | awk '{print $3}' | tail -1)
   menus=$(grep -c '^menu ' "$out/autoplay.log" 2>/dev/null)
   if [ "$got" = "${expect[$path]}" ]; then say "  $path -> $got  ok ($menus menus)"
@@ -82,17 +100,19 @@ say "== Try again after every bad end brings back the sound of the last choice (
 for path in $paths; do
   case $path in be0*|be1*) ;; *) continue;; esac
   eid=$(echo "$path" | tr a-z A-Z)
-  r=$(grep -h "^RETRY $eid " /tmp/dhcheck/$path/autoplay.log 2>/dev/null | tail -1)
+  r=$(grep -h "^RETRY $eid " $OUT/$path/autoplay.log 2>/dev/null | tail -1)
   if printf '%s' "$r" | grep -q "^RETRY $eid OK"; then say "  $r"
   else say "  $path: ${r:-no RETRY line}  FAIL"; fail=1; fi
 done
 
-say "== the timed choice runs out (n2_timeout: default taken, no trust gained)"
-t=$(grep -h "^TIMEOUT_CHECK" /tmp/dhcheck/n2_timeout/autoplay.log 2>/dev/null | tail -1)
-if printf '%s' "$t" | grep -q "^TIMEOUT_CHECK ok"; then say "  $t  ok"; else say "  ${t:-no TIMEOUT_CHECK line}  FAIL"; fail=1; fi
+say "== the timed choices run out (n2_timeout: default taken, no trust gained; n4_timeout: stand still, no wear/bite)"
+for tp in n2_timeout n4_timeout; do
+  t=$(grep -h "^TIMEOUT_CHECK" $OUT/$tp/autoplay.log 2>/dev/null | tail -1)
+  if printf '%s' "$t" | grep -q "^TIMEOUT_CHECK ok"; then say "  $tp: $t  ok"; else say "  $tp: ${t:-no TIMEOUT_CHECK line}  FAIL"; fail=1; fi
+done
 
 say "== one of each person on screen (a far figure and a bust of the same person at one say line)"
-dbl=$(cat /tmp/dhcheck/*/autoplay.log 2>/dev/null | grep "^DOUBLE" | sort -u)
+dbl=$(cat $OUT/*/autoplay.log 2>/dev/null | grep "^DOUBLE" | sort -u)
 nd=$(printf '%s' "$dbl" | grep -c "^DOUBLE")
 say "  doubles: $nd"
 if [ "$nd" != 0 ]; then printf '%s\n' "$dbl" | sed 's/^/    /'; fail=1; fi
@@ -107,7 +127,7 @@ else say "  FAIL: $cres"; fail=1; fi
 
 say "== title-menu screens (round 1 shipped a crash here that no test opened)"
 for mark in lostfound musicroom credits; do
-  out=/tmp/dhcheck/menu_$mark; rm -rf "$out"; mkdir -p "$out"
+  out=$OUT/menu_$mark; rm -rf "$out"; mkdir -p "$out"
   ( cd "$SDK" && DH_QA=$mark DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
       timeout -k 10 180 xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
   exc=$(grep -h "EXCEPTION" "$out/autoplay.log" "$out/run.log" 2>/dev/null | head -2)
@@ -116,7 +136,7 @@ for mark in lostfound musicroom credits; do
 done
 
 say "== every game-menu screen on the PHONE layout (round 2 shipped a phone-only crash on 5 of them)"
-out=/tmp/dhcheck/menus_phone; rm -rf "$out"; mkdir -p "$out"
+out=$OUT/menus_phone; rm -rf "$out"; mkdir -p "$out"
 ( cd "$SDK" && DH_QA=menus DH_VARIANT=phone DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
     timeout -k 10 240 xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
 n=$(grep -c "^QA_READY menu_" "$out/autoplay.log" 2>/dev/null); n=${n:-0}
@@ -127,8 +147,9 @@ if [ "$n" -ge 7 ] && grep -q "^QA_DONE menus" "$out/autoplay.log" && [ -z "$exc"
 else say "  phone menus: $n screens, ${exc:-no exception logged}, ${stems:-no stem line}  FAIL; see $out/run.log"; fail=1; fi
 
 say "== exceptions in any run log"
-exc=$(grep -l "EXCEPTION" /tmp/dhcheck/*/autoplay.log 2>/dev/null)
+exc=$(grep -l "EXCEPTION" $OUT/*/autoplay.log 2>/dev/null)
 if [ -n "$exc" ]; then say "  EXCEPTION in: $exc"; fail=1; else say "  none"; fi
-pkill -f "renpy.sh $ROOT" 2>/dev/null; pkill -f "$SDK/lib" 2>/dev/null
+own_kill
+ln -sfn "$OUT" /tmp/dhcheck.last 2>/dev/null
 [ $fail = 0 ] && say "ALL OK" || say "FAILED"
 exit $fail

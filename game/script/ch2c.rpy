@@ -284,7 +284,8 @@ label ch2_dawn:
     "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}{color=#d9b26a}Four nights.{/color}{/size}{/font}"
     "I do the count, standing over it. Name. Date. The way home. My mother's voice. The seven times table. The colour of Tamsin's scarf."
     "Then I try the ferry song, Abena's, the one that goes down and lifts, and there's nothing there but the shape of where it was."
-    "I lost a summer yesterday, and a tune last night. A baker's sister will go down to the bakery on Sunday, a violinist will play badly tomorrow on somebody's corner, and a woman who doesn't breathe will see one more dawn. I think I'd make every one of those trades again."
+    "I lost a summer yesterday, and a tune last night."
+    "A baker's sister will go down to the bakery on Sunday, a violinist will play badly tomorrow on somebody's corner, and a woman who doesn't breathe will see one more dawn. I think I'd make every one of those trades again."
     "I think that's what frightens me."
     window hide
     stop amb fadeout 3.0

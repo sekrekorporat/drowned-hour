@@ -162,6 +162,12 @@ init python:
             "The rule: a reckoner draws ledger lines in the air and moves time between accounts. A bell is slowed, a tide held back, a wound aged a week. Every sum balances.",
             "The cost: any shortfall comes out of the reckoner's own life. A birthday, a year, a strand of hair gone white from root to tip. Tamsin has paid about six years.",
             "What it cannot do: move a living person's time without their signature (or a guardian's). Reckoners read open accounts; they cannot read whose name is on a sealed contract."]),
+        (4, "Wet and Dry", [
+            "Wet: the water took them. They went in and did not come out the way they went in.",
+            "Dry: they died with their feet on the ground (a bed, a street, a counting-house) and got up anyway.",
+            "The wet end when the account closes: whatever kept them here is paid or written off, and they go back into the water all at once.",
+            "The dry go on, account or no account, buying hours for as long as there are hours to buy.",
+            "Wearing an echo gives its skills for the length of the hour; the echo is gone out of the world, and the wearer pays a piece of herself she does not choose."]),
     ]
     def almanac_unlock(n):
         persistent.almanac = (persistent.almanac or set()) | {n}
@@ -187,6 +193,6 @@ screen almanac():
                                 text "· " + l size dh_tsz(22) color "#efe6d2"
                 else:
                     text "PAGE %d · · · ·" % n size dh_tsz(22) color dh_tcol("#8c9c9c")
-            text "Pages 4-7 come later in the story." size dh_tsz(20) color dh_tcol("#8c9c9c")
+            text "Pages 5-7 come later in the story." size dh_tsz(20) color dh_tcol("#8c9c9c")
     if DH_QA == "almanac":
         timer 4.0 action Function(qa_take, "almanac")

@@ -351,26 +351,17 @@ label ch3_route_a:
     io "Thank you for having me aboard, clerk."
     sor "That's what he said."
     io "I know. I meant it."
-    show btamsin tired at bust_right with dissolve
-    "Tamsin stands on the pier in my good coat and watches us go up the gangway. She doesn't wave. She takes the pencil from behind her ear and writes something on her palm, small, and closes her hand on it."
-    t "Eat something on the boat."
-    hide btamsin with dissolve
-    play sound "audio/sfx/bell_far.ogg" volume 0.5
-    "Mr Kemp rings the bell. The {i}Constance{/i} goes astern off the pier and turns her nose to the Stockade, and the lamps of Pier Nine go backwards into the rain, the booth window last, warm, with nobody in it."
-    "Nobody I can see."
     window hide
-    stop amb fadeout 3.0
-    stop music fadeout 3.0
+    # round 5 (SOUND 04 item 3): the split's main_theme carries on under the card instead of stopping and restarting
+    $ renpy.music.set_volume(0.6, 2.0, "music")
     scene black with slowfade
-    play music "audio/music/main_theme.ogg" fadein 2.0 volume 0.6
-    show screen chapter_card("END OF NIGHT THREE", "Next: Route A, “Undertow”", "Thank you for playing.")
+    show screen chapter_card("END OF NIGHT THREE", "Next: Night Four, “Low Water”", "")
     $ qa_mark("ending3")
-    pause 6.0
+    pause 3.0
     hide screen chapter_card with slowfade
-    $ be_found = len([x for x in (persistent.tickets or set()) if x.startswith("BE")])
+    # round 5: Night Three's end is a milestone now (N3 still ends the Night 3 autoplay paths); Route A goes on into Night 4.
     $ dh_ending("N3")
-    centered "{size=34}THE DROWNED HOUR{/size}{p}{size=24}Prologue · Night One · Night Two · Night Three{p}Bad ends found: [be_found] / 11 in this build. Visit the Lost & Found from the title screen.{p}Route A, Undertow, continues in the next update.{/size}"
-    return
+    jump ch4_start
 
 ## ---------------- BE10 Terminal Hunger (the third skipped bowl of Nights 1-3) ----------------
 label be10:

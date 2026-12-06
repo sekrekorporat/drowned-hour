@@ -49,6 +49,13 @@ init -20 python:
         "be09": {"ch3_pell": 1},
         "be10": {"ch3_noodles": 1, "ch3_noodles2": 1},
         "be11": {"ch3_guest": 1},
+        # Night 4 (round 5). All start at ch4_start with the stats a Night 3 Route A path would leave (_N3_*).
+        "n4s":        {},
+        "n4_bites":   {"ch4_price": 1, "ch4_row": 1, "ch4_fog": 2},
+        "be12":       {"ch4_price": 1, "ch4_row": 2, "ch4_be12": 1},
+        "be14":       {"ch4_row": 0, "ch4_fog": 1},
+        "n4_coin":    {"ch4_price": 2},
+        "n4_timeout": {"ch4_fog": "timeout"},
     }
     # Night 1 stats a path would carry into Night 2 (main_ione: tamsin_bond 1, ione_trust 1; main_tamsin: bond 2).
     _N1_IONE = {"tamsin_bond": 1, "ione_trust": 1, "has_hook": True, "drowned": 1, "forecast": 2, "ch1_choice": "ione"}
@@ -60,12 +67,18 @@ init -20 python:
                   "ch1_choice": "tamsin"}
     _N2_LOW = {"tamsin_bond": 1, "ione_trust": 1, "has_hook": True, "drowned": 2, "forecast": 2, "settled": 1,
                "ch1_choice": "ione"}
+    # Night 3 Route A stats carried into Night 4 (spec 05: _N3_IONE trust 4 bond 3 drowned 2 hunger 3; _N3_LOW 1/1/3/4).
+    _N3_IONE = dict(_N2_IONE, ione_trust=4, tamsin_bond=3, drowned=2, hunger=3)
+    _N3_LOW = dict(_N2_LOW, ione_trust=1, tamsin_bond=1, drowned=3, hunger=4)
     AUTOSTART = {"n2s": ("ch2", _N1_IONE), "n2_tamsin": ("ch2", _N1_TAMSIN), "n2_ask": ("ch2", _N1_TAMSIN),
                  "be05": ("ch2", _N1_IONE), "be06": ("ch2", _N1_IONE), "be07": ("ch2", _N1_IONE),
                  "n2_timeout": ("ch2", _N1_IONE), "n3_main": ("ch2", _N1_IONE),
                  "n3s": ("ch3", _N2_IONE), "n3_low_bond": ("ch3", _N2_LOW), "n3_tamsin": ("ch3", _N2_TAMSIN),
                  "n3_tower": ("ch3", _N2_IONE), "be08": ("ch3", _N2_IONE), "be09": ("ch3", _N2_IONE),
-                 "be10": ("ch3", dict(_N2_IONE, noodles_skipped=1)), "be11": ("ch3", _N2_IONE)}
+                 "be10": ("ch3", dict(_N2_IONE, noodles_skipped=1)), "be11": ("ch3", _N2_IONE),
+                 "n4s": ("ch4_start", _N3_IONE), "n4_bites": ("ch4_start", _N3_IONE), "be12": ("ch4_start", _N3_LOW),
+                 "be14": ("ch4_start", _N3_IONE), "n4_coin": ("ch4_start", dict(_N3_IONE, took_warm_coin=True)),
+                 "n4_timeout": ("ch4_start", _N3_IONE)}
     # Paths that play on past the Night 2 card into Night 3 (every other Night 2 path stops there).
     THROUGH_N2 = set(["n3_main"])
     # Paths that play on past the Night 1 milestone (every other path stops there, as in M1).
