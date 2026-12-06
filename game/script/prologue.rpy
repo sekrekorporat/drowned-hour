@@ -399,13 +399,13 @@ label pro_forecast:
     show screen clock("03:12")
     "Bollard Nine, at the end of the boards, where the night ferry ties up. Someone is lying beside it."
     "I know he isn't real before I know anything else. The rain goes into his coat and doesn't come out. His boots point at the sky."
-    show forecast_comp at fc_drift(0.0, -18.0, 16.0)
+    show forecast_comp at fc_drift(0.0, -80.0, 16.0)
     show rain_near
     show fg_bollards at fgpan
     with dissolve
     "And he's wearing my coat: the green one with the brass ferry-company buttons, and the left cuff I scorched on the kettle in October."
     play sting "audio/music/sting_count.ogg"
-    show forecast_far at fc_drift(0.0, -8.0, 16.0) behind forecast_comp
+    show forecast_far at fc_drift(0.0, -40.0, 16.0) behind forecast_comp
     with dissolve
     "Above him stands a woman with a lance."
     "It's a whaler's lance, long and barbed, with a coil of line at her hip. Her hair is plastered black against her neck. Her eyes, even through the rain, are the amber of a lamp turned down low."
