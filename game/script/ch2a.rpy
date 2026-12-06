@@ -337,6 +337,7 @@ label ch2_baker_settled:
     "Then he takes the loaf out from under his arm and sets it on the bollard, very carefully: a parcel left on a step for someone who'll be down for it."
     show baker as echo_baker at Transform(xalign=0.5, yalign=1.0, alpha=0.55), fade_out_sp
     stop echo fadeout 4.0
+    play amb "audio/sfx/amb_rain_harbour.ogg" fadein 3.0 volume 0.35
     "And he goes. Not into the water. He just thins, from the edges in, the way breath goes off a window, until there's nothing on the towpath but rain and the lamp and the loaf on the bollard."
     "And then not the loaf."
     "It's seventeen forty. In four years it is the first time that minute has passed on Sluice Row without anyone drowning in it."

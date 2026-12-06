@@ -64,6 +64,8 @@ for _n in ("echo_sellers_a", "echo_sellers_b"):
     FILES["game/images/sprites/%s.png" % _n] = "own work, tools/art/make_night4.py (round 5), CC0"
 for _n in ("thrall_a", "thrall_b"):
     FILES["game/images/sprites/%s.png" % _n] = "own work, tools/art/make_fig.py docker kinds (round 5), CC0"
+for _n in ("heartbeat", "impact", "splash", "steps_boards", "drawer", "boom", "door"):
+    FILES["game/audio/sfx/%s.ogg" % _n] = "own synthesis, tools/sfx/make_sfx.py, peak-limited with ffmpeg alimiter (round 5: 0.5 + 2 dB; boom and door 0.8), CC0"
 DIRS = {
     "game/audio/music": "original composition, music_src/render_m1.py, samples VSCO 2 CE / VCSL (CC0) and Salamander Grand (CC-BY 3.0)",
     "game/audio/sfx": "own synthesis, tools/sfx/make_sfx.py, CC0",

@@ -117,6 +117,7 @@ label ch4_barge:
     with slowfade
     show screen clock("11:20")
     play amb "audio/sfx/amb_water.ogg" fadein 3.0 volume 0.45
+    $ renpy.music.set_volume(1.0, 0.0, "music")  # round 5: undo Night 3 end card swell before the next track
     play music "audio/music/noodle_barge.ogg" fadein 3.0 volume 0.45
     "The {i}Patience{/i} is quiet. The coal-heavers have gone back to their lighters and the long bench is empty, and Abena is scrubbing the counter with the slow strength she uses when she is thinking about something she won't say."
     "Tamsin's stool is at the end of the counter, turned upside down on the boards. That means at work, in Abena's language. Upside down on the counter means sick. Upside down on the floor means don't ask."

@@ -4,7 +4,7 @@ init python:
         return max(n, 32) if renpy.variant("small") else n
     def dh_tcol(c):
         """On phones every list text is #e8dcc0 or lighter on the dark panel (>= 7:1); desktop keeps its colours."""
-        return "#e8dcc0" if renpy.variant("small") and c in ("#8c9c9c", "#b8c7c6", "#8a8478") else c
+        return "#e8dcc0" if renpy.variant("small") and c in ("#8c9c9c", "#b8c7c6", "#8a8478", "#a3b0af") else c
 
 ## Bad ends, the Lost & Found skits, claim tickets, the ending list, music room, credits.
 
@@ -103,7 +103,7 @@ screen lost_found():
     use game_menu(_("Lost & Found"), scroll="viewport"):
         vbox:
             spacing 14
-            text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size dh_tsz(24)
+            text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21   ·   Almanac pages: [len(persistent.almanac or set())] / 7" size dh_tsz(24)
             text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size dh_tsz(22) color dh_tcol("#b8c7c6")
             if "M4" in (persistent.endings or set()):
                 text "Milestone: Night 4 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
@@ -123,7 +123,7 @@ screen lost_found():
                             if eid in (persistent.endings or set()):
                                 text "[eid]  " + (nm or BE_NAMES.get(eid, "")) size dh_tsz(22) color "#efe6d2"
                             else:
-                                text "[eid]  · · ·" size dh_tsz(22) color dh_tcol("#8c9c9c")
+                                text "[eid]  · · ·" size dh_tsz(22) color dh_tcol("#a3b0af")
             null height 10
             for (eid, nm, rule) in BADENDS:
                 if eid in (persistent.tickets or set()):

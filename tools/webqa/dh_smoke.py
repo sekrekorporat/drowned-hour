@@ -65,11 +65,16 @@ class Game(object):
         sc = min(r[2] / 1280.0, r[3] / 720.0)
         return r[0] + (r[2] - 1280 * sc) / 2 + x * sc, r[1] + (r[3] - 720 * sc) / 2 + y * sc
 
-    def click(self, x, y):
+    def click(self, x, y, adv=False):
         px, py = self.xy(x, y)
-        if self.touch:
+        if self.touch and not adv:
             self.pg.touchscreen.tap(px, py)
         else:
+            # round 5 (P3 item 5): advancing a say line on the touch page is a mouse click. Playwright's
+            # touchscreen.tap waits for the renderer's touch ack and took 1-9 s per call on the software-GL phone
+            # page (loop/iter_05/tap_probe_before.txt), so 60 lines needed > 600 s; a click there returns in
+            # 0.03-0.27 s and the game advances the line in 0.4-0.6 s. Every button (Start, choices, menus, slots,
+            # Back) is still a real touch tap.
             self.pg.mouse.click(px, py)
 
     def click_until(self, x, y, pred, what, tries=3, each=8):
@@ -103,8 +108,8 @@ class Game(object):
             if s and pred(s):
                 return s
             if s and (self.has(s, "say") or self.has(s, "nvl") or not s.get("screens")) and not self.has(s, "choice"):
-                self.click(640, 330)   # the middle of the picture: advances the say line, hits no button
-            self.pg.wait_for_timeout(900)
+                self.click(640, 330, adv=True)   # the middle of the picture: advances the say line, hits no button
+            self.pg.wait_for_timeout(600)
         raise Fail("timeout %ds advancing to %s (screens now: %s)" % (timeout, what, self.st().get("screens")))
 
     def open_game_menu(self):

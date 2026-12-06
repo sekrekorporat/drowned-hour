@@ -24,6 +24,7 @@ label ch3_booth_return:
     with slowfade
     show screen clock("01:05")
     play amb "audio/sfx/amb_rain_harbour.ogg" fadein 3.0 volume 0.4
+    $ renpy.music.set_volume(1.0, 0.0, "music")  # round 5: undo the gala swell before the next track
     play music "audio/music/booth_night.ogg" fadein 4.0 volume 0.5
     "The relief clerk is a boy from the Customs House with a cold and a library book. He has sold one ticket in four hours, to a drunk, and he has written it up in the ledger in a hand so neat it looks engraved."
     rel "There was a gentleman. About half eleven. Grey coat. He asked after his seat on Saturday. I said I didn't have the book for Saturday and he said that was quite all right, you'd know."
@@ -317,6 +318,7 @@ label ch3_split:
     camera at cam_slowpush(1.0, 1.06, 16.0)
     with dissolve
     show screen clock("02:58")
+    $ renpy.music.set_volume(1.0, 0.0, "music")  # round 5: undo the gala swell before the next track
     play music "audio/music/main_theme.ogg" fadein 4.0 volume 0.5
     play sound "audio/sfx/oars.ogg" volume 0.3
     "At two minutes to three the {i}Constance{/i} comes back in out of the rain, with Mr Kemp at the wheel and no passengers, and noses up against the pier with a sigh of old fenders."

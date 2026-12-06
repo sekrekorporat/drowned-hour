@@ -1,4 +1,4 @@
-# SPEC — THE DROWNED HOUR, version 0.3: Prologue + Nights 1-3 (the truth; update this first)
+# SPEC — THE DROWNED HOUR, version 0.4: Prologue + Nights 1-4 (the truth; update this first)
 
 Engine: Ren'Py 8.6.2, 1280×720, web (GitHub Pages) + desktop. Story canon: plot_iterations.md v6 / PLAN.md v0.2.
 
@@ -15,17 +15,21 @@ Engine: Ren'Py 8.6.2, 1280×720, web (GitHub Pages) + desktop. Story canon: plot
 
 Word count (Ren'Py lint): ~16,100 words in ~830 blocks. PLAN target for M1 was ~17k: **short by ~1k**, mostly the prologue (see HANDOFF).
 
-## Content added after M1 (rounds 2-4)
+## Content added after M1 (rounds 2-5)
 | Part | File | Contents |
 |---|---|---|
 | Night 2 "Settling" | game/script/ch2a.rpy, ch2b.rpy, ch2c.rpy | barge morning + cabin, the baker's settling (BE05), the Gazette, the bite in the booth (inserts ione_kneel / bite, ione_after), ★3 the chase over the old bridge (timed choice "Hold her straight", default on timeout; Crane on the parapet; BE06, BE07), end card → Night 3 |
 | Night 3 "The Gala" (round 4) | game/script/ch3a.rpy, ch3b.rpy, ch3c.rpy | chart of the drownings (clue 10), noodles (3rd skip → BE10 later), Abena (16), the RSVP (18), ★4 the Bell Stair (Tamsin's reckoning: four ledger lines, the falling bell, the white strand, Almanac page 3; clue 9 if tamsin_bond ≥ 3), the guest book (BE11), ★5 the Exchange gala floor (Hester Vane, Pell, Crane; clue 11), Pell (BE09; tower option clue 12), the chart table (the funnel), the booth return (BE10), the lighterman's echo 02:02, the current (BE08), the holder, the split 03:00 (Route A Undertow; Route B Shoreline locked), END OF NIGHT THREE |
-| Skits | game/script/skits.rpy | BE01-BE11, one rule each |
+| Night 4 "Low Water" (round 5, Route A) | game/script/ch4a.rpy, ch4b.rpy, ch4c.rpy, game/systems/kit5.rpy | ch4a: the gangway at 03:00 (Tamsin and Ione, one exchange not about him; tell Tamsin or not), the crossing (Ione: "twenty-two when the water came"), the first clean morning (no body; the Gazette, Linus's Night Desk box), Abena and the lowest water of the year, the lamp room of the dead lighthouse (Ione's one warm memory: "I kept this lamp thirty winters", clue 20; the wick rhyme at ione_trust ≥ 3), the price of the gate (his hour / her hunger / Pim's warm coin if kept → crane_knows). ch4b: ★6 the Market of Last Hours (drained Tallow basin, lantern rows, echo-sellers, the lamp-glasses 04:10 / 02:58 / 23:15 / 01:01; Mother Kell far and silent, the Sodden bow a third time, bow back or look away; she trims the wick humming the rhyme, clue 20 again; two Tallied thralls; Ione wears the fencing-master's hour with a double, three hits; the cost; menu wear / bite / run; the fog and a 6 s timed choice: stand still (default) / pilot's hour (worn ≥ 3 → BE14) / wrist (drowned ≥ 5 → BE08); BE12 at hunger ≥ 5; up the Tallow stair, the tag "Settled." in the RSVP card's hand, clue 21). ch4c: the booth; Joss's echo at 02:02 (keep for settling / let her take it); the wet and the dry (Almanac page 4; at ione_trust ≥ 5 Sorin says the sum, she says "Yes."); the dawn toll (pay / she salts); the tag beside the RSVP card (clue 21 again); 05:55 Pim: "Mr Crane has called in Mr Faro's account"; END OF NIGHT FOUR (milestone M4) |
+| Skits | game/script/skits.rpy | BE01-BE12 and BE14, one rule each |
 | Round 4 systems | game/systems/kit4.rpy, qarig.rpy | doubles check (far figure + bust of one person at a say line), Bell Stair ATL; screen rig (DH_QA=rig) and smoke-play watch (DH_QA=smoke) |
 
-Bad ends: BE01 Overtime · BE02 Warm Coin · BE03 Unarmed · BE04 Curiosity · BE05 After Two · BE06 Punched · BE07 Too Early · BE08 Waterlogged · BE09 Benefactor · BE10 Terminal Hunger · BE11 Guest Book (names in game/systems/lostfound.rpy BADENDS). Every one has "Try again from the last choice", which restores the clock and the music / ambience / echo / stems of that choice.
+Bad ends: BE01 Overtime · BE02 Warm Coin · BE03 Unarmed · BE04 Curiosity · BE05 After Two · BE06 Punched · BE07 Too Early · BE08 Waterlogged · BE09 Benefactor · BE10 Terminal Hunger · BE11 Guest Book · BE12 Thirst · BE14 Strangers (names in game/systems/lostfound.rpy BADENDS). Every one has "Try again from the last choice", which restores the clock and the music / ambience / echo / stems of that choice.
 
 New choices (round 4): ch3_noodles (eat / skip) · ch3_rsvp (Linus / pen) · ch3_guest (wet hands / sign → BE11 / let Tamsin sign, bond ≥ 3) · ch3_pell (nothing / tell → BE09 / lie / the tower, trust ≥ 2) · ch3_noodles2 (eat / skip → BE10 at 3 skips) · ch3_stepin, ch3_current, ch3_current2 (drowned ≥ 5 → BE08) · ch3_split (Ione / Shoreline locked).
+
+New choices (round 5, Night 4): ch4_tell (tell Tamsin: bond+1 / don't: trust+1) · ch4_hands (let her finish: trust+1 / ask whose hands: trust−1) · ch4_price (his hour: drowned+1 / her hunger+1 / Pim's coin if took_warm_coin: crane_knows) · ch4_bow (bow back: bowed_to_kell / look away) · ch4_row (wear: worn+1 hunger−1 / bite: hunger−2 drowned+1 trust+1 / run if not crane_knows: hunger+1, hook or forecast+1) · ch4_fog (timed 6 s, default stand still: hunger+1, Kell's lantern if bowed_to_kell else forecast+1 / pilot's hour: worn ≥ 3 → BE14 / wrist: drowned ≥ 5 → BE08) · ch4_be12 (at hunger ≥ 5: feed her / "Not tonight" → BE12) · ch4_joss (keep for settling: trust+1 if hunger ≤ 3, else she leaves till 03:30 / let her take it: hunger−2 trust−1) · ch4_dawn (pay: drowned+1 trust+2 / she salts: hunger+1). Night 4 starts with hunger = max(hunger, 3); the Night 3 end card is now a milestone (N3) that runs on into Night 4.
+New variables (round 5): worn, knows_wet, crane_knows, bowed_to_kell, heard_rhyme, ch4_fed_joss, ch4_price, dh_setpiece (hides the quick menu in set pieces).
 
 ## The drowning ledger (canon)
 Round 5 (LEAD 04 MUST 1): Nights 1-3 had told this three ways. This table is the truth; `tools/ledgercheck.py game` (a step
@@ -43,6 +47,10 @@ Counts by morning: Night 1 = 2 dead (Gazette: SECOND DROWNING), Night 2 = 3, Nig
 (the first clean morning in nine). Not on the ledger: the rope-walk girl, 17, drowned last winter in the ordinary way
 (water in her lungs), unclaimed in the cold room at Tallow; Linus keeps her below the ruled line so he doesn't forget
 she isn't on it. Chain + warden (Ruth, Night 1): the Stockade steps.
+
+## QA flags (round 5)
+- Night 4 autoplay paths (seeded at ch4_start with _N3_IONE / _N3_LOW): n4s, n4_bites, n4_coin, n4_timeout → M4; be12 → BE12; be14 → BE14. check.sh also checks TIMEOUT_CHECK n4, clues 1-21 (20 and 21 twice), the drowning ledger, the textbox fit (tools/wrapcheck.py) and runs in its own folder (DHCHECK_OUT, default /tmp/dhcheck.<pid>), killing only its own processes.
+- New marks: lamp4, market1, lamp_glasses, market6, timed4, tag4, joss4, tag4b, ending4, joss_peak, bells_1..bells_4 (strip:bells).
 
 ## QA flags (round 4)
 - Autoplay paths (tools/check.sh): Night 1 main_ione, main_tamsin, pro_booth, ch1_nothungry, be01-be04; Night 2 n2_main, n2s, n2_tamsin, n2_ask, n2_timeout, be05-be07; Night 3 n3_main (Night 1 → 3 in one run), n3s, n3_low_bond, n3_tamsin, n3_tower, be08-be11. check.sh also asserts RETRY sound per bad end, TIMEOUT_CHECK, doubles 0, staged hits sounded, credits index, title + phone game-menu screens.

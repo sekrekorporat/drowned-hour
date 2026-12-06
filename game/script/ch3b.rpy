@@ -141,7 +141,8 @@ label ch3_floor:
     sor "You're a guest here?"
     cr "I'm a client. A very old client. Mrs Vane and I have done business since before you could walk. Would you care to dance? No? Quite right. Neither would I."
     # shot 5: the band starts; the camera drifts 40 px with the music
-    play music "audio/music/main_theme.ogg" fadein 1.0 volume 0.5
+    # round 5 (SOUND 04 item 1, no quadrille this round): the theme already playing swells instead of restarting
+    $ renpy.music.set_volume(0.7, 2.0, "music")
     camera at cam_drift40(8.0)
     "At the end of the Floor the band starts a slow set, strings and a harp, and the two currents of the crowd fall into step with it. The whole room sways a little, left and right, a moored boat in a swell."
     cr "I've watched you three nights now. You're very good at your job. You punch the tickets you should and you don't punch the ones you shouldn't. You keep your eyes on your tea."
@@ -177,7 +178,7 @@ label ch3_floor:
     cr "Ask Mrs Vane. She'll show you the chart. She loves the chart."
     # shot 9: every clock in the hall strikes; Ione at a high window, once
     show screen clock("22:00")
-    play sound "audio/sfx/bell_far.ogg"
+    play sound "audio/sfx/bell_far.ogg" volume 0.7
     camera at cam_pulse(1.03)
     "Every clock in the Exchange strikes ten at once. There must be fifty of them, on the pillars, over the doors, on the chains across the waistcoats of four hundred people, and they all strike together, so close together it is one enormous note."
     show bione soft at bust_window
