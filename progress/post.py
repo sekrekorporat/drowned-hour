@@ -44,6 +44,9 @@ def main():
             f = ROOT + '/loop/iter_%02d/eval.md' % k
             if os.path.exists(f):
                 loop_line += '\n📊 round %d: %s' % (k, open(f).readline().strip()[:220])
+                t = ROOT + '/loop/iter_%02d/try.md' % k  # STANDARD 13.9: the LEAD's human check, in the status post
+                if os.path.exists(t):
+                    loop_line += '\n👉 ' + ' '.join([x.strip() for x in open(t).read().splitlines() if x.strip()][:2])[:310]
                 break
     except Exception:
         pass
