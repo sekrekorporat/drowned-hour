@@ -177,3 +177,135 @@ Benchmark: research.md §8. Three more critique → rewrite passes. Each critiqu
 - ❌ Side cast still lacks arcs: Linus, Pim, Ruth, Kell, Abena, Hester, Dace each need a beginning, a turn and an end.
 - ⚠️ Pell manipulating a twelve-year-old into paying interest is dark. Keep it, but Pell must know it is monstrous and say so; that's what makes him tragic instead of evil.
 - ⚠️ The True End's mechanism changed from "echoes pay" (v3) to "the dead release". Better thematically, but the release needs a ritual we can stage: signatures from four thousand dead people need an in-world object.
+
+---
+
+## Iteration 6: "the ledger of the drowned" (CANON from 6 Dec 2026; PLAN v0.2 uses this)
+
+v5 plus: a full clue map, part of L4 moved into B, an arc for every side character, the release made into a stageable ritual (claim tickets), and Pell given his own reckoning.
+
+### One-paragraph premise
+Twelve years ago the High Water came up the river at night. At 03:11 Harbourmaster Augustin Pell shut the lower-ward gates and Gannet Lock with four thousand people outside; at 03:12 his reckoning held the tide for one hour while the sea-walls closed, and forty thousand lived. The hour was paid with the last hour of the people outside, without their signatures, and an unsigned debt cannot close. It was meant to be lodged in Pell's drowned daughter Wren, which would have brought her back. Maren Hale, the Exchange reckoner checking the sum, put it in her own drowned son instead and paid with her life. Her son is **Sorin Hale**, nineteen, night clerk at Pier Nine. While he carries the hour, Merrowgate cannot finish its dead: every death leaves an **echo**, and the badly dead rise as **Unclocked**, who drink hours with blood and cannot cross running water without a ferry. On Night 7, the twelfth anniversary, the account falls due at 03:12. One night Sorin steps into an echo and finds his own death waiting there, with an Unclocked woman holding a whaler's lance over him, looking at him with something like grief.
+
+### Theme
+*What do we owe the dead?* A: let them finish. B: pay for them with yourself. C (Pell, NE-C1): never let them go. **True End: we owe them the truth, and only they can forgive the debt.** Sorin's personal arc runs from "I keep my eyes on my tea" (not looking) to looking at the water at 03:13.
+
+### Final rules (all stated on screen before they matter)
+**Echoes.** Last 60 minutes, replayed nightly at the place and clock time of death. Seen by Sorin, by reckoners who read open accounts, smelled by the Unclocked. Step-in: Sorin lives the hour in the dead person's senses; costs one hour of his own memory (`drowned`); still inside at the death minute = dies (BE01). *Settling* (finishing the dead person's business) ends an echo gently and lets the dead **sign** (needed for the True End). *Wearing* (an Unclocked drinks it) burns it and lends its skills for a night. No echoes past the old tide line.
+**The Unclocked.** Rise when someone dies badly inside the city while the account is open. Heart stopped on the death minute; carry their **stopped watch** (destroy it, they finish). Drink hours through a bite; victims lose memory; drained dry = dead. No footsteps, no echo, coins they pay with stay warm. Can't cross running water unaided: ferries, pre-flood bridges or a living carrier. Board a vessel only with a **punched ticket**. Dawn toll: one hour per dawn, or they *salt* (crystallise until fed). **Wet** (drowned in the High Water) end the moment the account closes; **dry** (made later) keep going on stored hours. A partly drained person is **Tallied**: owes the rest of their hours and must answer a summons. Taking an Unclocked's **warm coin** as a gift Tallies you a little (BE02).
+**Reckoning.** Every sum balances; the shortfall comes out of the reckoner's lifespan (grey strands, lost birthdays, a slow pulse). Tools: tide almanac, brass slide rule, sea-green ledger lines drawn in the air, tuned bells, salt. Moving a living person's time needs their signature or a guardian's. A **contract** on a living account is void if the account knows. An open account must be **serviced** (interest) yearly or it folds early. A debt is **released** only by its creditors' signatures. A closing account pours into the nearest **fresh echoes** (the funnel). Only something that has died can **hold** an hour.
+
+### Factions at 03:12, Night 7
+| Faction | Leader | Wants | Secret | Foreground in |
+|---|---|---|---|---|
+| Reckoners' Exchange | Hester Vane, Master of the Rolls | close on schedule (tide bonds mature) | bonds backed by an unsigned debt = fraud | Ch3, B, C |
+| Harbourmaster's Office | Augustin Pell; Ruth Calloway (deputy, tidewardens) | re-borrow 12 more years; keep Sorin alive | 03:11 gate logs sealed; Tamsin pays the interest | Ch1, Ch3, C |
+| The Sodden (wet Unclocked) | Mother Kell, lock-keeper of Gannet Lock | account open forever; carry Sorin to safety | they are the creditors and know it | A, C |
+| The Tally (dry Unclocked) | Silas Crane | drink the hour at the close, become the account | the funnel of fresh echoes | common, A |
+| Pier Nine | Sorin; Ballast | (neutral ground: everyone needs the ferries) | the drawer rules are Sorin's own | all |
+| The street | Abena Oduya (noodle barge), Linus Faro (*Lampwick Gazette*) | the truth / Tamsin safe | Linus's notebook holds the drowning map | common, B, C |
+
+### Cast (15 + cat) and arcs
+| Character | Role | Arc (start → turn → end) |
+|---|---|---|
+| **Sorin Hale** (19) | narrator, Pier Nine night clerk, boathook | doesn't look → learns he chose his own death → chooses how the debt ends |
+| **Ione Marrick** (d. 22) | wet Unclocked, dock diver, whaler's lance on a line; lives on echoes, starving | executioner by contract → the contract voids (B) and she is hunted → gives back every echo she wore (C) |
+| **Tamsin Oduya** (18) | apprentice reckoner, noodle barge, slide rule | the bright friend → the girl who has paid his interest since twelve → stops paying for others (B2/TE) |
+| **Augustin Pell** (54, looks 70) | Harbourmaster, master reckoner | the saviour of the city → the man who shut the gates → reads the four thousand names aloud (TE) |
+| **Wren Pell** (15 forever) | lucid echo; Lost & Found host | comic hostess → the girl whose life Sorin is living → leads the dead to sign |
+| **Silas Crane** | Tally leader, "the Tallyman" | courteous creditor → the funnel → drinks a released (empty) hour and salts at dawn |
+| **Dace Marlowe** | Sorin's predecessor, now an echo at Pier Nine 02:00 | "left the company" → drained by Crane for telling Sorin the truth → settled by Sorin in B |
+| **Hester Vane** | Master of the Rolls | the gala's gracious host → buyer of Sorin's hour → her bonds collapse when the names are read |
+| **Ruth Calloway** | deputy harbourmaster, tidewarden captain | Pell's loyal shadow → finds the sealed 03:11 logs → opens Gannet Lock's records in public (C) |
+| **Mother Kell** | Sodden matriarch, old lock-keeper | silent watcher on the canal steps → reveals the Sodden are creditors → first to sign the release |
+| **Kofi Oduya** (14 forever) | Tamsin's brother, an echo on the barge stairs | kept bright by Tamsin's years → asks to be let go → settled (B2/TE) |
+| **Abena Oduya** | Tamsin's mother, noodle barge | comic warmth → knows what Tamsin spends → asks Sorin to let her daughter go (B) |
+| **Linus Faro** | night reporter, *Lampwick Gazette* | chasing the drownings → Tallied by Crane (A) / his notebook (B) → prints the four thousand names (TE) |
+| **Pim** (11 forever) | dry Unclocked, Crane's courier, the "grey passenger" | errand boy with warm coins → betrays Crane to save Sorin (A/C) → crosses the tide line to finish, with a punched ticket (C) |
+| **Maren Hale** (d.) | Sorin's mother, Exchange reckoner | missing → the diverted hour → her echo in the Clock Tower (C) |
+| *Ballast* | terminal cat | stamps things |
+
+### Clue map (fair play: every answer is planted at least twice before it lands)
+| # | Clue | Planted | Pays off |
+|---|---|---|---|
+| 1 | Drawer rules "in Dace's hand"; the two of "after 2:00" has a little loop at its foot | Prologue | B: Sorin wrote them |
+| 2 | Tamsin teases Sorin for the loop on his twos (a receipt) | Ch1 | B |
+| 3 | Scorched left cuff, "on the kettle in October" | Prologue, Ch1 | B: the lost night of nine step-ins |
+| 4 | Sorin has a "smooth blank place" where memories should be; more than his step-ins explain | Prologue, Ch1, Ch2 | B |
+| 5 | "Dace left the company the week I joined"; oars on the water at 02:00 that Sorin won't look at | Prologue, Ch1 | B: Dace's echo, drained by Crane |
+| 6 | Ione knows his habit: "Still keeping your eyes on your tea, clerk?" | Ch1 | B: they met in October |
+| 7 | Ione's look in the forecast: "grief… finally" | Prologue | B: she is doing what he asked |
+| 8 | Tamsin's grey strand, cold hands, and a faint at dawn | Ch1, Ch2 | B: interest payments |
+| 9 | Tamsin stares at exactly the bollard where the forecast lies | Ch1 | Ch3: reckoners read open accounts |
+| 10 | Gazette map: the drownings move one stair closer to Pier Nine each night | Ch1, Ch2 | Ch3: the funnel |
+| 11 | Crane: "a man who keeps proper time"; he wants a ticket for "the 03:00 on the seventh" | Prologue, Ch1 | Ch3/A: Crane knows what Sorin is |
+| 12 | Pell's pocket watch is stopped at **03:11**, not 03:12 | Ch1 | C: the gates shut a minute before the hour |
+| 13 | A portrait of a girl in Pell's office, holding a brass lock key | Ch1 | C: Wren, Gannet Lock |
+| 14 | Pim's warm coin is a HIGH WATER MEMORIAL half-crown | Ch1 | C: tide bonds carry the same stamp |
+| 15 | The Sodden on the far steps bow when Sorin passes | Ch1, Ch2 | A/C: creditors' kin waiting on their debtor |
+| 16 | Sorin's mother's body was never found | Prologue, Ch3 | C: Maren paid with her life |
+| 17 | Wren: "You can't save him by dying next to him." / "There's always a next." | BE01, BE02 skits | C: Sorin lives in her place |
+| 18 | Hester's invitation: "RSVP, signature in ink, please" | Ch3 | BE11, B: signatures are consent |
+| 19 | Tidewarden bells make Ione flinch | Ch1, Ch2 | C: the bells are reckoning instruments; Ruth's turn |
+| 20 | Tamsin's B-end sum: "four thousand lines, unsigned" | B finale | C |
+
+### Chapter outline (one chapter = one night)
+- **Prologue, Night 0 "Overtime"**: booth at 02:40, the courier's echo, the step-in, let go, the forecast. ★1. BE01.
+- **Ch1, Night 1 "Warm Coins"**: noodle barge breakfast (Abena, Tamsin, Gazette, loop-twos, grey strand); Harbourmaster's Office (Pell, Ruth, the 03:11 watch, the portrait); shift: the Sodden bow, Linus at the window, Pim's warm coin, Tamsin's noodles, a voice in the canal, oars at 02:00; Crane asks for a Night 7 ticket; Ione falls from the gantry. ★2. Route-weight choice after the fight (go after Ione / go find Tamsin); dawn, Tamsin faints; the forecast's face is clearer. BE02, BE03, BE04.
+- **Ch2, Night 2 "Settling"**: third drowning (Gazette map); Sorin settles his first echo (a drowned baker's last loaf); Ione explains the Unclocked (Almanac Page 1 "Echoes" and 2 "The Unclocked"); canal chase with the ferry as a moving bridge. ★3. BE05 After Two, BE06 Punched, BE07 Too Early, BE08 Waterlogged (any).
+- **Ch3, Night 3 "The Gala"**: Tamsin reckons in front of him (★4 Bell Stair, Almanac Page 3); Exchange gala (★5 Gala Floor: Hester, Pell, Crane in one room, the ink RSVP); L1 answered: the funnel; Sorin learns he holds the hour (partly). Split at 03:00. BE09 Benefactor, BE10 Terminal Hunger, BE11 Guest Book.
+- **Route A "Undertow", Nights 4–7** (Ione; foreground: Sodden + Tally): Ione's borrowed lighthouse memory; Market of Last Hours (★6); Linus Tallied; Tide-Wall duel with Kell's Sodden (★7); Pim's betrayal of Crane; 03:12 (★12). Almanac Page 4 "Wet and Dry". BE12–14. NE-A1 / NE-A2. Ends on the blotted contract.
+- **Route B "Shoreline", Nights 4–7** (Tamsin; foreground: Exchange + Office): Dace's echo (★8, the truth, the handwriting); the contract voids, Ione hunted; Abena's ask; Kofi's echo; Tamsin's interest; sea-wall reckoning (★9); 03:12. Almanac Pages 5 "Signatures" and 6 "Interest". BE15–17. NE-B1 / NE-B2. Ends on the unbalanced sum.
+- **Route C "Lantern", Nights 4–7 + Night 8 morning** (Wren; all factions): Ruth and the Gannet Lock logs (★10); Maren's echo in the Clock Tower; Hester's bonds; settling across the wards; Four Thousand Tickets (★11: Lost & Found opens to the whole city, the dead queue to sign their claim tickets); 03:12 (★12 full). Almanac Page 7 "The 03:12 Sum". BE18–20. NE-C1 / TE.
+- **Epilogue**: 03:13; the morning ferry; *Everything Claimed* (after all 21 tickets).
+
+### Endings
+- **TE "Morning Ferry"** (C; settled ≥ 5, wren_lucid = 5, ione_trust ≥ 6, tamsin_bond ≥ 6, knows_debt): the dead sign the release on four thousand claim tickets; Pell reads the names on the Clock Tower steps and Linus prints them; Hester's bonds are void; Crane drinks a released hour, finds nothing in it and salts at dawn; the Sodden finish at sunrise by choice; Ione gets one ordinary day; Sorin loses the step-in; 03:13 strikes, and he looks at the water.
+- **NE-A1 "Tide Closes"** (A default): Ione kills Sorin at 03:12, as (B reveals) he asked. Echoes and Unclocked end, Ione too.
+- **NE-A2 "Two Tickets"** (A, ione_trust ≥ 8): she turns him; two Unclocked ferrymen, the account open forever.
+- **NE-B1 "Mainland"** (B default): they flee on the 03:00 ferry; the account spills; Merrowgate floods behind them.
+- **NE-B2 "Low Tide"** (B, tamsin_bond ≥ 8): Tamsin settles Kofi and pays the hour with her remaining years; one more summer.
+- **NE-C1 "Ferryman"** (C, conditions for TE not met): Sorin accepts Pell's re-borrow; twelve more years, Wren stays, the four thousand stay unsigned.
+- **Secret "Everything Claimed"**: all 21 claim tickets; Wren closes Lost & Found for good.
+
+### Bad ends (21; each unlocks a Lost & Found skit + claim ticket)
+| # | Name | Where | Trigger | Rule | Lore it carries |
+|---|---|---|---|---|---|
+| 01 | Overtime | Prologue | hold on past the courier's death minute | leave before the minute | Sorin's own echo would never look up |
+| 02 | Warm Coin | Ch1 | keep Pim's tip | an Unclocked's warm coin Tallies you | the coin is a High Water memorial half-crown; Tallied people answer summonses |
+| 03 | Unarmed | Ch1 | step between Crane and Ione without the boathook | carry the hook | Crane needs Sorin alive (he says so as Sorin dies, annoyed) |
+| 04 | Curiosity | Ch1 | answer the voice calling your name from the canal | echoes can't say your name; the Sodden can | the Sodden only wanted to carry him somewhere dry |
+| 05 | After Two | Ch2 | look at the water after 02:00 and follow the oars | don't look after two | the drowning oarsman is Dace |
+| 06 | Punched | Ch2 | punch Crane's ticket in the chase | the punch is an invitation | Crane on a vessel is unstoppable |
+| 07 | Too Early | Ch2 | tell Tamsin about the forecast with tamsin_bond < 3 | rash reckoning kills | her years are already low |
+| 08 | Waterlogged | any | drowned ≥ 5 | step-ins cost memory | his blank places are older than his step-ins |
+| 09 | Benefactor | Ch3 | tell Pell about Ione's contract | Pell will cage you | the Clock Tower has a room built for one |
+| 10 | Terminal Hunger | Ch1–3 | skip Tamsin's noodles three times | eat (comedy) | Abena's noodle prices are a reckoning joke |
+| 11 | Guest Book | Ch3 | sign the Exchange guest book | a signature is consent | Hester buys his hour on the spot |
+| 12 | Thirst | A | refuse Ione blood at hunger 5 | starving Unclocked don't choose | wearing echoes is all that kept her |
+| 13 | Lance First | A | attack Ione at the Tide-Wall | she's better, and she's sad | she never meant to miss |
+| 14 | Strangers | A | let Ione wear 3+ echoes in the Market | wearing burns the self | the lighthouse memory is Kell's |
+| 15 | Unbalanced | B | help Tamsin reckon with drowned ≥ 3 | a co-signer needs full hours | co-signing splits costs |
+| 16 | Last Ferry, Alone | B | board the 03:00 without Tamsin | you can't run from a debt | the account follows its holder |
+| 17 | Flood Tide | B | the sea-wall timed choice runs out | hesitation spills | what a spill looks like (the High Water again) |
+| 18 | Echo of an Echo | C | step into Wren's echo from inside another | recursion = lost | Maren's voice, once |
+| 19 | Keystone | C | take Crane's partnership at 02:50 | hunger never pays | the funnel's full shape |
+| 20 | Dry Land | C | let the Sodden carry you past the tide line | no echoes past the line | the account spills on the mainland |
+| 21 | 03:12 | any | reach Night 7 with forecast < 4 | read your death to change it | the forecast is a timetable |
+
+### Set pieces (12)
+① First Step-In (Pro) · ② Pier Nine 02:00 (Ch1) · ③ Canal Chase (Ch2) · ④ The Bell Stair (Ch3) · ⑤ The Gala Floor (Ch3) · ⑥ Market of Last Hours (A) · ⑦ Tide-Wall Duel (A) · ⑧ Dace's Echo (B) · ⑨ Sea-Wall Reckoning (B) · ⑩ Gannet Lock Logs (C) · ⑪ Four Thousand Tickets (C) · ⑫ 03:12 (every route, ending-specific).
+
+### Almanac Pages (7, our own diagram device)
+Tamsin's (or Ione's) ledger page drawn on screen: sums, arrows, a tide curve. 1 Echoes · 2 The Unclocked · 3 Reckoning · 4 Wet and Dry · 5 Signatures · 6 Interest · 7 The 03:12 Sum.
+
+### Critique 6 (final check)
+- ✅ Test 7: four layers, 20 planted clues; every answer planted ≥ 2 times before it lands.
+- ✅ Test 8: A → B → C locked; B rewrites A (who signed), C rewrites both (whose debt). Each route ends on the next one's question.
+- ✅ Test 9: six factions with secrets; two in the foreground per route, so Night 7 isn't a crowd scene; 15 named characters, 9 with arcs.
+- ✅ Test 10: memory cost → L3; lifespan cost → the forecast's timing; signatures → contract twist and True End; wet/dry → the Sodden's stake.
+- ✅ Test 5 + benchmark: 21 bad ends, each a rule, 15 carry lore found nowhere else.
+- ✅ Test 6: no knives, no seeing death, no church hunters, no royal vampire; reckoning is bookkeeping; the help corner is a lost-property office with a ghost host whose sad undertow pays off in C. Banned-term grep runs in tools/check.sh.
+- ✅ Producible: every set piece is layers + FX + sound (Mahoyo method); the ritual (claim tickets) reuses the Lost & Found UI.
+- ⚠️ Accepted risk: density. Mitigated by the Almanac Pages, Linus's Gazette column as a running recap each morning, and a flowchart.
+- ⚠️ M1 (Prologue + Ch1) must plant clues 1–8 and 10–17 without explaining any; checked in tools/check.sh by a clue grep.
