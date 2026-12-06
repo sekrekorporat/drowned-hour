@@ -1,0 +1,62 @@
+# THE DROWNED HOUR screen rig (tools/webqa/dh_rig.py on https://sekrekorporat.github.io/drowned-hour/, 2026-12-06 23:22)
+# one line per screen x viewport: OK / EXCEPTION / OVERLAP / SMALL (cap height on the page < 10 px)
+title_main         1280x800       OK cap>=15.4 px, 10 texts, 0 overlaps
+title_load         1280x800       OK cap>=11.2 px, 31 texts, 0 overlaps
+title_preferences  1280x800       OK cap>=15.4 px, 23 texts, 0 overlaps
+title_about        1280x800       OK cap>=15.4 px, 14 texts, 0 overlaps
+title_help         1280x800       OK cap>=15.4 px, 32 texts, 0 overlaps
+title_lost_found   1280x800       OK cap>=13.8 px, 39 texts, 0 overlaps
+title_music_room   1280x800       OK cap>=11.2 px, 19 texts, 0 overlaps
+title_credits      1280x800       OK cap>=12.5 px, 18 texts, 0 overlaps
+game_dialogue      1280x800       OK cap>=11.2 px, 11 texts, 0 overlaps
+game_choice        1280x800       OK cap>=11.2 px, 12 texts, 0 overlaps
+game_timed         1280x800       OK cap>=11.2 px, 12 texts, 0 overlaps
+game_badend        1280x800       OK cap>=11.2 px, 10 texts, 0 overlaps
+game_skit          1280x800       OK cap>=11.2 px, 10 texts, 0 overlaps
+game_ticket        1280x800       OK cap>=11.2 px, 11 texts, 0 overlaps
+game_endcard       1280x800       OK cap>=11.2 px, 10 texts, 0 overlaps
+game_history       1280x800       OK cap>=15.4 px, 17 texts, 0 overlaps
+game_save          1280x800       OK cap>=11.2 px, 34 texts, 0 overlaps
+game_load          1280x800       OK cap>=11.2 px, 34 texts, 0 overlaps
+game_preferences   1280x800       OK cap>=15.4 px, 26 texts, 0 overlaps
+game_almanac       1280x800       OK cap>=13.8 px, 25 texts, 0 overlaps
+title_main         844x390 touch  OK cap>=10.6 px, 9 texts, 0 overlaps
+title_load         844x390 touch  OK cap>=10.6 px, 28 texts, 0 overlaps
+title_preferences  844x390 touch  OK cap>=10.6 px, 20 texts, 0 overlaps
+title_about        844x390 touch  OK cap>=10.6 px, 13 texts, 0 overlaps
+title_help         844x390 touch  OK cap>=10.6 px, 31 texts, 0 overlaps
+title_lost_found   844x390 touch  OK cap>=10.6 px, 28 texts, 0 overlaps
+title_music_room   844x390 touch  OK cap>=10.6 px, 18 texts, 0 overlaps
+title_credits      844x390 touch  OK cap>=10.6 px, 15 texts, 0 overlaps
+game_dialogue      844x390 touch  OK cap>=10.2 px, 7 texts, 0 overlaps
+game_choice        844x390 touch  OK cap>=10.2 px, 8 texts, 0 overlaps
+game_timed         844x390 touch  OK cap>=10.2 px, 8 texts, 0 overlaps
+game_badend        844x390 touch  OK cap>=10.6 px, 6 texts, 0 overlaps
+game_skit          844x390 touch  OK cap>=10.2 px, 6 texts, 0 overlaps
+game_ticket        844x390 touch  OK cap>=10.6 px, 7 texts, 0 overlaps
+game_endcard       844x390 touch  OK cap>=10.6 px, 6 texts, 0 overlaps
+game_history       844x390 touch  OK cap>=10.6 px, 16 texts, 0 overlaps
+game_save          844x390 touch  OK cap>=10.6 px, 31 texts, 0 overlaps
+game_load          844x390 touch  OK cap>=10.6 px, 31 texts, 0 overlaps
+game_preferences   844x390 touch  OK cap>=10.6 px, 23 texts, 0 overlaps
+game_almanac       844x390 touch  OK cap>=10.6 px, 19 texts, 0 overlaps
+title_main         390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+title_load         390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+title_preferences  390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+title_about        390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+title_help         390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+title_lost_found   390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+title_music_room   390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+title_credits      390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_dialogue      390x844 touch  ROTATE-CARD (game under it: cap 5.7 px, SMALL by design)
+game_choice        390x844 touch  ROTATE-CARD (game under it: cap 5.7 px, SMALL by design)
+game_timed         390x844 touch  ROTATE-CARD (game under it: cap 5.7 px, SMALL by design)
+game_badend        390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_skit          390x844 touch  ROTATE-CARD (game under it: cap 5.7 px, SMALL by design)
+game_ticket        390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_endcard       390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_history       390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_save          390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_load          390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_preferences   390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
+game_almanac       390x844 touch  ROTATE-CARD (game under it: cap 5.9 px, SMALL by design)
