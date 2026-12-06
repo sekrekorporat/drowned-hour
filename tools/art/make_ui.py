@@ -45,3 +45,11 @@ Image.open(G + "/nvl.png").save(P + "/nvl.png")
 for state in ("idle", "hover"):
     Image.open(G + f"/button/choice_{state}_background.png").resize((1240, 84), Image.LANCZOS).save(P + f"/button/choice_{state}_background.png")
 print("phone ui ok")
+# title menu panel (round 3): solid to x 260, then an eased fade to alpha 0 at x 420 (no hard edge on the right)
+for path in (G + "/overlay/main_menu.png", P + "/overlay/main_menu.png"):
+    ov = Image.new("RGBA", (1280, 720), (0, 0, 0, 0)); px = ov.load()
+    for x in range(420):
+        a = 204 if x < 260 else int(204 * (1 - ((x - 260) / 160.0)) ** 1.8)
+        for y in range(720): px[x, y] = (0, 0, 0, a)
+    ov.save(path)
+print("title panel ok")

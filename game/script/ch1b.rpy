@@ -90,7 +90,7 @@ label ch1_shift:
     "At twenty past midnight, the rain changes key again."
     "Nobody comes over the bridge. Nobody comes along the boards. There's simply, all at once, someone at the window: a small someone, standing on tiptoe to see over the counter."
     show pim at sp_center with dissolve
-    "A boy of ten or eleven, swamped in a grey gentleman's overcoat that drags on the wet boards behind him like a bridal train. The sleeves are rolled six times. The collar comes up past his ears."
+    "A boy of ten or eleven, swamped in a grey gentleman's overcoat that drags on the wet boards behind him. The sleeves are rolled six times. The collar comes up past his ears."
     "His face is very clean. That's what I notice. In the rain, on the lower wards, at midnight, a boy's face as dry as a page."
     pim "What time's the last boat, mister?"
     sor "Three o'clock."
@@ -195,6 +195,7 @@ label ch1_coin_back:
             t "He didn't say. Pell came out of his office and sent him away himself, which he never does. Pell doesn't send people away. He has people for that."
             "She says it as gossip, lightly, with her mouth full. But she's watching me over the chopsticks while she says it, the way you watch a sum to see if it moves."
             "She steals the last piece of pork from my side of the pot and eats it with enormous satisfaction, and for ten minutes the curve on Linus's map is just a line in a newspaper and nobody I know has ever drowned."
+            "When the pot is empty she leans on the counter beside me and looks out at the boards."
         "Eat, and ask about the grey in her hair.":
             $ tamsin_bond += 1
             "We eat out of the same pot. Halfway down, I reach over and touch the braid above her left ear, where the grey thread is."
@@ -205,13 +206,14 @@ label ch1_coin_back:
             "She takes my hand away from her hair, gently, and holds it a moment too long. Her fingers are colder than the night."
             $ clue(8)
             t "Every sum balances, Sorin. Eat your noodles."
+            "When the pot is empty she leans on the counter beside me and looks out at the boards."
         "Say you're not hungry.":
             $ noodles_skipped += 1
             sor "I ate before I came."
             t "Liar. You ate {i}yesterday{/i} before you came."
             "She puts the lid back on with a little more force than it needs and pushes the pot into the corner by the kettle, to keep warm, for later, for when I come to my senses."
             t "I'll tell Mama you're on a diet. She'll put the prices up to punish you."
-    "When the pot is done (or shoved aside) she leans on the counter beside me and looks out at the boards."
+            "Then she leans on the counter beside me and looks out at the boards, pointedly not at me."
     "And she stops."
     camera at cam_push(1.2, 3.0)
     "It's a small thing. She doesn't gasp, doesn't point. Her hand just stops on the lid of the pot, and her eyes go down the length of the pier to the end of the boards."
@@ -268,7 +270,7 @@ label ch1_voice_beat:
 label be04:
     hide screen clock
     sor "Mum?"
-    "It comes out of me like air out of a burst bag. I'm on my knees on the booth floor, with my face to the gap in the boards where the canal breathes."
+    "It comes out of me all at once. I'm on my knees on the booth floor, with my face to the gap in the boards where the canal breathes."
     "The water goes quiet. Listening."
     vo "There you are."
     camera at cam_desat
@@ -315,7 +317,7 @@ label ch1_voice_ignore:
     "He says {i}anniversary{/i} the way some men say {i}dessert{/i}."
     sor "The advance office opens at nine. Upstairs at the Customs House."
     cr "Ah. I'm not much of a morning man."
-    "He smiles at that, as if it's a very small private joke. Then he leans in, just a little, until his breath ought to fog the glass. It doesn't."
+    "He smiles at that. Then he leans in, just a little, until his breath ought to fog the glass. It doesn't."
     cr "I'll pay on the night, then. Hold the seat for me, would you, Mr Hale? You strike me as a man who keeps proper time."
     $ clue(11)
     "He knows my name. Of course he does. I sign the tide-ledger every week, and somewhere in this city there are men who'd sell a harbour clerk's name for a lot less than a warm coin."

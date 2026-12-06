@@ -250,7 +250,7 @@ label ch2_oars_look:
     camera at cam_push(1.15, 6.0)
     with dissolve
     play sound "audio/sfx/oars.ogg"
-    show dace at sp_far(0.62) as oarsman with dissolve
+    show dace at sp_far(0.88) as oarsman with dissolve
     "There's a rowing boat out past the end of the pier, a small clinker-built boat of the old Harbour Company type, painted black or so wet it looks black. One man at the oars with his back to me, in a tar-black oilskin with the hood up."
     "He rows the way a clerk adds a column: steady, careful, every stroke the same as the last."
     "He doesn't turn round. But the boat stops, level with the pier, and the man at the oars sits very still with his blades held flat above the water, dripping, as if he's waiting for something."

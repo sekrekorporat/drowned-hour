@@ -208,6 +208,7 @@ screen choice(items):
     style_prefix "choice"
 
     vbox:
+        ypos (dh_choice_y or 440)
         for i in items:
             textbutton i.caption action i.action
 
@@ -416,7 +417,7 @@ screen main_menu():
             text "[config.name!t]":
                 style "main_menu_title"
 
-            text "a Pier Nine story · M1 (Prologue + Chapter 1)":
+            text "a Pier Nine story":
                 style "main_menu_version"
 
 
@@ -427,7 +428,7 @@ style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
-    xsize 280
+    xsize 420
     yfill True
 
     background "gui/overlay/main_menu.png"

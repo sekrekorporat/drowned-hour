@@ -66,7 +66,7 @@ label ch1_fight:
     "It's her. The woman from the forecast. The woman who will stand over me in six nights with that lance, looking down at my body as if it were the end of a very long sentence."
     "Right now, she doesn't look at me at all. She looks back up at the gantry."
     io "{i}Stay in your box, clerk.{/i}"
-    "Her voice is hoarse, like someone who hasn't used it in a while. It is not at all what I expected. It sounds tired."
+    "Her voice is hoarse, rusty with disuse. It is not at all what I expected. It sounds tired."
 
     $ fight_start()
     $ stem("perc", 0.85, 0.1)
@@ -83,7 +83,7 @@ label ch1_fight:
     show cut_wrist at cutin(0.55, 1)
     "Tallied. I've heard the dockers use the word as a curse. I never knew it was a description."
     $ stem("str", 0.8, 0.6)
-    show crane tip at sp_far(0.82) as crane_far behind t2 with dissolve
+    show crane tip at sp_far(0.88) as crane_far behind t2 with dissolve
     "And across the Cut, on the far bank, beyond the running water he can't cross without a boat, a man in a grey coat stands under a lamp with his hands folded on the head of a cane, watching, the way you'd watch a game of chess in a park."
     cr "Miss Marrick. You're trespassing on my clerk."
 
@@ -117,7 +117,7 @@ label ch1_hook_choice:
     camera at cam_reset
     scene bg pier_nine at bgc
     show rain_far
-    show crane tip at sp_far(0.82) as crane_far
+    show crane tip at sp_far(0.88) as crane_far
     show constable at tallied(0.86, 0.82) as t2
     show ione guard at sp_center
     show rain_near
@@ -256,7 +256,7 @@ label ch1_hook_take:
 label ch1_after_choice:
     $ retry_label = None
     "The wardens will want a statement. Ruth will want a report. In a minute the boards will be full of oilskins and questions."
-    "But there's a minute first. Up on the gantry a shadow is moving along the top girder toward the warehouses, slowly, as if it hurts. And at the far end of the Tallow stair the barge's lantern is still lit, where Tamsin said she'd be."
+    "But there's a minute first. Up on the gantry a shadow is moving along the top girder toward the warehouses, slowly. And at the far end of the Tallow stair the barge's lantern is still lit, where Tamsin said she'd be."
     $ menu_key = "ch1_after"
     $ qa_mark("choice2")
     menu:
@@ -355,7 +355,7 @@ label ch1_after_tamsin:
     with dissolve
     play sound "audio/sfx/steps_boards.ogg"
     "I leave the boathook against the booth and run. Not toward it. Away. Like she said."
-    "The Tallow stair is full of wardens coming down. I go up through them like a salmon. At the top, the barge's lantern is lit on its pole, swinging in the wind."
+    "The Tallow stair is full of wardens coming down. I go up through them. At the top, the barge's lantern is lit on its pole, swinging in the wind."
     "She isn't on the barge. She's on the barge stairs, the stone steps that go down from the quay to where the {i}Patience{/i} is moored, sitting on the third step from the bottom with her knees drawn up and her slide rule in her hands."
     show tamsin at sp_left with dissolve
     "She's talking to the step below her. To nobody."
@@ -367,7 +367,7 @@ label ch1_after_tamsin:
     t "Myself. Reckoners talk to themselves. It's how we carry the ones."
     "She puts her hand on the step below her, flat, gently, as if on someone's shoulder, to say {i}wait here a minute{/i}."
     "There's nothing on the step. There never has been, not for me. But she leaves her hand there."
-    t "I heard the bell. I heard three, and I came out, and I couldn't make my legs go down to the pier. I sat here like a stone. Some friend."
+    t "I heard the bell. I heard three, and I came out, and I couldn't make my legs go down to the pier. I sat here and didn't move. Some friend."
     sor "You'd have been in the way. There was a woman with a spear."
     t "A {i}what{/i}?"
     "I tell her. Not everything: not the forecast, not the voice under the boards. The fall, the three men with marks on their wrists, the grey coat on the far bank, the barb an inch from a throat."
@@ -413,12 +413,15 @@ label ch1_forecast2:
     camera at cam_reset
     scene bg pier_nine at bgc
     show rain_far
+    show fg_window at fgpan(1.0)
     show screen clock("03:12")
     with slowfade
     stop music fadeout 3.0
     "I go back to the booth because it's my shift, and because the wardens need a statement, and because some part of me needs to see."
     "At twelve minutes past three, it's there again, by Bollard Nine."
-    show forecast_body at Transform(xalign=0.55, yalign=0.86, alpha=0.75) with dissolve
+    show forecast_far at Transform(alpha=0.7) behind fg_window
+    show forecast_body at Transform(xalign=0.55, yalign=0.86, alpha=0.75) behind fg_window
+    with dissolve
     play sting "audio/music/sting_count.ogg"
     "Me, in my green coat, in the rain, boots to the sky. Ione standing over me with the lance."
     camera at cam_push(1.3, 8.0)
@@ -428,7 +431,9 @@ label ch1_forecast2:
     "The date on my wrist has changed by one. {cps=16}Six nights.{/cps}"
     $ forecast += 1
     "I stand at the window until the echo shivers out at the edges and goes, and then I make a fresh pot of tea, and I don't drink it."
-    hide forecast_body with dissolve
+    hide forecast_body
+    hide forecast_far
+    with dissolve
     hide screen clock
     jump ch1_statement
 

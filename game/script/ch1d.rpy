@@ -51,7 +51,7 @@ label ch1_day:
     nv "My mother's voice saying my name: there. The smell of the booth stove. The seven times table. The colour of Tamsin's scarf. The words to the ferry hymn, all four verses, even the bad one."
     nv "What I had for dinner last night: nothing. Not a blank, exactly. A smooth place, like the patch on a wall where a picture hung for a long time."
     nvl clear
-    nv "I lie there and press on the smooth place as if it were a bruise."
+    nv "I lie there and press on the smooth place."
     nv "Somebody gave me that dinner. Somebody sat across from me while I ate it. I can feel the shape of the chair being full."
     nv "If the hour had been mine alone I don't think I'd mind so much. But nothing in this city is ever only yours. Every hour I lose, I lose a piece of somebody else, too, and they don't know. They'll mention it one day: {i}you remember, the night we had the fish{/i}, and I'll smile and say yes."
     nv "That's the real price of the step-in. Not the hour. The lying afterward."
@@ -95,7 +95,7 @@ label ch1_statement:
     ru "Here's mine. {i}Write it down.{/i} Everything you see out there that you can't explain, you write it in the back of the tide-ledger, with the time, and you leave it in the drawer. I'll read it on my rounds. Nobody else will."
     sor "Even if it sounds mad?"
     ru "Especially if it sounds mad. Mad things are the only ones nobody else writes down."
-    "She finishes her tea in one swallow, the way wardens do, as if somebody might take the cup away."
+    "She finishes her tea in one swallow, the way wardens do."
     ru "The Harbourmaster has asked me for two wardens on every stair in the ward this week. In twelve years he has never asked me for anything. He won't say why. He says {i}it's the anniversary{/i}, as if that were a reason and not a date."
     "She stands and takes her hat off the hook. At the door she stops, the way Tamsin stops at windows."
     ru "That boathook is Office property, Mr Hale."

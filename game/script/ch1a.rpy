@@ -35,7 +35,7 @@ label ch1:
 
     show btamsin at bust_in_left
     t "He paid in coin? Mama, check his temperature."
-    "Tamsin Oduya drops down on the crate beside mine with a stack of ledgers under one arm and a brass slide rule behind her ear like a pencil."
+    "Tamsin Oduya drops down on the crate beside mine with a stack of ledgers under one arm and a brass slide rule behind her ear."
     "She is eighteen, an apprentice reckoner at the Harbourmaster's Office, and the cleverest person on any boat in Merrowgate, which she would tell you herself if you let her, and which would be annoying if it weren't true."
     "Her hair is up in a crown of braids with an office pencil skewered through it. There is a thread of grey in the braid over her left ear, fine as fishing line, that I don't remember being there in the summer."
     $ clue(8)
@@ -61,7 +61,7 @@ label ch1:
     sor "Your hands are freezing."
     t "My hands are reckoner's hands. Every sum balances, and the balance comes out of somewhere." 
     t "Today it came out of my fingers. Tomorrow, my temper. Eat your broth."
-    "She says it the way she says everything about her work: lightly, like a joke she wants you to laugh at so you won't ask the follow-up question."
+    "She says it the way she says everything about her work: lightly, so you won't ask the follow-up question."
     "I eat my broth."
 
     # ---- the Gazette ----
@@ -151,7 +151,7 @@ label ch1:
     "The hands aren't moving."
     "They stand at {b}eleven minutes past three{/b}. Not twelve. Eleven. I'd have thought a man who saved the city at 03:12 would at least stop his watch at the right minute."
     $ clue(12)
-    "Pell sees me looking. He closes the lid gently, as if a child were asleep inside."
+    "Pell sees me looking. He closes the lid gently."
     p "It keeps the only time I need, Mr Hale."
     "Behind his desk there is a small portrait in a brass frame, the only thing in the room that isn't a gauge or a ledger. A girl of about fifteen in a lock-keeper's jacket three sizes too big for her, grinning, holding up a brass key as long as her forearm as if she'd won it at a fair."
     $ clue(13)

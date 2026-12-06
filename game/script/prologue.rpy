@@ -111,7 +111,7 @@ label prologue:
     # ---- 02:44, the last fare ----
     show screen clock("02:44")
     play sound "audio/sfx/steps_boards.ogg"
-    "At a quarter to three, footsteps on the boards. Real ones. The boards answer them, a hollow knock for every stride, the way they have answered every boot that ever came down Pier Nine."
+    "At two forty-four, footsteps on the boards. Real ones. The boards answer them, a hollow knock for every stride, the way they have answered every boot that ever came down Pier Nine."
     "I didn't know until this year that I listen for that. I do. It's the first thing I listen for."
     "A tidewarden comes out of the rain with her hood up and her bell held flat against her hip so it won't ring. Harbourmaster's Office: oilskin cape, brass whistle, a boathook over one shoulder like a fishing rod she has given up on."
     "She's young. Younger than me. The rain runs off the peak of her hood in a single silver string."
@@ -125,17 +125,17 @@ label prologue:
     "Cold. Wet and cold, the way coins ought to be in December. I drop them in the drawer, on top of Dace's rule, and punch her ticket. Ballast opens one eye at the noise of the punch and shuts it again in disgust."
     tw "You're the clerk who never rings."
     sor "I'm the clerk who's never needed to."
-    tw "Deputy Calloway's orders: anything on the water, you ring the booth bell three times and you stay in the booth. There's a bell on every booth on the lower piers, and only one that's never been pulled."
+    tw "There's a bell on every booth on the lower piers, and only one that's never been pulled."
     show insert bell_rope with insert_in
     show insert_dim
     "She nods past me at it. A brass bell on an iron bracket above the window, its rope coming in through a hole in the frame and tied off on a cleat by my elbow so the wind can't play it."
     hide insert_dim
     hide insert bell_rope with insert_in
     "There's verdigris on the knot. I've never touched it."
-    tw "Deputy Calloway's orders, from this week. Anyone on the boards after midnight sees anything they don't like the look of, they pull that rope and keep pulling. Someone'll come."
+    tw "Deputy Calloway's orders, from this week: anything on the water, you pull that rope three times and you stay in the booth. Someone'll come."
     sor "Anything?"
     tw "Anything."
-    "She says it carefully, like someone handing over a parcel that somebody else has wrapped."
+    "She says it carefully."
     sor "This is about the courier."
     "It was in the {i}Lampwick Gazette{/i} last week, at the bottom of page three, under a notice about the price of lamp oil. {i}Young man drowned at the Lampwick landing. Believed to have slipped.{/i}"
     "I read it on the noodle barge at breakfast. I thought: the Lampwick landing is just across the water from me. Then I thought about my noodles."
@@ -158,7 +158,7 @@ label prologue:
     show screen clock("02:51")
     stop music fadeout 4.0
     "At nine minutes to three, the rain changes key."
-    "I can't tell you how. It's the kind of thing you only notice when you've listened to it every night for a year. A note drops out. The harbour holds its breath, very slightly, like someone who has heard a step on the stair."
+    "I can't tell you how. It's the kind of thing you only notice when you've listened to it every night for a year. A note drops out. The harbour holds its breath, very slightly."
     camera at cam_whip(-420, 0.5)
     play sound "audio/sfx/whoosh.ogg"
     scene bg canal_night at bgc
@@ -184,6 +184,7 @@ label prologue:
     "Echoes don't do that."
 
     $ menu_key = "pro_step"
+    $ dh_choice_y = 610
     $ qa_mark("choice")
     menu:
         "Step into the echo.":
@@ -400,7 +401,7 @@ label pro_forecast:
     show rain_glass
     show fg_window at fgpan
     with dissolve
-    "The 03:00 has gone. I watch her lamps shrink down the harbour toward Stockade Quay until the rain closes over them like a lid."
+    "The 03:00 has gone. I watch her lamps shrink down the harbour toward Stockade Quay until the rain closes over them."
     "Closing up takes eleven minutes. I know because I've done it three hundred and some nights, and Dace did it for eleven years before me, and nobody in all that time has found a way to make it take ten."
     "Takings out of the drawer. Silver in the canvas bag, copper in the leather one. Forty-one fares in the tide-ledger, in the column marked RECEIVED. One cake in a hatbox, not charged."
     play sound "audio/sfx/paper.ogg"
@@ -424,7 +425,7 @@ label pro_forecast:
     with dissolve
     play sound "audio/sfx/steps_boards.ogg"
     "My boots on the boards. Every step answered."
-    "I catch myself counting them, for no reason, like counting change twice in a strange shop."
+    "I catch myself counting them, for no reason."
     "The chain is cold and heavy and smells of the harbour. I hook it. I turn to go back to the booth."
     "And because Ballast was looking, I look at the pier."
     show screen clock("03:12")

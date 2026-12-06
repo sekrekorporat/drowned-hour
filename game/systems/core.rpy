@@ -76,6 +76,7 @@ init -20 python:
             dh_log("menu %s -> %s" % (store.menu_key, choices[idx][0]))
             v = choices[idx][1]
             store.dh_timed = 0.0
+            store.dh_choice_y = 0
             return getattr(v, "value", v)
         _old_window = store._window
         store._window = False
@@ -85,6 +86,7 @@ init -20 python:
             store._window = _old_window
             store.dh_timed = 0.0
             store.dh_timed_default = 0
+            store.dh_choice_y = 0
 
     def qa_take(name):
         dh_log("QA_READY " + name)

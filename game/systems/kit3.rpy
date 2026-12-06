@@ -138,6 +138,7 @@ transform on_bridge:
 ## ---------------- timed choice ----------------
 ## $ dh_timed = 5.0 ; $ dh_timed_default = 0  before a menu: the choice screen shows a countdown bar and takes the
 ## default option when it runs out. dh_menu() resets both after the menu.
+default dh_choice_y = 0  # a one-menu override of the choice band height (when a figure's head sits at 440)
 default dh_timed = 0.0
 default dh_timed_default = 0
 
