@@ -211,6 +211,18 @@ screen choice(items):
         for i in items:
             textbutton i.caption action i.action
 
+    ## Round 3: timed choice (set piece ③). A countdown bar under the options; when it runs out the default is taken.
+    if dh_timed:
+        $ _dh_def = items[min(dh_timed_default, len(items) - 1)].action
+        frame:
+            background None
+            xalign 0.5 ypos 470 xsize 760
+            vbox:
+                spacing 6
+                bar value AnimatedValue(0.0, dh_timed, dh_timed, dh_timed) xsize 760 ysize 14 left_bar Solid("#d9b26a") right_bar Solid("#2a2a2a80")
+                text "decide" size dh_tsz(18) color "#d9b26a" xalign 0.5 kerning 6
+        timer dh_timed action _dh_def
+
 
 style choice_vbox is vbox
 style choice_button is button
@@ -320,6 +332,9 @@ screen navigation():
             textbutton _("Main Menu") action MainMenu()
 
         textbutton _("Lost & Found") action ShowMenu("lost_found")
+
+        if persistent.almanac or not main_menu:
+            textbutton _("Almanac") action ShowMenu("almanac")
 
         textbutton _("Music Room") action ShowMenu("music_room")
 

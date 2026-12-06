@@ -445,14 +445,8 @@ label ch1_dawn:
     "Six nights."
     window hide
     stop amb fadeout 3.0
-    play music "audio/music/main_theme.ogg" fadein 2.0
+    stop music fadeout 3.0
     scene black with slowfade
-    show screen chapter_card("END OF M1", "Next: Night Two, “Settling”", "Thank you for playing the first playable build.")
-    $ qa_mark("ending")
-    pause 6.0
-    hide screen chapter_card with slowfade
-    $ dh_ending("M1")
-    $ persistent.tickets = (persistent.tickets or set()) | {"M1"}
-    $ be_found = len([x for x in persistent.tickets if x.startswith("BE")])
-    centered "{size=34}THE DROWNED HOUR{/size}{p}{size=24}M1 · Prologue + Chapter One{p}Bad ends found: [be_found] / 4 in this build. Visit the Lost & Found from the title screen.{/size}"
-    return
+    # Night 1 ends here: the M1 milestone is still logged (the 8 Night 1 test paths stop at it).
+    $ dh_milestone("M1")
+    jump ch2

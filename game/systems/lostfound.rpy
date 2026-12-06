@@ -11,6 +11,9 @@ init python:
         ("BE02", "Warm Coin", "A coin from a cold hand that stays warm is a debt. Give it back."),
         ("BE03", "Unarmed",   "Never step between them empty-handed. Carry the hook."),
         ("BE04", "Curiosity", "Echoes repeat. They never say your name. If something does, don't answer."),
+        ("BE05", "After Two", "After two, keep your eyes on your tea. What rows past is not rowing for you."),
+        ("BE06", "Punched",   "A punched ticket is an invitation. Punch only for the ones you'd let into your house."),
+        ("BE07", "Too Early", "Rash reckoning kills. Never hand a reckoner a sum she can't afford."),
     ]
     BE_NAMES = dict((k, n) for (k, n, r) in BADENDS)
     BE_RULES = dict((k, r) for (k, n, r) in BADENDS)
@@ -87,8 +90,10 @@ screen lost_found():
             spacing 14
             text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size 24
             text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size dh_tsz(22) color "#b8c7c6"
-            if "M1" in (persistent.endings or set()):
-                text "Milestone: Night 1 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
+            if "N2" in (persistent.endings or set()):
+                text "Milestone: Night 2 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
+            elif "M1" in (persistent.endings or set()):
+                text "Milestone: Night 1 finished (not counted as an ending)." size dh_tsz(22) color "#d9b26a"
             hbox:
                 spacing 40
                 for col in (ALL_ENDINGS[:14], ALL_ENDINGS[14:]):

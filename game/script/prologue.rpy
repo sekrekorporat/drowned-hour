@@ -25,6 +25,13 @@ label start:
     $ fight_stop(0.5)
     camera at cam_reset
     scene black
+    if DH_AUTOPLAY in AUTOSTART or DH_START:
+        # QA harness: start at a later night with the stats a Night 1 path would leave
+        python:
+            _dh_lbl, _dh_seed = AUTOSTART.get(DH_AUTOPLAY, (DH_START, _N1_IONE))
+            for _k, _v in _dh_seed.items():
+                setattr(store, _k, _v)
+        jump expression _dh_lbl
     pause 1.0
     jump prologue
 

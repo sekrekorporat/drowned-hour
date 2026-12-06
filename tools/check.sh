@@ -30,12 +30,15 @@ if [ -n "$missing" ]; then say "CLUES missing:$missing"; fail=1; else say "CLUES
 
 [ "${1:-}" = quick ] && { [ $fail = 0 ] && say "ALL OK (quick)" || say "FAILED"; exit $fail; }
 
-say "== autoplay (every M1 path must reach its ending)"
-declare -A expect=( [main_ione]=M1 [main_tamsin]=M1 [be01]=BE01 [be02]=BE02 [be03]=BE03 [be04]=BE04 [pro_booth]=M1 [ch1_nothungry]=M1 )
-for path in main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry; do
+say "== autoplay (every path must reach its ending; Night 1 paths stop at M1, Night 2 paths at N2)"
+# n2_main plays from Start through Night 1 into Night 2; n2s/n2_tamsin/n2_ask/be05-07 start at Night 2 with seeded stats.
+declare -A expect=( [main_ione]=M1 [main_tamsin]=M1 [be01]=BE01 [be02]=BE02 [be03]=BE03 [be04]=BE04 [pro_booth]=M1 [ch1_nothungry]=M1
+                    [n2_main]=N2 [n2s]=N2 [n2_tamsin]=N2 [n2_ask]=N2 [be05]=BE05 [be06]=BE06 [be07]=BE07 )
+for path in main_ione main_tamsin be01 be02 be03 be04 pro_booth ch1_nothungry n2_main n2s n2_tamsin n2_ask be05 be06 be07; do
   out=/tmp/dhcheck/$path; rm -rf "$out"; mkdir -p "$out"
+  tmo=${DH_TIMEOUT:-180}; [ $path = n2_main ] && tmo=${DH_TIMEOUT_LONG:-420}
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
-      timeout -k 10 ${DH_TIMEOUT:-180} xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+      timeout -k 10 $tmo xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
   got=$(grep -oE "^ENDING $path [A-Z0-9]+" "$out/autoplay.log" 2>/dev/null | awk '{print $3}' | tail -1)
   menus=$(grep -c '^menu ' "$out/autoplay.log" 2>/dev/null)
   if [ "$got" = "${expect[$path]}" ]; then say "  $path -> $got  ok ($menus menus)"

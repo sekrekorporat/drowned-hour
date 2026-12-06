@@ -28,7 +28,31 @@ init -20 python:
         "be04": {"ch1_voice": 1},
         "pro_booth":   {"pro_step": 1},
         "ch1_nothungry": {"ch1_noodles": 2},
+        # Night 2 (round 3). n2_main plays from Start to the Night 2 end card; the others start at Night 2 with the
+        # stats a Night 1 path would leave (AUTOSTART), so each stays well under a minute.
+        "n2_main":   {},
+        "n2s":       {},
+        "n2_tamsin": {"ch2_tell": 1},
+        "n2_ask":    {"ch2_morning": 1, "ch2_baker": 1, "ch2_bite": 1, "ch2_timed": 1},
+        "be05": {"ch2_oars": 1, "ch2_follow": 1},
+        "be06": {"ch2_punch": 1},
+        "be07": {"ch2_tell": 1},
     }
+    # Night 1 stats a path would carry into Night 2 (main_ione: tamsin_bond 1, ione_trust 1; main_tamsin: bond 2).
+    _N1_IONE = {"tamsin_bond": 1, "ione_trust": 1, "has_hook": True, "drowned": 1, "forecast": 2, "ch1_choice": "ione"}
+    _N1_TAMSIN = {"tamsin_bond": 2, "ione_trust": 0, "has_hook": True, "drowned": 1, "forecast": 2, "ch1_choice": "tamsin"}
+    AUTOSTART = {"n2s": ("ch2", _N1_IONE), "n2_tamsin": ("ch2", _N1_TAMSIN), "n2_ask": ("ch2", _N1_TAMSIN),
+                 "be05": ("ch2", _N1_IONE), "be06": ("ch2", _N1_IONE), "be07": ("ch2", _N1_IONE)}
+    # Paths that play on past the Night 1 milestone (every other path stops there, as in M1).
+    PAST_M1 = set(["n2_main"]) | set(AUTOSTART)
+    DH_START = os.environ.get("DH_START", "")
+
+    def dh_milestone(mid):
+        """A milestone (end of a night) is logged like an ending; autoplay paths that end there stop."""
+        persistent.endings = (persistent.endings or set()) | {mid}
+        dh_log("ENDING %s %s" % (DH_AUTOPLAY or "-", mid))
+        if DH_AUTOPLAY and not DH_QA and DH_AUTOPLAY not in PAST_M1:
+            renpy.quit()
 
     def dh_log(msg):
         try:
@@ -51,6 +75,7 @@ init -20 python:
             idx = min(idx, len(choices) - 1)
             dh_log("menu %s -> %s" % (store.menu_key, choices[idx][0]))
             v = choices[idx][1]
+            store.dh_timed = 0.0
             return getattr(v, "value", v)
         _old_window = store._window
         store._window = False
@@ -58,6 +83,8 @@ init -20 python:
             return renpy.display_menu(items, **kwargs)
         finally:
             store._window = _old_window
+            store.dh_timed = 0.0
+            store.dh_timed_default = 0
 
     def qa_take(name):
         dh_log("QA_READY " + name)
@@ -84,7 +111,7 @@ init -20 python:
         config.exception_handler = _dh_exc
 
     # QA marks that open a title-menu screen (they crashed unseen in round 1: every one is now in check.sh).
-    MENU_MARKS = {"lostfound": "lost_found", "musicroom": "music_room", "credits": "credits"}
+    MENU_MARKS = {"lostfound": "lost_found", "musicroom": "music_room", "credits": "credits", "almanac": "almanac"}
 
     def dh_qa_seed():
         # the QA persistent has 2 endings + 1 claim ticket, so the lists are not empty

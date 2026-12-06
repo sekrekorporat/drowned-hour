@@ -102,3 +102,58 @@ label skit_BE04:
     bal "{i}Mrrrrp.{/i}"
     w "Keep your eyes on your tea, Mister Clerk. Just for that one minute. Then you can look at anything you like."
     return
+
+## ---------------- Night 2 bad ends (round 3) ----------------
+
+label skit_BE05:
+    show wren deadpan at wren_bounce
+    w "Ding ding! Item zero-zero-zero-five: one night clerk, found floating, face down, halfway to the sea wall. Contents: one cup of tea, undrunk. A tragedy in two parts."
+    sor "He pointed at the seat. He wanted me in the boat."
+    w "He wanted you to {i}let him go past.{/i} Everybody's boat looks like it has a seat in it, Mister Clerk, if you stare at it long enough."
+    sor "He had a pencil behind his ear. Chewed. I know somebody who chewed his pencils like that."
+    "Wren's toy piano stops. She looks at the drawer under the counter, the one with the rules pinned inside it, and doesn't say anything for a while."
+    $ qa_mark("skit")
+    w "Lots of people chew pencils."
+    w "Here's the rule, and it was in your drawer the whole time, in very nice handwriting: after two, keep your eyes on your tea. What rows past at two o'clock isn't rowing {i}for{/i} you. It's rowing for itself, every night, and it's got a long way to go."
+    w "Whoever wrote that rule wrote it for you, you know. Specially. People don't pin rules in drawers for strangers."
+    show wren delight at wren_bounce
+    w "Ballast, stamp him! Wet ink, wet clerk, it's all the same to you."
+    play sound "audio/sfx/drawer.ogg"
+    bal "Mrrp."
+    return
+
+label skit_BE06:
+    show wren deadpan at wren_bounce
+    w "Ding ding! Item zero-zero-zero-six: one night clerk, emptied, very politely. Contents: nothing at all from the night of the second. Not even the tea."
+    sor "It was a valid ticket. The regulations say—"
+    w "The regulations were written by the living, for the living, about people who make noise when they walk on a deck."
+    sor "I punched hers. Ione's. That was fine."
+    w "That was {i}you deciding.{/i} You looked at her and you decided she could come into your boat. It's the same as opening your front door. That's all a punch is. That's all it's ever been."
+    $ qa_mark("skit")
+    w "Here's the rule: a punched ticket is an invitation. Punch only for the ones you'd let into your house."
+    w "On a pier, he has to be careful. On a vessel, with a ticket, he's a passenger. And there's nothing in this city that can put a paying passenger off a boat, Mister Clerk. Not a lance. Not a lady. Not you."
+    "She leans on the counter, the jacket sleeves sliding down over her hands."
+    w "He said thank you, didn't he. He always says thank you."
+    show wren delight at wren_bounce
+    w "Ballast! Stamp! And then wash your paw, he touched it."
+    play sound "audio/sfx/drawer.ogg"
+    bal "Mrp."
+    return
+
+label skit_BE07:
+    show wren deadpan at wren_bounce
+    w "Ding— no. No ding for this one."
+    "The toy piano doesn't play. Ballast gets up from the counter and goes and sits in the corner, facing the wall."
+    sor "I wanted her to know. She's the only one who could—"
+    w "She {i}could{/i}. That's the trouble with reckoners, Mister Clerk. Tell a reckoner a sum that doesn't balance, and she'll balance it. She can't not. It's what she is."
+    sor "She paid for it."
+    w "She paid with what she had left. And she didn't have much left. Did you see her hair? Did you feel her hands? That girl's been paying for something for years, a little bit every night, and you handed her a bill she couldn't afford."
+    $ qa_mark("skit")
+    w "Here's the rule: rash reckoning kills. Never hand a reckoner a sum she can't afford. Wait till she's strong enough to carry it, and till she's not carrying it alone."
+    "Wren looks at the claim ticket in her hand for a long time before she gives it to me."
+    w "She'd forgive you, you know. That's the worst bit. Go back and be slower."
+    show wren delight at wren_bounce
+    w "Ballast. Gently."
+    play sound "audio/sfx/drawer.ogg"
+    bal "{i}Mrp.{/i}"
+    return
