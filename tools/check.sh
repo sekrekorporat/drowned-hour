@@ -52,6 +52,17 @@ for mark in lostfound musicroom credits; do
   else say "  $mark -> ${exc:-no screenshot}  FAIL; see $out/run.log"; fail=1; fi
 done
 
+say "== every game-menu screen on the PHONE layout (round 2 shipped a phone-only crash on 5 of them)"
+out=/tmp/dhcheck/menus_phone; rm -rf "$out"; mkdir -p "$out"
+( cd "$SDK" && DH_QA=menus DH_VARIANT=phone DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
+    timeout -k 10 240 xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+n=$(grep -c "^QA_READY menu_" "$out/autoplay.log" 2>/dev/null); n=${n:-0}
+exc=$(grep -h "EXCEPTION" "$out/autoplay.log" 2>/dev/null | head -1)
+stems=$(grep -h "^QA_STEMS" "$out/autoplay.log" 2>/dev/null | tail -1)
+if [ "$n" -ge 7 ] && grep -q "^QA_DONE menus" "$out/autoplay.log" && [ -z "$exc" ] && ! printf '%s' "$stems" | grep -q "ogg"; then
+  say "  $n screens opened on the phone layout  ok ($stems)"
+else say "  phone menus: $n screens, ${exc:-no exception logged}, ${stems:-no stem line}  FAIL; see $out/run.log"; fail=1; fi
+
 say "== exceptions in any run log"
 exc=$(grep -l "EXCEPTION" /tmp/dhcheck/*/autoplay.log 2>/dev/null)
 if [ -n "$exc" ]; then say "  EXCEPTION in: $exc"; fail=1; else say "  none"; fi

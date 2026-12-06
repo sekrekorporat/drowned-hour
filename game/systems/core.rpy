@@ -91,12 +91,49 @@ init -20 python:
         persistent.endings = (persistent.endings or set()) | {"BE01", "BE03", "M1"}
         persistent.tickets = (persistent.tickets or set()) | {"BE01", "BE03"}
 
+    # Round 3: DH_QA=menus opens every game-menu screen in one launch, in game (so History and Save exist too).
+    # Native: one shot per screen (menu_<key>.png); web: one console line "DH QA_READY menu_<key>" per screen.
+    MENU_SEQ = [("History", "history"), ("Save", "save"), ("Load", "load"), ("Preferences", "preferences"),
+                ("Lost & Found", "lost_found"), ("Music Room", "music_room"), ("Credits", "credits"),
+                ("Almanac", "almanac")]
+    def _dh_menu_key(title):
+        for (t, scr) in MENU_SEQ:
+            if t == title:
+                return scr
+        return title.lower().replace(" ", "_").replace("&", "and")
+    def qa_menu_next(title):
+        keys = [scr for (t, scr) in MENU_SEQ if renpy.has_screen(scr)]
+        k = _dh_menu_key(title)
+        if k in keys and keys.index(k) + 1 < len(keys):
+            return keys[keys.index(k) + 1]
+        return None
+    def qa_menu_ready(title):
+        k = _dh_menu_key(title)
+        if k == "music_room":
+            mr_fight()   # play track 4 (3 stems); leaving the screen must silence them
+        if not renpy.emscripten:
+            try:
+                renpy.screenshot(os.path.join(DH_OUT, "menu_%s.png" % k))
+            except Exception:
+                pass
+        dh_log("QA_READY menu_" + k)
+    def qa_menus_done():
+        st = ",".join("%s=%s" % (c, renpy.music.get_playing(channel="stem_" + c) or "-") for c in ("perc", "str", "lead"))
+        dh_log("QA_STEMS after music room: " + st)
+        dh_log("QA_DONE menus")
+        if not renpy.emscripten:
+            os._exit(0)
+        return True
+
     # No empty say window under a choice menu (round 1 showed an empty text box under every choice).
     config.choice_empty_window = None
 
 define menu = dh_menu
 default menu_key = ""
 default dh_autoskip = False
+
+screen qa_menus_go():
+    timer 5.0 action ShowMenu("history")
 
 screen qa_snap(name):
     timer 3.5 action Function(qa_take, name)

@@ -451,8 +451,14 @@ init python:
         gui.choice_button_width = 1240
         gui.choice_button_text_size = 30
 
-        gui.navigation_spacing = 20
+        ## Round 3 (QA 02 S2): 9-10 nav buttons at 20 px spacing ran into the screen title and Return on phones.
+        gui.navigation_spacing = 0
         gui.pref_button_spacing = 10
+        gui.slot_button_text_size = 24
+        gui.slot_button_width = 400
+        gui.slot_button_height = 250
+        gui.file_slot_cols = 2
+        gui.file_slot_rows = 2
 
         gui.history_height = 190
         gui.history_text_width = 690

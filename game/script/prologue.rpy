@@ -12,6 +12,9 @@ label main_menu:
     return
 
 label start:
+    if DH_QA == "menus":
+        $ dh_qa_seed()
+        show screen qa_menus_go
     if DH_AUTOPLAY:
         $ dh_autoskip = True
         $ _preferences.skip_unseen = True

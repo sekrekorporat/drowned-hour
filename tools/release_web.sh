@@ -24,6 +24,19 @@ if 'dh-rotate' not in s:
 PY
 rm -f "$OUT/drowned-hour-web.zip"; ( cd "$WEB" && zip -qr "$OUT/drowned-hour-web.zip" . )
 echo "web build: $WEB ($(du -sh "$WEB" | cut -f1))"
+# Round 3 (MUST 1): before publishing, open every game-menu screen on a touch phone (844x390) in the LOCAL build.
+# A Ren'Py exception or a missing screen stops the release. DH_SKIP_MENUS=1 skips it (not for shipping builds).
+if [ "${1:-}" != "--push-only" ] && [ "${DH_SKIP_MENUS:-0}" != 1 ]; then
+  PORT=${DH_MENU_PORT:-8765}
+  ( cd "$WEB" && exec python3 -m http.server "$PORT" --bind 127.0.0.1 ) > "$OUT.http.log" 2>&1 &
+  HTTP=$!; sleep 1
+  MOUT=${DH_MENU_OUT:-$OUT/menus}
+  if ! HOME=/tmp/pwhome python3 "$ROOT/tools/webqa/dh_menus.py" "http://127.0.0.1:$PORT/" "$MOUT" 844x390; then
+    kill $HTTP 2>/dev/null; echo "menu check FAILED: not publishing (shots + log in $MOUT)"; exit 1
+  fi
+  kill $HTTP 2>/dev/null
+  echo "menu check ok: shots in $MOUT"
+fi
 [ "${1:-}" = "--no-push" ] && exit 0
 export HOME=$REAL_HOME   # git needs the real ~/.gitconfig (gh credential helper)
 SHA=$(git -C "$ROOT" rev-parse --short HEAD)

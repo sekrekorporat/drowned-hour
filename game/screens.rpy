@@ -507,6 +507,12 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
 
+    ## QA (round 3): DH_QA=menus walks every game-menu screen in one launch (native shot + web console line each).
+    if DH_QA == "menus":
+        $ _dh_qn = qa_menu_next(title)
+        timer 2.5 action Function(qa_menu_ready, title)
+        timer 8.0 action (ShowMenu(_dh_qn) if _dh_qn else Function(qa_menus_done))
+
 
 style game_menu_outer_frame is empty
 style game_menu_navigation_frame is empty
@@ -1585,6 +1591,14 @@ style game_menu_outer_frame:
 style game_menu_navigation_frame:
     variant "small"
     xsize 340
+
+style navigation_button_text:
+    variant "small"
+    size 26
+
+style game_menu_label:
+    variant "small"
+    ysize 110
 
 style game_menu_content_frame:
     variant "small"
