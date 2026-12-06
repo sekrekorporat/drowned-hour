@@ -151,4 +151,11 @@ Cosmetic, not ranked: Extras → Credits still heads the list "THE DROWNED HOUR 
 
 ## check.sh on the clean worktree (/work/vn-wt/qa03, origin/main 4030a9e)
 
-(filled in below when the run ends; log `qa_work/check_qa.log`)
+Run inside heavyq (ticket vn-qa03) 19:22:15–19:51:29, `nice -n 10`, log `qa_work/check_qa.log`: **ALL OK**, exit 0.
+- lint ok (1,312 blocks, 25,984 words), banned terms ok, clues ok (1–17, 19).
+- 15/15 autoplay paths reach their ending with the new timeouts: main_ione, main_tamsin, pro_booth, ch1_nothungry
+  → M1; be01–be07 → their BE; n2_main (14 menus), n2s, n2_tamsin, n2_ask → N2.
+- staged hits 52, unsounded 0; credits index 215 assets, 0 missing.
+- title-menu screens 3/3; phone-layout game-menu screens 8/8, stems after Music Room none; 0 exceptions.
+- check.sh does not catch bugs 1–3 above: it never takes "Try again", never looks at what is on screen at the same
+  time (two Cranes), and its menu pass runs on the phone layout only.
