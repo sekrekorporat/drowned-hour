@@ -65,7 +65,7 @@ label badend(eid):
     scene bg booth at bgc
     show black onlayer master as dim:
         alpha 0.45
-    show wren at sp_right with dissolve
+    show bwren at bust_in_right
     play music "audio/music/wren_waltz.ogg" fadein 1.0
     $ renpy.call("skit_" + eid)
     $ qa_mark("skit")
@@ -77,6 +77,8 @@ label badend(eid):
     menu:
         "Try again from the last choice" if retry_label:
             stop music fadeout 1.0
+            if dh_last_clock:
+                show screen clock(dh_last_clock)
             $ renpy.jump(retry_label)
         "Return to the title":
             $ renpy.full_restart()

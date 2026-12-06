@@ -7,13 +7,18 @@ def paper(w, h, base=(14, 20, 24), a=228):
     for k in range(w * h // 18):
         x, y = random.randrange(w), random.randrange(h); r, g, b, al = px[x, y]; v = random.randint(-6, 6); px[x, y] = (max(0, r + v), max(0, g + v), max(0, b + v), al)
     return im
-# textbox: ticket band with perforated top edge
-w, h = 1280, 200
-tb = paper(w, h); d = ImageDraw.Draw(tb)
-for x in range(8, w, 22): d.ellipse([x - 5, -5, x + 5, 5], fill=(0, 0, 0, 0))
-d.line([(0, 12), (w, 12)], fill=(201, 168, 104, 200), width=2); d.line([(0, h - 8), (w, h - 8)], fill=(201, 168, 104, 90), width=1)
-d.line([(170, 26), (170, h - 20)], fill=(201, 168, 104, 60), width=1)
-# (round 2: the "PIER NINE · NIGHT FERRY · ADMIT ONE" strip went: 12 px at ~1.9:1, it overlapped the quick menu)
+# textbox (round 3): a 150 px band whose top 40 px fade to alpha 0, so no hard rule crosses the figures above it
+def textband(w, h, fade=40, a=228):
+    im = paper(w, h, a=a); px = im.load()
+    for y in range(min(fade, h)):
+        k = (y / fade) ** 1.6
+        for x in range(w):
+            r, g, b, al = px[x, y]; px[x, y] = (r, g, b, int(al * k))
+    d = ImageDraw.Draw(im)
+    d.line([(0, h - 8), (w, h - 8)], fill=(201, 168, 104, 90), width=1)
+    return im
+w, h = 1280, 150
+tb = textband(w, h)
 tb.save(G + "/textbox.png")
 # namebox: a punched ticket
 nb = paper(220, 44, (201, 168, 104), 245); d = ImageDraw.Draw(nb)
@@ -35,7 +40,7 @@ print("ui ok")
 import os
 P = G + "/phone"
 os.makedirs(P + "/button", exist_ok=True)
-Image.open(G + "/textbox.png").resize((1280, 240), Image.LANCZOS).save(P + "/textbox.png")
+textband(1280, 240, fade=56).save(P + "/textbox.png")
 Image.open(G + "/nvl.png").save(P + "/nvl.png")
 for state in ("idle", "hover"):
     Image.open(G + f"/button/choice_{state}_background.png").resize((1240, 84), Image.LANCZOS).save(P + f"/button/choice_{state}_background.png")

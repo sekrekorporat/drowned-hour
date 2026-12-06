@@ -88,7 +88,8 @@ label ch2_barge:
             t "You can't read it."
             sor "I can add. You're carrying a seven that isn't there."
             "She looks. She swears, in her mother's language, the word Abena uses when the gas goes out."
-            "We work it together for half an hour. I add; she tells me what the numbers are, and won't tell me what they're {i}for{/i}. The bowl empties without either of us noticing. At the end the bottom line comes out to something she stares at for a long time, and then closes the book on."
+            "We work it together for half an hour. I add; she tells me what the numbers are, and won't tell me what they're {i}for{/i}."
+            "The bowl empties without either of us noticing. At the end the bottom line comes out to something she stares at for a long time, and then closes the book on."
             t "Thank you."
             "She says it to the cover of the ledger, not to me. But her shoulders have come down from round her ears, and when she hands the pencil back her fingers are a little warmer."
         "Leave the ledgers. Ask her what the Gazette map means.":
@@ -151,6 +152,7 @@ label ch2_told:
     jump ch2_settle_talk
 
 label be07:
+    hide screen clock
     $ store.retry_label = "ch2_tell_beat"
     "So I tell her. All of it: the bollard, the coat, the boots, the date on the wrist, Ione standing over me with the lance."
     "Tamsin doesn't say anything. She puts the bowl down. She pulls the ledger back onto her knee and opens it to a clean page, and she starts to write, fast, in figures I can't read."
@@ -205,7 +207,8 @@ label ch2_towpath:
     "At twenty to five, the door opens."
     show baker as echo_baker at Transform(xalign=0.62, yalign=1.0), ghost
     play echo "audio/music/echo_layer.ogg" fadein 1.5 volume 0.6
-    "Nobody else on the towpath turns their head. A woman with a basket walks straight through the space where he is standing. He's a broad man, floury to the elbows, in a cap and a long apron, and he comes out backwards, pulling the door shut with his hip, because both his hands are full."
+    "Nobody else on the towpath turns their head. A woman with a basket walks straight through the space where he is standing."
+    "He's a broad man, floury to the elbows, in a cap and a long apron, and he comes out backwards, pulling the door shut with his hip, because both his hands are full."
     show insert loaf with insert_in
     show insert_dim
     "A loaf. A round cottage loaf with a cross cut deep in the top, wrapped in brown paper, with a word written on the paper in pencil that I can't read from here."

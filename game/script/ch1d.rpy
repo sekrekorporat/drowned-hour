@@ -12,12 +12,14 @@ label ch1_day:
     play amb "audio/sfx/amb_water.ogg" fadein 3.0 volume 0.5
     "By day Merrowgate pretends it was never drowned."
     "The Customs Stair lets out onto Stockade Quay among fish-carts and coal lighters and clerks in good boots, and the sun, when there is sun, lies on the water as if it were something you could drink."
-    "You have to know where to look. The high-water line runs along every wall in the lower wards at the height of a tall man's hat, a brown stripe no limewash will cover. Above it the city is ordinary. Below it, every door was hung twelve years ago in the same month by the same three carpenters, and you can tell, because they all stick in the same weather."
+    "You have to know where to look. The high-water line runs along every wall in the lower wards at the height of a tall man's hat, a brown stripe no limewash will cover."
+    "Above it the city is ordinary. Below it, every door was hung twelve years ago in the same month by the same three carpenters, and you can tell, because they all stick in the same weather."
     "I walk under the stripe the whole way home. Most people in the lower wards do. We learned to stoop before we learned to stop noticing."
     camera at cam_whip(-300, 0.5)
     play sound "audio/sfx/whoosh.ogg"
     "Halfway along the quay, a gang of children is playing Gates."
-    "Every child in the lower wards knows Gates. One of them is the Harbourmaster. He stands on a bollard with his arms out like a lock-gate, and the others run up and down the quay, and he counts slowly to twelve, and on twelve he shouts {i}shut!{/i} and brings his arms down."
+    "Every child in the lower wards knows Gates. One of them is the Harbourmaster."
+    "He stands on a bollard with his arms out like a lock-gate, and the others run up and down the quay, and he counts slowly to twelve, and on twelve he shouts {i}shut!{/i} and brings his arms down."
     "Whoever is on the wrong side of the bollards when the arms come down has to lie flat on the stones and be drowned until the next round."
     "A girl in a docker's jacket is the Harbourmaster this morning. She counts. {i}Nine. Ten. Eleven.{/i}"
     "{i}Shut!{/i}"
@@ -69,11 +71,12 @@ label ch1_statement:
     play amb "audio/sfx/amb_rain_harbour.ogg" fadein 2.0 volume 0.7
     play sound "audio/sfx/door.ogg"
     "Ruth Calloway takes statements the way other people take soundings: quickly, without fuss, and with the clear expectation that the bottom is further down than you think."
-    show ruth write at sp_right with dissolve
+    show bruth at bust_in_right
     "She hangs her sou'wester on the hook where Dace's used to hang, pours herself a cup from the pot I made and didn't drink, and sits on the stool with her notebook on her knee and her pencil already moving."
     ru "From the top, Mr Hale. Leave out what you think. Give me what you saw."
     "So I give her what I saw. Some of it."
-    "A woman fell from the gantry. Three men came for her. She fought them with a whaler's lance. One of them went into the water; the other two walked away up the boards. She went up the iron and away. I rang the bell three times, as you said, and then I took the boathook from its corner by the door and went out."
+    "A woman fell from the gantry. Three men came for her. She fought them with a whaler's lance. One of them went into the water; the other two walked away up the boards."
+    "She went up the iron and away. I rang the bell three times, as you said, and then I took the boathook from its corner by the door and went out."
     "I don't tell her about the voice under the boards. I don't tell her about the thing by Bollard Nine that wears my coat. You can't put that in a notebook. You can't put it in a {i}city{/i}."
     ru "The three men. Marks on the wrists, you said."
     sor "Like a bracelet pulled too tight. And the one who went in didn't drown. He went under and stayed under, but he didn't drown."
@@ -98,7 +101,7 @@ label ch1_statement:
     ru "That boathook is Office property, Mr Hale."
     sor "I'll put it back."
     ru "You'll keep it by your hand until the week's out, and that's an order from the deputy harbourmaster. Lock the door behind me."
-    hide ruth with dissolve
+    hide bruth with dissolve
     play sound "audio/sfx/door.ogg"
     "I lock the door behind her."
     "Then I take down the tide-ledger and turn it over, and open it from the back, where the pages are clean."

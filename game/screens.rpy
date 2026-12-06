@@ -215,9 +215,10 @@ screen choice(items):
     if dh_timed:
         $ _dh_def = items[min(dh_timed_default, len(items) - 1)].action
         frame:
-            background None
-            xalign 0.5 ypos 470 xsize 760
+            style "empty"
+            xalign 0.5 ypos 618 xsize 760
             vbox:
+                style "vbox"
                 spacing 6
                 bar value AnimatedValue(0.0, dh_timed, dh_timed, dh_timed) xsize 760 ysize 14 left_bar Solid("#d9b26a") right_bar Solid("#2a2a2a80")
                 text "decide" size dh_tsz(18) color "#d9b26a" xalign 0.5 kerning 6
@@ -230,7 +231,7 @@ style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
-    ypos 270
+    ypos 440
     yanchor 0.5
 
     spacing gui.choice_spacing
@@ -255,10 +256,16 @@ screen quick_menu():
     zorder 100
 
     if quick_menu:
+        ## Round 3: the text box is 150 px, so during dialogue the quick menu sits at its top right (in the faded
+        ## edge, clear of the 3 text lines); in NVL and menus it stays at the bottom.
+        $ _dh_qm_top = bool(renpy.get_screen("say")) and not renpy.get_screen("nvl")
 
         hbox:
             style_prefix "quick"
             style "quick_menu"
+            xalign (0.985 if _dh_qm_top else 0.5)
+            yanchor (0.0 if _dh_qm_top else 1.0)
+            ypos (576 if _dh_qm_top else 720)
 
             textbutton _("Back") action Rollback()
             textbutton _("History") action ShowMenu('history')

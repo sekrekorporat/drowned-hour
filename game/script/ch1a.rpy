@@ -33,7 +33,7 @@ label ch1:
     $ clue(4)
     hide abena with dissolve
 
-    show tamsin at sp_left with drop_in
+    show btamsin at bust_in_left
     t "He paid in coin? Mama, check his temperature."
     "Tamsin Oduya drops down on the crate beside mine with a stack of ledgers under one arm and a brass slide rule behind her ear like a pencil."
     "She is eighteen, an apprentice reckoner at the Harbourmaster's Office, and the cleverest person on any boat in Merrowgate, which she would tell you herself if you let her, and which would be annoying if it weren't true."
@@ -107,7 +107,8 @@ label ch1:
     stop amb fadeout 2.0
     play music "audio/music/booth_night.ogg" fadein 3.0 volume 0.5
     "The Harbourmaster's Office stands at the top of the Customs Stair, on the last ground the High Water never reached."
-    "Everything in it is brass, or green, or both. Brass tide-gauges on the walls, their needles trembling. Green ledgers in green cases. A brass orrery of the moon and the tides, which nobody is allowed to touch and which Tamsin touches every morning on her way past, for luck."
+    "Everything in it is brass, or green, or both. Brass tide-gauges on the walls, their needles trembling. Green ledgers in green cases."
+    "A brass orrery of the moon and the tides, which nobody is allowed to touch and which Tamsin touches every morning on her way past, for luck."
     "There are bells, too: a row of small brass hand-bells on a rack by the door, each one tagged with a ward. The tidewardens carry them on their rounds. Tamsin says the bells are tuned, and that the tuning matters. She has never told me what for."
     $ clue(19)
     show ruth write at sp_right with dissolve

@@ -5,12 +5,12 @@
 define bal = Character("BALLAST", who_color="#1a1406")
 
 transform wren_bounce:
-    xalign 0.82 yalign 1.0
+    xanchor 0.5 yanchor 1.0 xpos 0.78 ypos 572
     easeout 0.12 yoffset -26
     easein 0.14 yoffset 0
 
 label skit_BE01:
-    show wren deadpan at wren_bounce
+    show bwren at wren_bounce
     w "Ding ding! Welcome to Lost and Found, where the dead come to fill out paperwork!"
     sor "Why am I behind the counter— no. Why am I {i}on{/i} the counter?"
     w "Because you're property now, Mister Clerk. Item zero-zero-zero-one: one night clerk, slightly used, found sitting upright. Ballast, stamp him."
@@ -28,7 +28,7 @@ label skit_BE01:
     w "{cps=22}You can't save him by dying next to him.{/cps}"
     $ clue(17)
     $ renpy.music.set_volume(1.0, 0.1, channel="music")
-    show wren delight at wren_bounce
+    show bwren delight at wren_bounce
     w "Ballast!"
     play sound "audio/sfx/drawer.ogg"
     w "Your claim ticket! Don't lose it. If you do, you'll have to die again for a replacement."
@@ -37,7 +37,7 @@ label skit_BE01:
     return
 
 label skit_BE02:
-    show wren deadpan at wren_bounce
+    show bwren at wren_bounce
     w "Ding ding! Oh, it's you again. Or for the first time. It's very hard to tell with you, you know. You've got that kind of face."
     sor "I took the coin."
     w "You took the coin! You took a warm coin from a cold hand, on a pier, after midnight, from a boy whose feet don't make any noise."
@@ -52,7 +52,7 @@ label skit_BE02:
     w "Ooh, no, that's a later chapter. I'm not allowed to do later chapters. I get told off."
     sor "By whom?"
     w "By {i}later{/i}."
-    show wren delight at wren_bounce
+    show bwren delight at wren_bounce
     w "Ballast! Stamp!"
     play sound "audio/sfx/drawer.ogg"
     w "Give it back next time, Mister Clerk. One finger, the way he gave it. There's always a next."
@@ -60,7 +60,7 @@ label skit_BE02:
     return
 
 label skit_BE03:
-    show wren deadpan at wren_bounce
+    show bwren at wren_bounce
     w "Ding ding! Item zero-zero-zero-three: one night clerk, very brave, completely unarmed. Contents: one heroic impulse, slightly perforated."
     sor "I was trying to help her."
     w "You were! It was lovely! It was the most romantic thing anyone's done on Pier Nine since the ferryman's wedding in '09, when the bride fell in."
@@ -73,7 +73,7 @@ label skit_BE03:
     sor "Dace?"
     w "{i}Somebody.{/i}"
     "She says it like a door she's holding shut with her foot."
-    show wren delight at wren_bounce
+    show bwren delight at wren_bounce
     w "Anyway! The rule. Never step between them empty-handed. Not between the Tallied and their sum, not between the lady with the spear and her dinner."
     w "Ballast, stamp him. Gently. He's had a night."
     play sound "audio/sfx/drawer.ogg"
@@ -81,7 +81,7 @@ label skit_BE03:
     return
 
 label skit_BE04:
-    show wren deadpan at wren_bounce
+    show bwren at wren_bounce
     w "Ding— oh."
     "She stops. The toy piano stops with her, mid-bar."
     w "Oh, Mister Clerk. That one wasn't fair, was it."
@@ -96,7 +96,7 @@ label skit_BE04:
     w "If something in the dark says your name, it isn't the past. It's something that's hungry {i}now{/i}."
     w "Don't answer."
     "The toy piano starts up again, too loud, too fast."
-    show wren delight at wren_bounce
+    show bwren delight at wren_bounce
     w "Ballast! Stamp, please! A big one!"
     play sound "audio/sfx/drawer.ogg"
     bal "{i}Mrrrrp.{/i}"
@@ -106,7 +106,7 @@ label skit_BE04:
 ## ---------------- Night 2 bad ends (round 3) ----------------
 
 label skit_BE05:
-    show wren deadpan at wren_bounce
+    show bwren at wren_bounce
     w "Ding ding! Item zero-zero-zero-five: one night clerk, found floating, face down, halfway to the sea wall. Contents: one cup of tea, undrunk. A tragedy in two parts."
     sor "He pointed at the seat. He wanted me in the boat."
     w "He wanted you to {i}let him go past.{/i} Everybody's boat looks like it has a seat in it, Mister Clerk, if you stare at it long enough."
@@ -116,14 +116,14 @@ label skit_BE05:
     w "Lots of people chew pencils."
     w "Here's the rule, and it was in your drawer the whole time, in very nice handwriting: after two, keep your eyes on your tea. What rows past at two o'clock isn't rowing {i}for{/i} you. It's rowing for itself, every night, and it's got a long way to go."
     w "Whoever wrote that rule wrote it for you, you know. Specially. People don't pin rules in drawers for strangers."
-    show wren delight at wren_bounce
+    show bwren delight at wren_bounce
     w "Ballast, stamp him! Wet ink, wet clerk, it's all the same to you."
     play sound "audio/sfx/drawer.ogg"
     bal "Mrrp."
     return
 
 label skit_BE06:
-    show wren deadpan at wren_bounce
+    show bwren at wren_bounce
     w "Ding ding! Item zero-zero-zero-six: one night clerk, emptied, very politely. Contents: nothing at all from the night of the second. Not even the tea."
     sor "It was a valid ticket. The regulations say—"
     w "The regulations were written by the living, for the living, about people who make noise when they walk on a deck."
@@ -134,14 +134,14 @@ label skit_BE06:
     w "On a pier, he has to be careful. On a vessel, with a ticket, he's a passenger. And there's nothing in this city that can put a paying passenger off a boat, Mister Clerk. Not a lance. Not a lady. Not you."
     "She leans on the counter, the jacket sleeves sliding down over her hands."
     w "He said thank you, didn't he. He always says thank you."
-    show wren delight at wren_bounce
+    show bwren delight at wren_bounce
     w "Ballast! Stamp! And then wash your paw, he touched it."
     play sound "audio/sfx/drawer.ogg"
     bal "Mrp."
     return
 
 label skit_BE07:
-    show wren deadpan at wren_bounce
+    show bwren at wren_bounce
     w "Ding— no. No ding for this one."
     "The toy piano doesn't play. Ballast gets up from the counter and goes and sits in the corner, facing the wall."
     sor "I wanted her to know. She's the only one who could—"
@@ -152,7 +152,7 @@ label skit_BE07:
     w "Here's the rule: rash reckoning kills. Never hand a reckoner a sum she can't afford. Wait till she's strong enough to carry it, and till she's not carrying it alone."
     "Wren looks at the claim ticket in her hand for a long time before she gives it to me."
     w "She'd forgive you, you know. That's the worst bit. Go back and be slower."
-    show wren delight at wren_bounce
+    show bwren delight at wren_bounce
     w "Ballast. Gently."
     play sound "audio/sfx/drawer.ogg"
     bal "{i}Mrp.{/i}"

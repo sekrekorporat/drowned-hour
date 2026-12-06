@@ -75,7 +75,11 @@ label ch1_fight:
     show constable at tallied(0.86, 0.82) as t2 behind rain_near with dissolve
     "They come down the gantry stairs after her: three men. A cabman in a caped coat. A tidewarden constable with his bell still on his belt. A thin clerk in sleeve-garters, with his pen behind his ear."
     "Living men. Their boots ring on the iron. Their breath smokes. But their faces have the slack, listening look of men walking in their sleep toward a bell only they can hear."
+    show insert cuff_marks with insert_in
+    show insert_dim
     "On each of their wrists, above the cuff, two small marks."
+    hide insert_dim
+    hide insert cuff_marks with insert_in
     show cut_wrist at cutin(0.55, 1)
     "Tallied. I've heard the dockers use the word as a curse. I never knew it was a description."
     $ stem("str", 0.8, 0.6)
@@ -100,7 +104,8 @@ label ch1_fight:
     "He hauls. She's light, so much lighter than she should be, a girl made of rain and hunger, and the line snaps taut and drags her toward the edge of the pier, toward the black running water."
     $ stem("lead", 0.9, 0.4)
     "She digs in. The boards splinter under her heels. Her teeth are bared; they're very white, and two of them are longer than the others."
-    "She's losing. I can see it from the booth. Whatever's in her that lets a woman fall sixty feet and land on her feet is running down like a clock, and the third man, the clerk in sleeve-garters, is walking up behind her with something glinting in his hand. A pen-knife. A clerk's knife, for sharpening quills."
+    "She's losing. I can see it from the booth. Whatever's in her that lets a woman fall sixty feet and land on her feet is running down like a clock, and the third man, the clerk in sleeve-garters, is walking up behind her with something glinting in his hand."
+    "A pen-knife. A clerk's knife, for sharpening quills."
     "{i}Ring the bell three times. Stay in the booth.{/i}"
     play sound "audio/sfx/bell_far.ogg"
     "I ring the bell three times. Then I'm out of the booth."
@@ -130,6 +135,7 @@ label ch1_hook_choice:
             jump be03
 
 label be03:
+    hide screen clock
     "No time. I run."
     camera at cam_run
     "I run at the clerk with my bare hands, as if he were a man about to step off a roof, and I get there."
@@ -175,11 +181,20 @@ label ch1_hook_take:
     $ stem("lead", 1.0, 0.2)
     hide speedlines
     camera at cam_slowpush(1.0, 1.04, 6.0)
+    hide crane_far
     show ione lunge at sp2_lunge
     show courier fall at fall_mid(0.16) as t3 behind ione
     show fg_gantry at fgpan
     "She doesn't waste it."
+    show insert sp2_eyes_streak with Dissolve(0.12)
+    play sound "audio/sfx/whoosh.ogg"
+    pause 0.8
+    hide insert sp2_eyes_streak with Dissolve(0.12)
     "She turns on her heel in one movement, the lance swinging round on its line like the hand of a clock, and the clerk with the knife is suddenly holding nothing, and then he's sitting on the boards holding his wrist, looking very surprised."
+    show insert sp2_barb_wrist with Dissolve(0.12)
+    play sound "audio/sfx/clang.ogg"
+    pause 0.9
+    hide insert sp2_barb_wrist with Dissolve(0.12)
     show cut_barb at cutin(0.5, 1)
     play sound "audio/sfx/clang.ogg"
     with flash
@@ -192,6 +207,7 @@ label ch1_hook_take:
     hide t3 with dissolve
     "She says it to the clerk, quietly. Then, louder, without taking her eyes off him, across the water:"
     io "{i}Your men are leaking, Crane.{/i}"
+    show crane tip at sp_far(0.14) as crane_far with dissolve
     cr "They're borrowed. I'll return them."
     "Crane hasn't moved. Rain on his hat brim; none on his shoulders. He smiles across the running water at me (at {i}me{/i}, not at her), the way you smile at a clock that has just struck an hour you'd been waiting for."
     cr "The boathook. Very good, Mr Hale. You've been taught."
@@ -262,7 +278,7 @@ label ch1_after_ione:
     play sound "audio/sfx/steps_boards.ogg"
     "I leave the boathook against the booth and climb."
     "The gantry stair is iron, slick with rain, and halfway up I understand that I'm doing the stupidest thing I've ever done, including, possibly, last night. I keep climbing anyway. There's a question at the top, and I've spent a year not asking questions."
-    show ione at Transform(xalign=0.7, yalign=1.0, zoom=0.9) with dissolve
+    show bione hungry at bust_in_right
     "She's sitting on the top girder with her back against the hoist-housing and the lance across her knees, sixty feet above the boards, with the whole drowned ward spread out below her in lamplight and rain."
     "She looks smaller up here. She looks starved."
     io "You don't listen."
@@ -318,12 +334,17 @@ label ch1_after_ione:
     camera at cam_reset
     "I put the tea away. My hand is not quite steady either, and for once it isn't from the cold."
     "Below us, a warden's bell. Then another, one stair along. She flinches at each as though it had been rung inside her skull."
-    "I notice other things, because I'm a clerk and noticing is all I'm paid for. She came up the gantry on the warehouse side, not the canal side, though the canal side is shorter. When she shifts on the girder, the iron doesn't ring. Her breath doesn't smoke in the cold, and mine does."
+    "I notice other things, because I'm a clerk and noticing is all I'm paid for. She came up the gantry on the warehouse side, not the canal side, though the canal side is shorter."
+    "When she shifts on the girder, the iron doesn't ring. Her breath doesn't smoke in the cold, and mine does."
+    show insert watch_stopped with insert_in
+    show insert_dim
     "And when she leans forward, something swings out of her collar on a cord: a watch, cheap brass, the glass starred like ice on a puddle. Its hands aren't moving. Before I can read them she closes her fist round it."
+    hide insert_dim
+    hide insert watch_stopped with insert_in
     "She sees me see it. She doesn't put it away."
     io "Go home, clerk. Sleep in the day like a sensible animal."
     "Then the bells start up again below, one stair after another, the wardens calling the all-clear, and she shudders with every one of them, and I watch her go down the far side of the gantry into the dark of the warehouses like water finding its level."
-    hide ione with dissolve
+    hide bione with dissolve
     jump ch1_forecast2
 
 label ch1_after_tamsin:
@@ -366,7 +387,8 @@ label ch1_after_tamsin:
     "Instead I sit down on the step above hers, which is wet, and which I deserve."
     "From here you can see the whole Tallow basin: the barges moored nose to tail, the lamp on the {i}Patience{/i}, the black water sliding out under the Tallow bridge toward the sea-wall. Twelve years ago it came in the other way."
     "Kofi used to sit on these stairs. Not on Tamsin's step; on the bottom one, with his boots in the water, which Abena said would rot his feet off and which he did every day of his life to prove her wrong."
-    "He was fourteen. He taught me to skip stones off that step, and to whistle with two fingers, and a word in Twi that I learned years later should never be said in front of anybody's mother. He had Tamsin's laugh, or she has his. I've never worked out which way round it goes."
+    "He was fourteen. He taught me to skip stones off that step, and to whistle with two fingers, and a word in Twi that I learned years later should never be said in front of anybody's mother."
+    "He had Tamsin's laugh, or she has his. I've never worked out which way round it goes."
     "That's most of what I have of him. The rest belongs to the night of the High Water, and to her, and she has never once told it, and I have never once asked."
     t "You're thinking about him."
     sor "I'm thinking about the step."
@@ -424,8 +446,11 @@ label ch1_dawn:
     "{i}At two o'clock this morning, on the lower Lampwick, a woman fell sixty feet from the coal gantry at Pier Nine, and got up again.{/i}"
     "{i}Your correspondent did not see it. Your correspondent was on the Sluice Bridge, as advertised, in the hat, as advertised, and saw nothing but rain; he is told this is a lesson about advertising.{/i}"
     "{i}Three wardens saw the aftermath. One ferry clerk saw the whole of it. None of them will say a word in print, which, in this ward, is as good as a signed statement.{/i}"
-    "{i}One man went into the canal off Pier Nine at two minutes past two; two more walked away and gave their names to the wardens in voices like sleepwalkers. The tidewardens dragged until half past three. They found a boot, a dead dog, and a great deal of silt. They did not find the man. Perhaps he can swim. Perhaps he is swimming still.{/i}"
-    "{i}Meanwhile the Office does not comment, the Exchange does not comment, and the coroner, a kind man, has run out of ways to write the word drowned. The anniversary is in six nights. The city will ring its bells at 03:12 and stand still for one minute. Your correspondent suggests that this year, during that minute, we all look at the water.{/i}"
+    "{i}One man went into the canal off Pier Nine at two minutes past two; two more walked away and gave their names to the wardens in voices like sleepwalkers.{/i}"
+    "{i}The tidewardens dragged until half past three. They found a boot, a dead dog, and a great deal of silt. They did not find the man.{/i}"
+    "{i}Perhaps he can swim. Perhaps he is swimming still.{/i}"
+    "{i}Meanwhile the Office does not comment, the Exchange does not comment, and the coroner, a kind man, has run out of ways to write the word drowned.{/i}"
+    "{i}The anniversary is in six nights. The city will ring its bells at 03:12 and stand still for one minute. Your correspondent suggests that this year, during that minute, we all look at the water.{/i}"
     "I read it twice. He's left me out. Not {i}a ferry clerk{/i}: one ferry clerk, no name, no pier but the one everyone knows. It's the kindest thing anybody's done for me in a year, and it's also, I realise, a message. {i}I know you saw. I'm not printing it. Yet.{/i}"
     "The lighterman turns the page to the racing, and the column folds away into the herring prices."
     show tamsin at sp_left with dissolve

@@ -22,7 +22,8 @@ label ch2_crane_comes:
     sor "What's on the Tallow stair?"
     cr "Tonight's appointment."
     "He says it the way Ruth says {i}the half-past bell{/i}: a thing that happens, on time, whether you like it or not."
-    cr "Your violinist, as it happens. The one who plays so badly. He took a coin from a friend of mine last month to pay his rent, and tonight he's going to walk down twenty-two steps into the Cut and stand on the bottom until it's done. It's nothing personal. The water has to go somewhere, Mr Hale. It goes down the stairs. Every sum balances."
+    cr "Your violinist, as it happens. The one who plays so badly. He took a coin from a friend of mine last month to pay his rent, and tonight he's going to walk down twenty-two steps into the Cut and stand on the bottom until it's done."
+    cr "It's nothing personal. The water has to go somewhere, Mr Hale. It goes down the stairs. Every sum balances."
     "He puts his hat back on. He touches the brim."
     cr "Five nights. Do keep proper time."
     hide bcrane with dissolve
@@ -35,7 +36,8 @@ label ch2_crane_comes:
     sor "And you can't."
     io "The Cut's between us. Running water. I'd have to go round by the Lampwick bridge. I'd get there in time to watch."
     "She says it with her teeth together. Across the Cut, the grey shape is already three roofs off."
-    "Tied up at the foot of the pier steps is the night ferry: the old steam launch {i}Constance{/i}, with her boiler banked and her lamp lit, waiting for the four o'clock. I've sold tickets for her every night for a year. I've watched her pilot bring her in and out a thousand times. Dace taught me the tiller when I was nine, on the Sunday boat, because he said every clerk should know how the thing works that he sells tickets for."
+    "Tied up at the foot of the pier steps is the night ferry: the old steam launch {i}Constance{/i}, with her boiler banked and her lamp lit, waiting for the four o'clock. I've sold tickets for her every night for a year."
+    "I've watched her pilot bring her in and out a thousand times. Dace taught me the tiller when I was nine, on the Sunday boat, because he said every clerk should know how the thing works that he sells tickets for."
     sor "Ferries don't stop you."
     io "Ferries need tickets."
     "I'm already reaching under the counter for the punch."
@@ -113,7 +115,8 @@ label ch2_chase:
 label ch2_chase_arch:
     show screen clock("02:44")
     $ stem("perc", 0.9, 0.5)
-    "Ahead the Cut bends, and at the bend the arcade ends. The two of them are on the last stretch of roof, Crane five strides ahead, Ione gaining. Past the bend there's open water on both sides, nothing to run on, and the low black mouth of the Fuller's arch coming at us at twelve knots."
+    "Ahead the Cut bends, and at the bend the arcade ends. The two of them are on the last stretch of roof, Crane five strides ahead, Ione gaining."
+    "Past the bend there's open water on both sides, nothing to run on, and the low black mouth of the Fuller's arch coming at us at twelve knots."
     "If I swing the {i}Constance{/i} in to the bank, Ione can come back aboard off the end of the roof. If I hold her straight, we go under the arch with the funnel and pray."
     io "{i}Sorin!{/i}"
     $ dh_timed = 5.0
@@ -139,7 +142,8 @@ label ch2_timed_straight:
     play sound "audio/sfx/boom.ogg" volume 0.5
     camera at shake_big
     "I hold her straight. The Fuller's arch takes the top off the funnel with a bang like a gun, and a shower of sparks and soot comes down over the deck, and for a moment I can't see anything at all."
-    "When I can, Ione is clinging to the bow rail, where she landed off the end of the roof, having jumped for a ferry that wasn't coming to meet her. Her face is black with soot. She looks at me as if she'd like to throw me in the Cut, and then she laughs, once, without breath."
+    "When I can, Ione is clinging to the bow rail, where she landed off the end of the roof, having jumped for a ferry that wasn't coming to meet her."
+    "Her face is black with soot. She looks at me as if she'd like to throw me in the Cut, and then she laughs, once, without breath."
     io "You held her straight."
     sor "You said faster."
     io "I'll say it more carefully next time."
@@ -158,7 +162,8 @@ label ch2_bridge:
     show crane at on_bridge
     "And on it, in the middle of the parapet, with his hat back on, stands Crane."
     $ qa_mark("sp3")
-    "He's not running any more. He's waiting for us, the way a man waits for his train. The {i}Constance{/i} will pass right under him. If he steps down onto her deck, there is nothing Ione can do about it, because on a vessel, with a ticket, he's a passenger, and passengers can go where they like."
+    "He's not running any more. He's waiting for us, the way a man waits for his train. The {i}Constance{/i} will pass right under him."
+    "If he steps down onto her deck, there is nothing Ione can do about it, because on a vessel, with a ticket, he's a passenger, and passengers can go where they like."
     show bcrane smile at bust_left
     cr "Mr Hale! A single to the Tallow stair, if you please. I'll pay on board."
     "He holds out a card over the parapet: one of my tickets, from my booth, sold to somebody on some night I don't remember. The date is blank. It hasn't been punched."
@@ -185,6 +190,7 @@ label ch2_refuse:
     jump ch2_tallow
 
 label be06:
+    hide screen clock
     $ store.retry_label = "ch2_bridge"
     "It's a valid ticket. He's right about the regulations; I've read them. I reach up as we pass under him, and he leans down, and I take the card and put it in the jaws of the punch."
     show insert punch with insert_in
@@ -193,15 +199,17 @@ label be06:
     hide insert punch with insert_in
     play sound "audio/sfx/impact.ogg"
     camera at shake_big
-    "He steps down onto the foredeck of the {i}Constance{/i} the way a gentleman steps down from a cab. The deck doesn't dip under him. Ione is already moving, the lance coming round, and he catches the shaft in one gloved hand without looking at it, as if someone had passed him an umbrella."
+    "He steps down onto the foredeck of the {i}Constance{/i} the way a gentleman steps down from a cab. The deck doesn't dip under him."
+    "Ione is already moving, the lance coming round, and he catches the shaft in one gloved hand without looking at it, as if someone had passed him an umbrella."
     cr "Ah ah. I'm a passenger. You'll find I'm entitled to every consideration."
     "Then he does something with his wrist, and the lance goes over the side, and Ione goes after it, into the running water, and doesn't come up."
     show bcrane smile at bust_center
     "He comes aft to the tiller. He takes his hat off. Up close, in the boiler-light, his eyes are the colour of the water under the pier, all the way down."
     cr "Thank you for having me aboard, Mr Hale. You're very kind. Everyone always is."
     play sound "audio/sfx/heartbeat.ogg"
-    camera at cam_push(1.3, 1.0)
-    "He puts one hand on my wrist, over the ticket punch, as a doctor takes a pulse, and he drinks: not from the blood, from the hour. I feel my whole night go out of me, the tea and the bell and the baker's loaf and the violin, every minute of it, poured, the way you'd pour off the top of a bottle of milk."
+    camera at cam_push(1.12, 1.0)
+    "He puts one hand on my wrist, over the ticket punch, as a doctor takes a pulse, and he drinks: not from the blood, from the hour."
+    "I feel my whole night go out of me, the tea and the bell and the baker's loaf and the violin, every minute of it, poured, the way you'd pour off the top of a bottle of milk."
     cr "Only tonight's. I'll keep the rest for the seventh. I did say. I always keep proper time."
     "The last thing I see is the Tallow stair going by on the right, and on it, walking down into the water one step at a time with his violin under his arm, a man who played me a jig."
     camera at cam_reset
@@ -257,7 +265,8 @@ label ch2_dawn:
     "She's gone before I can answer, the way she always is, a tall shape going up the gantry ladder without a sound."
     hide bione with dissolve
     "I go to the bollard."
-    "The thing in my coat is clearer every morning. The fog's gone from it now; it lies on its back by Bollard Nine with its boots to the sky and the rain going into its open eyes, and the eyes are mine, there's no point pretending any more. On its wrist, the date in the little window has turned over in the night."
+    "The thing in my coat is clearer every morning. The fog's gone from it now; it lies on its back by Bollard Nine with its boots to the sky and the rain going into its open eyes, and the eyes are mine, there's no point pretending any more."
+    "On its wrist, the date in the little window has turned over in the night."
     "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}{color=#d9b26a}Four nights.{/color}{/size}{/font}"
     "I do the count, standing over it. Name. Date. The way home. My mother's voice. The seven times table. The colour of Tamsin's scarf."
     "Then I try the ferry song, Abena's, the one that goes down and lifts, and there's nothing there but the shape of where it was."

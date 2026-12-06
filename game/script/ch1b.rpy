@@ -23,7 +23,8 @@ label ch1_shift:
     "They nod to me. I nod back. We are all employees of the night."
     "And on the far side of the Cut, on the old water-steps that go down into the canal and keep going, are the others."
     camera at cam_push(1.18, 5.0)
-    "There are seven of them tonight. Sometimes there are three, sometimes a dozen. They stand on the drowned steps in water to their shins, very still, in clothes that were old twelve years ago: a docker's smock, a shawl, a lock-keeper's coat with brass buttons gone green."
+    "There are seven of them tonight. Sometimes there are three, sometimes a dozen."
+    "They stand on the drowned steps in water to their shins, very still, in clothes that were old twelve years ago: a docker's smock, a shawl, a lock-keeper's coat with brass buttons gone green."
     "They never come up out of the water. They never come closer than the water."
     "The wardens on our side don't see them. I've watched the wardens look straight across the Cut and go on talking about the price of coal."
     "As I pass, the seven of them bow."
@@ -77,7 +78,8 @@ label ch1_shift:
     li "That's the best non-answer I've had all week. I'll be on the Sluice Bridge till four if you change your mind. Look for the hat."
     hide linus with dissolve
     "He goes off into the rain with his collar up, and I watch the hat bob away along the boards, and I think: {i}that is a man who would step into the water just to find out how cold it is.{/i}"
-    "The Sluice Bridge is the oldest thing on the lower wards. The High Water took every other bridge between here and the Tallow basin and left that one standing: grey stone on grey stone, with the old sluice gates rusted shut underneath and a toll-house nobody has collected a toll from in twelve years."
+    "The Sluice Bridge is the oldest thing on the lower wards."
+    "The High Water took every other bridge between here and the Tallow basin and left that one standing: grey stone on grey stone, with the old sluice gates rusted shut underneath and a toll-house nobody has collected a toll from in twelve years."
     "The dockers have a saying about it. {i}Anybody can cross the old bridge.{/i} They say it as a joke about the toll. I've never asked what else they mean by it, and nobody's ever laughed quite enough for it to be only a joke."
     "I like him. I wish I didn't. It's easier when they're strangers."
 
@@ -105,9 +107,12 @@ label ch1_shift:
     play sound "audio/sfx/coin.ogg"
     "He reaches up out of the enormous sleeve and puts a coin on the counter, and slides it across to me with one finger."
     pim "For your trouble."
-    show cut_coin at cutin(0.45, 1)
-    play sound "audio/sfx/line.ogg" volume 0.6
+    show insert coin_palm with insert_in
+    show insert_dim
+    play sound "audio/sfx/coin.ogg"
     "It's a half-crown, but not the ordinary kind. The face is the sea-wall, not the old king. Around the rim: {b}HIGH WATER MEMORIAL{/b}. On the reverse, in tiny raised numerals, {b}03:12{/b}."
+    hide insert_dim
+    hide insert coin_palm with insert_in
     $ clue(14)
     "They struck them for the tenth anniversary. Nobody spends them; people keep them in drawers."
     "I touch it with the tip of one finger."
@@ -130,6 +135,7 @@ label ch1_coin_choice:
             jump be02
 
 label be02:
+    hide screen clock
     "It's a coin. He's a child. A tip is a tip, and the rules on the drawer are the rules of a man who smelled of peppermint and left."
     sor "Thank you."
     "I put it in my waistcoat pocket. It sits there over my heart like a second, smaller one, and beats."
@@ -149,7 +155,8 @@ label be02:
     show rain_near
     with dissolve
     "I go down to the water."
-    "I go down the water-steps, one, two, past the line where the stone turns green, and the rain on my face becomes the canal on my face, and the seven figures on the far steps stop bowing and stand up straight, and one of them, the lock-keeper with the green buttons, opens his mouth as if to call out a warning that never reaches me."
+    "I go down the water-steps, one, two, past the line where the stone turns green, and the rain on my face becomes the canal on my face."
+    "The seven figures on the far steps stop bowing and stand up straight, and one of them, the lock-keeper with the green buttons, opens his mouth to call out a warning that never reaches me."
     "On the far bank a man in a grey coat lifts his hat."
     "The coin in my pocket is still warm when they find me. It's the only part of me that is."
     camera at cam_reset
@@ -172,7 +179,7 @@ label ch1_coin_back:
     # ---- Tamsin's noodles ----
     show screen clock("01:05")
     "Tamsin comes at five past one with a covered pot in a string bag and her slide rule behind her ear, slipping in under the booth's side door the way she has since we were children and I was not allowed visitors."
-    show tamsin lean at sp_left with drop_in
+    show btamsin grin at bust_in_left
     t "Late rush. Six dockers and a bishop. Don't ask about the bishop."
     "She sets the pot on the counter and lifts the lid, and the booth fills with steam and ginger and pork, and for a minute it's just a booth on a pier, and there's no curve on any map."
     t "Eat it while it's hot. Mama says you're getting thin. Mama says it like it's a moral failing."
@@ -225,7 +232,7 @@ label ch1_coin_back:
     t "I'll be on the barge. If anything happens, anything, you ring that bell three times and you {i}run{/i} to the barge, do you hear me? Not toward it. Away."
     sor "Ruth said ring and stay in the booth."
     t "Ruth isn't your friend. I am."
-    hide tamsin with dissolve
+    hide btamsin with dissolve
     "She takes the pot and goes. I watch her small lantern all the way along the boards and up the Tallow stair. She doesn't look back at the bollard. She very carefully doesn't."
 
     # ---- the voice in the canal ----
@@ -248,7 +255,8 @@ label ch1_voice_beat:
     "I know that voice."
     "I haven't heard it in twelve years. I couldn't have described it yesterday if you'd paid me. But it's in me the way the courier's pear was in him, under thought, under memory, under all the smooth places."
     vo "{i}Sorin.{/i} Please. The water's coming."
-    "Echoes repeat. I know that. Every echo in this city is a record playing back the last hour of someone's life, and my mother's last hour, wherever it is, was twelve years ago at three in the morning, at a gate somewhere in the lower wards that nobody has ever been able to name to me."
+    "Echoes repeat. I know that."
+    "Every echo in this city is a record playing back the last hour of someone's life, and my mother's last hour, wherever it is, was twelve years ago at three in the morning, at a gate somewhere in the lower wards that nobody has ever been able to name to me."
     "It wasn't half past one under Pier Nine. And it didn't have my name in it. She didn't know I'd be listening."
     $ menu_key = "ch1_voice"
     menu:
@@ -258,6 +266,7 @@ label ch1_voice_beat:
             jump be04
 
 label be04:
+    hide screen clock
     sor "Mum?"
     "It comes out of me like air out of a burst bag. I'm on my knees on the booth floor, with my face to the gap in the boards where the canal breathes."
     "The water goes quiet. Listening."

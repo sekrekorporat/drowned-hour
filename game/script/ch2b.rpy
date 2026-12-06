@@ -44,12 +44,14 @@ label ch2_booth:
     "I lock the booth door. I unlock it again, because the ten-forty from Gannet Lock still wants its tickets, and a locked booth is a booth with no reason to be on the pier."
     "Ten-forty: three tickets, a soldier and two schoolteachers. Eleven-ten: the market women with their empty baskets. Eleven-thirty: the drunk with the violin, who pays in coppers and plays me a jig through the glass, badly, and goes home happier than I've ever been."
     play sound "audio/sfx/bell_far.ogg"
+    show tidewarden at sp_far(0.66) with dissolve
     "Wardens on the half-hour. Two of Ruth's tidewardens come down the boards in their oilskins, swinging the brass hand-bells that tell the stairs the water's level, and one of them raps on my glass."
     tw "All quiet, clerk?"
     sor "All quiet."
     tw "Captain says if you see the woman with the spear, you're to ring the pier bell and get under the counter. In that order."
     sor "What if I see the spear first?"
     "He doesn't laugh. He walks on up the pier, ringing, and the bell goes from stair to stair down the Cut, each warden answering the one before, until it's too far off to hear."
+    hide tidewarden with dissolve
     "The clock over the booth says eleven fifty-eight. I put the kettle on."
     hide screen clock
     jump ch2_ione_rules
@@ -94,7 +96,8 @@ label ch2_ione_rules:
     io "I don't wear the dead. I'd rather be hungry."
     show bione hungry at bust_right
     "Then she tells me what she is. She tells it plainly, like a doctor who's been asked for the truth and thinks you can take it."
-    "When the account is open (she says {i}the account{/i} as if I should know what that means, and I don't) some people who die badly don't finish. The heart stops on the minute. The rest of them goes on. They carry a watch that stopped with them, and if you break the watch they finish dying, all at once, the way they were supposed to."
+    "When the account is open (she says {i}the account{/i} as if I should know what that means, and I don't) some people who die badly don't finish. The heart stops on the minute."
+    "The rest of them goes on. They carry a watch that stopped with them, and if you break the watch they finish dying, all at once, the way they were supposed to."
     "They have no breath, no footsteps, no echo of their own. Running water stops them, unless they're carried across: a ferry, a bridge built before the flood, a living person's back. They can't ride a vessel without a punched ticket. Warm coins are their money."
     "And every dawn costs them an hour. If they can't pay, they salt. She doesn't explain {i}salt{/i}, and I find I don't want her to."
     sor "How do you pay?"
@@ -167,9 +170,10 @@ label ch2_bite_give:
     "She waits on the threshold the way the people on the drowned steps wait at the waterline, for long enough that I understand she's waiting to be asked."
     sor "Come in, then. Before the ten-forty sees."
     show bione hungry at bust_center
-    camera at cam_push(1.25, 2.5)
+    camera at cam_push(1.1, 2.5)
     $ qa_mark("bite")
-    "She kneels on the boards of the booth, so that her head is lower than my hand, and takes my wrist in both of hers. Her fingers are cold all the way through, river-cold, cold the way stone is in a crypt. She turns my hand over and looks at the blue lines under the skin, and her face does something I've never seen a face do: it looks grateful and ashamed at once, completely, with nothing held back."
+    "She kneels on the boards of the booth, so that her head is lower than my hand, and takes my wrist in both of hers. Her fingers are cold all the way through, river-cold, cold the way stone is in a crypt."
+    "She turns my hand over and looks at the blue lines under the skin, and her face does something I've never seen a face do: it looks grateful and ashamed at once, completely, with nothing held back."
     show insert bite with insert_in
     show insert_dim
     play sound "audio/sfx/heartbeat.ogg"
@@ -187,7 +191,8 @@ label ch2_bite_give:
     hide insert bite with insert_in
     play sound "audio/sfx/heartbeat.ogg" volume 0.5
     "And something goes with the blood."
-    "This afternoon, on the deck of the {i}Patience{/i}, Abena was singing to the pot. An old ferry song, a tune that went down and down and lifted at the end of every verse, and I was humming it on the way to the towpath and on the way to the pier and while I made the tea."
+    "This afternoon, on the deck of the {i}Patience{/i}, Abena was singing to the pot."
+    "An old ferry song, a tune that went down and down and lifted at the end of every verse, and I was humming it on the way to the towpath and on the way to the pier and while I made the tea."
     "I try to hum it now, and there's nothing. I remember that there was a tune. I remember that I liked it. The notes have gone over to her side of the glass."
     show bione at bust_center
     camera at cam_reset
@@ -245,6 +250,7 @@ label ch2_oars_look:
     camera at cam_push(1.15, 6.0)
     with dissolve
     play sound "audio/sfx/oars.ogg"
+    show dace at sp_far(0.62) as oarsman with dissolve
     "There's a rowing boat out past the end of the pier, a small clinker-built boat of the old Harbour Company type, painted black or so wet it looks black. One man at the oars with his back to me, in a tar-black oilskin with the hood up."
     "He rows the way a clerk adds a column: steady, careful, every stroke the same as the last."
     "He doesn't turn round. But the boat stops, level with the pier, and the man at the oars sits very still with his blades held flat above the water, dripping, as if he's waiting for something."
@@ -267,9 +273,13 @@ label ch2_oars_tea_late:
     jump ch2_crane_comes
 
 label be05:
+    hide screen clock
     $ store.retry_label = "ch2_oars"
     play sound "audio/sfx/steps_boards.ogg"
     "I go out of the booth and down the pier, past Bollard Nine, to the iron steps at the end where the ferries tie up."
+    scene bg harbour_night at bgc
+    show dace at sp_center as oarsman
+    with dissolve
     "The boat is waiting at the bottom step with its oars shipped. The oarsman still has his back to me. His oilskin is old Harbour Company issue, the kind they stopped making before I could walk, and there's a clerk's pencil behind his ear, a stub of it, chewed."
     "I know that pencil. I know the way it's been chewed."
     sor "Hello?"

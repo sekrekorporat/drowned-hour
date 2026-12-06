@@ -87,7 +87,8 @@ label prologue:
     "He never said why. In the lower wards you don't ask why. You learn which stairs not to take at night and which songs not to whistle near the canals, and you keep your eyes on your tea."
     "I keep my eyes on my tea."
     "It's good tea, for the record. Strong, cheap, stewed to the colour of the canal at noon. The kettle sits on a ring by my knee and ticks as it cools, and between the ticks there is the rain, and between the rain there is the long patient sound of the harbour breathing."
-    "At this hour Pier Nine belongs to me and the cat. The last of the night crowd went over on the 02:20: a pair of dockers asleep on each other's shoulders, a woman carrying a cake in a hatbox like a bomb. The 03:00 is moored at the end of the boards with her lamps turned low, waiting for anyone who still needs to be somewhere."
+    "At this hour Pier Nine belongs to me and the cat. The last of the night crowd went over on the 02:20: a pair of dockers asleep on each other's shoulders, a woman carrying a cake in a hatbox like a bomb."
+    "The 03:00 is moored at the end of the boards with her lamps turned low, waiting for anyone who still needs to be somewhere."
     "Ballast is asleep on the ticket punch. Ballast is the terminal cat. He came with the booth, like the kettle and the rules, and he is the only one of the three that has ever bitten me."
     "My coat is hanging off the back of the chair to dry: green wool, brass ferry-company buttons, the left cuff scorched brown where I knocked it against the kettle in October."
     "I don't remember doing it. I remember that it was the kettle. That's not the same thing, but in this job you learn to take what the night gives you and not count the change."
@@ -95,11 +96,14 @@ label prologue:
 
     "The boathook stands in the corner behind me, where Dace left it: an ash shaft taller than I am, gone dark and smooth where hands have held it, an iron hook and a spike at the business end, and the company's number burned into the wood under the collar. {i}P9{/i}."
     "Company Regulation Fourteen, framed on the wall above it, says the night clerk shall carry the boathook whenever he leaves the booth after dark."
-    "I always thought it was about drunks. Pier Nine has a long history of men who believed they could step from the boards to a moving ferry, and a shorter history of men who could. I've used the hook twice in a year: once for a lady's hat, once for Ballast, who has never forgiven either of us."
+    "I always thought it was about drunks. Pier Nine has a long history of men who believed they could step from the boards to a moving ferry, and a shorter history of men who could."
+    "I've used the hook twice in a year: once for a lady's hat, once for Ballast, who has never forgiven either of us."
     "I take it with me when I lock up anyway. Regulation Fourteen. It's not as if anybody checks. It's that the walk home feels shorter with something in my hand that's taller than I am."
     "Across the canal, the lower wards are asleep on their second floors."
-    "You can read the High Water on every house from here if you know how. A line of salt-stain at the height of a man's chest. Ground-floor windows bricked up, or boarded, or left open to the canal for the boats to tie up at. Doors that open onto nothing, halfway up a wall, where a staircase used to come down to a street that isn't a street any more."
-    "The lamplighters still do the canal lamps by hand, because the Office never found the money to run the gas back down to the water, so down here they still burn oil. One of them goes past on the far towpath while I watch, a pole on his shoulder and a little lantern on the pole, and the lamps come on behind him one by one, as if he were sowing them."
+    "You can read the High Water on every house from here if you know how. A line of salt-stain at the height of a man's chest. Ground-floor windows bricked up, or boarded, or left open to the canal for the boats to tie up at."
+    "Doors that open onto nothing, halfway up a wall, where a staircase used to come down to a street that isn't a street any more."
+    "The lamplighters still do the canal lamps by hand, because the Office never found the money to run the gas back down to the water, so down here they still burn oil."
+    "One of them goes past on the far towpath while I watch, a pole on his shoulder and a little lantern on the pole, and the lamps come on behind him one by one, as if he were sowing them."
     "He doesn't look at the water either. Nobody on the lower piers does, this winter. It's one of those things that has become a habit before anyone agreed to it."
     "In the window glass, over the canal, there's my own face: nineteen, tired, a collar that needs turning. Behind it, the clock on the booth wall, which I can read backwards without thinking about it now."
     "Twenty to three. Twenty minutes to the last sailing, and then the lamps, and the till, and the walk home."
@@ -122,7 +126,11 @@ label prologue:
     tw "You're the clerk who never rings."
     sor "I'm the clerk who's never needed to."
     tw "Deputy Calloway's orders: anything on the water, you ring the booth bell three times and you stay in the booth. There's a bell on every booth on the lower piers, and only one that's never been pulled."
+    show insert bell_rope with insert_in
+    show insert_dim
     "She nods past me at it. A brass bell on an iron bracket above the window, its rope coming in through a hole in the frame and tied off on a cleat by my elbow so the wind can't play it."
+    hide insert_dim
+    hide insert bell_rope with insert_in
     "There's verdigris on the knot. I've never touched it."
     tw "Deputy Calloway's orders, from this week. Anyone on the boards after midnight sees anything they don't like the look of, they pull that rope and keep pulling. Someone'll come."
     sor "Anything?"
@@ -163,7 +171,8 @@ label prologue:
     "What gives him away is the sound. His boots strike the bridge and the bridge says nothing back."
     "An echo."
     "Every death in this city leaves one: the last hour of a life, replayed every night at the place where it ended, at the time it happened, for anyone unlucky enough to see it. Most people can't. I've been able to since I was seven, since the night of the High Water."
-    "I've seen a hundred of them. The old woman on Tallow Stair who falls every night at a quarter past one. The dockhand at the coal wharf who argues with no one until the argument wins. A girl on the Sluice Bridge who drops a lantern at four and spends the next ten minutes looking for it."
+    "I've seen a hundred of them. The old woman on Tallow Stair who falls every night at a quarter past one."
+    "The dockhand at the coal wharf who argues with no one until the argument wins. A girl on the Sluice Bridge who drops a lantern at four and spends the next ten minutes looking for it."
     "You don't touch them. You let them finish. You drink your tea."
     "The courier reaches the middle of the bridge and looks over his shoulder."
     "He has the face of a man who has realised that the footsteps behind him have stopped, and that this is worse."
@@ -295,14 +304,20 @@ label pro_step_in:
     with vpunch
     nv "He poles closer slowly.{w=0.6} There's no hurry.{w=0.6} The water makes no sound under him either."
     nvl clear
+    show insert sp1_crane_close with insert_in
+    play sound "audio/sfx/line.ogg" volume 0.6
+    pause 1.0
+    hide insert sp1_crane_close with insert_in
     window show
     camera at cam_slowpush(1.0, 1.10, 14.0)
+    show bcrane smile at bust_in_left
     $ qa_mark("sp1")
     cr "Thank you. For waiting."
     camera at cam_pulse(1.05)
     play sound "audio/sfx/heartbeat.ogg"
     cr "It's so rare, these days, to meet a man who keeps proper time."
     $ clue(11)
+    hide bcrane with dissolve
     jump pro_choice_hold
 
 label pro_choice_hold:
@@ -329,6 +344,7 @@ label pro_choice_hold:
             jump be01
 
 label be01:
+    hide screen clock
     "I hold on."
     "It seems very important, with a clarity that doesn't feel like mine, that {i}someone{/i} sees his face. The courier never did. He'll die not knowing, every night, forever. If I stay one second longer—"
     "The man in the grey coat takes the courier's wrist again, gently, the way you would lift a teacup."

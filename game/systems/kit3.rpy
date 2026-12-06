@@ -19,8 +19,13 @@ init 1 python:
         p = "images/bust/%s.png" % name
         if dh_has(p):
             return Transform(p, zoom=BZ)
-        # fallback: the top third of the round 2 full-length sprite, a little larger (a crop, not new art)
-        return Transform(Crop((0, 0, 360, 520), "images/sprites/%s.png" % sprite), zoom=1.05)
+        # fallback: head and shoulders cropped from the round 2 full-length sprite, a little larger (a crop, not new
+        # art). Crop boxes found from the sprite alpha (first row with a run wider than 60 px = the head).
+        x0, y0 = BUST_CROP.get(sprite, (0, 0))
+        return Transform(Crop((x0, y0, 360, 400), "images/sprites/%s.png" % sprite), zoom=1.3)
+
+    BUST_CROP = {"ione": (0, 536), "ione_guard": (972, 0), "tamsin": (0, 0), "tamsin_lean": (0, 0), "crane": (0, 0),
+                 "crane_offer": (57, 0), "ruth": (4, 0), "ruth_write": (62, 0), "wren": (48, 0), "wren_delight": (48, 0)}
 
     BUSTS = [("ione", "ione"), ("ione_hungry", "ione_guard"), ("tamsin", "tamsin"), ("tamsin_grin", "tamsin_lean"),
              ("crane", "crane"), ("crane_smile", "crane_offer"), ("ruth", "ruth"), ("ruth_stern", "ruth_write"),
@@ -75,7 +80,7 @@ transform bust_in_right:
 
 ## Inserts: full frame under narration, with a darkening layer (35-55 %) and a 0.4 s dissolve.
 define insert_in = Dissolve(0.4)
-image insert_dim = Solid("#000000a0")
+image insert_dim = Solid("#00000073")  # 45 % darkening
 
 ## ---------------- set piece ③: the canal chase ----------------
 ## Three layers at three speeds (spec round 3): background 40 px/s, lamps 80 px/s, arcade pillars 160 px/s.

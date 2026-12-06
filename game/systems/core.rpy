@@ -488,8 +488,10 @@ screen chapter_card(num, title, sub=""):
             if sub:
                 text sub font "fonts/CormorantGaramond-Italic.ttf" size 26 color "#b8c7c6" xalign 0.5
 
+default dh_last_clock = ""
 screen clock(tm):
     zorder 40
+    on "show" action SetVariable("dh_last_clock", tm)
     text tm font "fonts/IBMPlexMono-Regular.ttf" size 26 color "#e8c27a" xalign 0.97 yalign 0.04 outlines [(2, "#0008", 0, 0)]
 
 init 999 python:
