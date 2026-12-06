@@ -151,7 +151,9 @@ class Game(object):
         raise Fail("timeout after 3 clicks on %r waiting for %s (screens now: %s)" % (name, what or name, self.st().get("screens")))
 
     def shot(self, name):
-        self.pg.screenshot(path=os.path.join(out, "smoke_%s_%s.png" % (name, self.tag)))
+        # round 5: 120 s, not Playwright's 30 s: on the loaded QA machine one screenshot of the software-GL page took
+        # > 30 s ("try again" FAIL "Page.screenshot: Timeout 30000ms", 06:13) while the game itself had passed the step
+        self.pg.screenshot(path=os.path.join(out, "smoke_%s_%s.png" % (name, self.tag)), timeout=120000)
 
 
 rows = []
@@ -276,7 +278,7 @@ with sync_playwright() as p:
                                  "the timed choice")
                 g2.click_text("Throw the tiller")
                 g2.wait(lambda s: g2.find("I throw the tiller over", None, s), 40, "the bank branch ('I throw the tiller over')")
-                pg2.screenshot(path=os.path.join(out, "smoke_timed_%s.png" % tag))
+                pg2.screenshot(path=os.path.join(out, "smoke_timed_%s.png" % tag), timeout=120000)
             finally:
                 g.logs.extend(["[timed page] " + l for l in g2.logs])
                 pg2.close()

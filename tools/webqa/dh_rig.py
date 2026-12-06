@@ -53,7 +53,8 @@ with sync_playwright() as p:
                     key = l.split("DH QA_READY rig_")[1].split()[0]
                     got.append(key)
                     time.sleep(max(0.0, arrived.get(i, time.time()) + 1.2 - time.time()))
-                    pg.screenshot(path=os.path.join(out, "rig_%s_%dx%d.png" % (key, w, h)))
+                    # round 5: 120 s (Playwright's 30 s ran out on the loaded QA machine, 06:3x, and killed the run)
+                    pg.screenshot(path=os.path.join(out, "rig_%s_%dx%d.png" % (key, w, h)), timeout=120000)
                 if "DH QA_DONE rig" in l:
                     done = True
                 if "EXCEPTION" in l:
