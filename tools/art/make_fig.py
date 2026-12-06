@@ -576,7 +576,8 @@ def tallied(kind="courier", pose="idle"):
 def sorin_lying():
     """Forecast: Sorin's body by Bollard Nine (the ferry-clerk coat), lying on his side."""
     f = Fig(H_AD, W=1500)
-    J = f.body(dict(armL=(-8, -20), armR=(45, 80), legL=(-4, -10), legR=(8, 30)), coat_hem=0.35, coat_flare=1.15)
+    # round 4: limbs laid along the body so the whole figure rests on the boards (was splayed, read as floating)
+    J = f.body(dict(armL=(-2, -4), armR=(3, 6), legL=(-1, -2), legR=(2, 6)), coat_hem=0.35, coat_flare=1.15)
     hh = f.hh; hx, hy = J["head"]
     f.poly([(hx - hh * 0.46, hy + hh * 0.2), (hx - hh * 0.36, hy + hh * 0.5), (hx + hh * 0.42, hy + hh * 0.5), (hx + hh * 0.75, hy + hh * 0.22)])  # clerk's cap
     f.buttons(4, J["neck"][0] - 10, J["neck"][1] - hh * 0.6, J["hip"][1] + 10)
@@ -587,7 +588,7 @@ def sorin_lying():
     nk = J["neck"]; f.line([(nk[0] - hh * 0.25, nk[1] - hh * 0.1), (nk[0] + hh * 0.25, nk[1] - hh * 0.1)], 3)
     f.eyes((150, 170, 176, 200), r=3.4, shut=True)
     im = f.render(light="L", warm_w=3)
-    return im.rotate(88, expand=True, resample=Image.BICUBIC)
+    return im.rotate(90, expand=True, resample=Image.BICUBIC)
 
 
 # ====================================================================== output
