@@ -25,3 +25,8 @@ loop/OFF
 loop/iter_*/shots/
 tools/webqa/tq.*
 progressive_download.txt
+loop/iter_*/ref/
+loop/iter_*/lead_work/
+loop/iter_*/qa_work/
+loop/iter_*/*.sh
+loop/iter_*/check_lead.log
