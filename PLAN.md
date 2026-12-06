@@ -1,8 +1,10 @@
-# THE DROWNED HOUR: plan (v0.1, 6 Dec 2026)
+# THE DROWNED HOUR: plan (v0.2, 6 Dec 2026)
 
 Requested by Parvez (@haenemn), msgs 38054/38060/38062/38100. Plan only, no game code yet.
 Engine: Ren'Py 8.6 (web export). Original IP. Tsukihime and Mahoyo are mood and craft references only (see research.md).
-Plot canon = iteration 3 in `plot_iterations.md` (3 iterations, each critiqued).
+Plot canon = **iteration 6** in `plot_iterations.md` (v1–v6, each critiqued; v4–v6 added 6 Dec at Parvez's msg 38310 "make it more complex, refine for 3 iterations, make it comparable to tsukihime remake, and go"). Benchmark: research.md §8.
+
+v0.2 changes: 6 factions, 15 named characters, 4 mystery layers with a 20-clue fair-play map, route lock A→B→C, 21 bad ends, 12 set pieces, 7 Almanac Pages, ~40 music cues, milestones re-sized to ~240k words, build⇄judge rubric (§14).
 
 ---
 
@@ -61,110 +63,91 @@ Checked 6 Dec 2026 with the Steam store search API, the VNDB API and a web searc
 4. The **Reckoners' Exchange** is a counting-house on Stockade Quay that trades hour-bonds. It is neutral, greedy and law-bound. It hired Ione.
 5. A borrowed hour falls due on its 12th anniversary. Paying early or late *spills* (floods). Hence Night 7, 03:12.
 
-## 4. Cast
 
-| | Want | Wound | Secret |
-|---|---|---|---|
-| **Sorin Hale** (19), narrator, Pier Nine night clerk; boathook | a small quiet life; to keep Tamsin safe | drowned for one hour at 7; his mother's body was never found | he *is* the city's unpaid hour (he learns it in Ch3–4) |
-| **Ione Marrick** (died at 22, twelve years ago), Unclocked dock diver; whaler's lance on a line | to finish dying properly | rose in the flood; she has worn so many echoes she can't tell which memories are hers | hired to kill Sorin at 03:12; closing the account ends her too |
-| **Tamsin Oduya** (18), noodle-barge daughter, apprentice reckoner; slide rule and almanac | to leave on the morning ferry to university on the mainland | brother Kofi drowned in the High Water | spends her lifespan keeping Kofi's echo alive; Pell told her to watch Sorin |
-| **Augustin Pell** (54), Harbourmaster, master reckoner, Sorin's benefactor | to keep the account open another 12 years | made the 03:12 reckoning; his daughter drowned inside it | he put the hour in Sorin; he will re-borrow it whatever it costs |
-| **Wren Pell** (15 forever), lucid echo; hosts Lost & Found | to be allowed to end | remembers her father choosing the city over her | she can talk to other echoes and could lead them |
-| **Silas Crane**, "the Tallyman", Unclocked enforcer | to become the open account and never hunger again | a debt-collector drained in his own counting-room | killing one person per night on the canal stairs to stockpile |
-| *Ballast* | terminal cat | – | stamps things |
+### Added in v0.2 (plot v6)
+6. **Contracts and signatures.** Moving a living person's time needs their signature (or a guardian's). A contract on a living account is **void if the account knows** (why Ione's contract dies in Route B).
+7. **Interest.** An open account must be serviced yearly or it folds early. Tamsin has paid Sorin's interest since she was twelve (the grey strand).
+8. **Holders and the funnel.** Only something that has died can hold an hour. A closing account pours into the nearest fresh echoes: Crane is drowning people near Pier Nine so the 03:12 hour pours into echoes he can drink.
+9. **Wet and dry.** Unclocked drowned in the High Water (*the Sodden*) end the moment the account closes; Unclocked made later (*the Tally*) keep going on stored hours.
+10. **Release.** A debt is released only by its creditors' signatures. The four thousand people shut outside the gates are the creditors (True End ritual: claim tickets).
+11. Taking an Unclocked's **warm coin** as a gift Tallies you a little: you must answer its summons.
 
-**Voice samples**
-- Sorin: "The rain in Merrowgate does not fall. It arrives, sideways, salted, already tired, and lies down on everything."
-- Ione: "Don't thank me. I'm not saving you. I'm keeping you fresh."
-- Ione (soft): "I remember a lighthouse. I don't know whose. I keep it anyway."
-- Tamsin: "Eat. You look like an echo with a job."
-- Tamsin (reckoning): "Owed: eleven seconds. Paid: my next birthday. Balanced. Move!"
-- Pell: "I saved forty thousand people with one hour, Sorin. Do you know what that hour weighs?"
-- Wren: "Ding ding! Welcome to Lost and Found, where the dead come to fill out paperwork."
-- Crane: "Thank you for waiting. It's so rare, these days, to meet a man who keeps proper time."
+## 4. Cast (15 + cat) and factions
+
+Full arcs: plot_iterations.md, Iteration 6. Placeholder silhouette colour in brackets.
+
+| Character | Role | Placeholder |
+|---|---|---|
+| **Sorin Hale** (19) | narrator; Pier Nine night clerk; boathook; holds the hour without knowing | (no sprite, POV) |
+| **Ione Marrick** (d. 22) | wet Unclocked dock diver, whaler's lance on a line; hired by the Exchange to kill him at 03:12 | navy, amber eyes |
+| **Tamsin Oduya** (18) | apprentice reckoner, noodle barge, slide rule; secretly pays his interest | green scarf |
+| **Augustin Pell** (54, looks 70) | Harbourmaster; shut the gates at 03:11 twelve years ago | black greatcoat, brass |
+| **Wren Pell** (15 forever) | lucid echo; Lost & Found host; Sorin lives the life meant for her | pale blue, lantern |
+| **Silas Crane** | leader of the Tally (dry Unclocked); the funnel | grey coat, no face |
+| **Dace Marlowe** | Sorin's predecessor; an echo at 02:00 | tar-black oilskin |
+| **Hester Vane** | Master of the Rolls, Reckoners' Exchange | violet |
+| **Ruth Calloway** | deputy harbourmaster, tidewarden captain | oilskin yellow |
+| **Mother Kell** | matriarch of the Sodden, old lock-keeper | sea-green, dripping |
+| **Kofi Oduya** (14 forever) | Tamsin's brother, an echo on the barge stairs | green, faded |
+| **Abena Oduya** | Tamsin's mother, noodle barge | orange apron |
+| **Linus Faro** | night reporter, *Lampwick Gazette* | brown, notebook |
+| **Pim** (11 forever) | Crane's child courier, warm coins | grey cap |
+| **Maren Hale** (d.) | Sorin's mother; diverted the hour | (echo only) |
+| *Ballast* | terminal cat | (CC0 photo) |
+
+**Factions:** Reckoners' Exchange (Hester) · Harbourmaster's Office (Pell, Ruth) · the Sodden (Kell) · the Tally (Crane, Pim) · Pier Nine (neutral ground) · the street (Abena, Linus). Each route foregrounds two (A: Sodden + Tally; B: Exchange + Office; C: all).
 
 ## 5. Structure: whole-game route chart
 
-Image: `route_chart.png` (source `route_chart.dot`).
+![route chart](route_chart.png)  (source `route_chart.dot`, render `dot -Tpng route_chart.dot -o route_chart.png`)
 
-```
-Prologue (Night 0) → Ch1 (Night 1) → Ch2 (Night 2) → Ch3 (Night 3) ─┬─ Route A "Undertow" (Ione)  Nights 4–7
-                                                                   ├─ Route B "Shoreline" (Tamsin) Nights 4–7
-                                                                   └─ Route C "Lantern" (Wren/Pell) Nights 4–7 → TRUE END
-```
-- **Split (end of Ch3, 03:00):** where Sorin goes at 03:00 on Night 3. **Pier Nine** (Ione; needs ione_trust ≥ 4) · **the noodle barge** (Tamsin; tamsin_bond ≥ 4) · **the Clock Tower** (Wren; shown only after cleared_A and cleared_B, needs wren_lucid ≥ 3). If the requirement fails → BE08 or the default A/B by the higher stat.
-- Main endings unlock in order (as in Tsukihime): C is locked until A and B are cleared at least once (any normal end).
+**Common route** Prologue + Ch1–3 (Nights 0–3) → split at 03:00 on Night 3.
+**Route lock (order matters):** first playthrough only **A "Undertow"** (Ione) is open; **B "Shoreline"** (Tamsin) opens after any A ending; **C "Lantern"** (Wren/Pell, true route) opens after A and B. Each route ends on the next one's question: A "who wrote the contract?" (blotted signature) → B "whose debt is it?" (Tamsin's sum: four thousand lines, unsigned) → C.
+**Mystery layers:** L1 why are people drowning near Pier Nine? (the funnel, answered Ch3) · L2 who hired Ione? (the Exchange, A) · L3 who signed it? (Sorin, before he forgot; B) · L4 whose debt? (the drowned of Gannet Lock; C).
 
-### Endings: 1 true · 5 normal · 18 bad = 24
-
-**True End.** **TE "Morning Ferry"** (Route C, wren_lucid = 5, settled ≥ 4, ione_trust ≥ 6, tamsin_bond ≥ 6): the echoes repay the hour, Sorin lives without his power, 03:13 strikes.
-
-**Normal ends**
-
-| | Route | Condition | Outcome |
-|---|---|---|---|
-| NE-A1 "Tide Closes" | A | default A | Ione kills Sorin at 03:12 as he asks; the echoes and the Unclocked end, Ione too. Rain stops. |
-| NE-A2 "Two Tickets" | A | ione_trust ≥ 8 | she turns Sorin before 03:12; the hour stays open with two Unclocked ferrymen, forever night. |
-| NE-B1 "Mainland" | B | default B | they flee on the 03:00 ferry; the account spills, Merrowgate floods behind them; they live, and the guilt stays. |
-| NE-B2 "Low Tide" | B | tamsin_bond ≥ 8 | Tamsin pays the hour with her remaining years; Sorin lives; she has one more summer. |
-| NE-C1 "Ferryman" | C | wren_lucid < 5 or settled < 4 | Sorin accepts Pell's re-borrow and becomes the living account for 12 more years; Wren stays. |
-
-**Bad ends** (each unlocks one Lost & Found skit + claim ticket)
-
-| # | Name | Where | Trigger | Rule it teaches | Skit gist (Wren + Ballast) |
-|---|---|---|---|---|---|
-| 01 | Overtime | Prologue | stay in the courier's echo past 03:00 | leave before the death minute | Sorin filed as item 0001; ticket "When the watch reaches the minute, LET GO." |
-| 02 | Warm Coin | Ch1 | accept the grey passenger's tip | a warm coin binds you to the payer | Wren bites the coin to check it; "Don't take a coin that's warm." |
-| 03 | Unarmed | Ch1 | step between Crane and Ione without the boathook (has_hook False) | carry the hook | Wren hands him a lost umbrella "for next time"; "Pick up the hook in the booth." |
-| 04 | Curiosity | Ch1 | answer the voice that calls your name from the canal | echoes can't say your name; something else can | Ballast hisses at the drawer; "Echoes don't know your name." |
-| 05 | Too Early | Ch2 | tell Tamsin about the death echo with tamsin_bond < 3 | reckoning costs life; rash love kills | Wren reads Tamsin's balance sheet aloud, badly; "Earn her calm before you tell her." |
-| 06 | Waterlogged | any | drowned ≥ 5 | step-ins cost memory | Sorin can't remember Wren; she re-introduces herself eleven times. |
-| 07 | Punched | Ch2 | punch Crane's ticket at the canal chase | the clerk's punch is an invitation | "Never punch a ticket for a man without footsteps." |
-| 08 | Benefactor | Ch3 | tell Pell about Ione's contract | Pell will cage you | an hour stretched to twenty years in the Clock Tower; the clock gag. |
-| 09 | Terminal Hunger | Ch1–3 | skip Tamsin's noodles 3 times | (comedy) eat | Sorin faints into a canal; Ballast eats his noodles; "EAT." |
-| 10 | Thirst | A | refuse Ione blood when hunger = 5 | starving vampires don't choose | Ione shows up at the counter to apologise; "Feed her, or let her go, but choose before dawn." |
-| 11 | Lance First | A | attack Ione at the Tide-Wall | she's better, and she's sad | Ione: "Did you think a boathook beats a lance?" |
-| 12 | Strangers | A | let Ione wear 3+ echoes in the Market | wearing burns her self | Ione doesn't know him; Wren gives her a name tag. |
-| 13 | Unbalanced | B | help Tamsin's reckoning with drowned ≥ 3 | a reckoner needs your full hours | the ledger tips over and buries them; maths joke. |
-| 14 | Last Ferry, Alone | B | board the 03:00 ferry without Tamsin | you can't run from a debt | Wren as conductor: "Single, not return?" |
-| 15 | Flood Tide | B | timed choice at the sea-wall runs out (8 s) | hesitation spills the account | stopwatch skit. |
-| 16 | Echo of an Echo | C | step into Wren's echo while inside another | recursion = lost forever | infinite Lost & Found offices, infinite Wrens. |
-| 17 | Keystone | C | accept Crane's partnership at 02:50 | hunger never pays | Crane as "auditor", the only skit with a villain cameo. |
-| 18 | 03:12 | any | reach Night 7 with forecast < 4 | learn your death to change it | the forecast as a ferry timetable; "Read the timetable." |
-
-The 18 tickets unlock **"Everything Claimed"**: Wren closes the office for good. It is the secret epilogue after the TE.
+### Endings: 1 true · 5 normal · 21 bad · 1 secret = 28
+- **TE "Morning Ferry"** (C; settled ≥ 5, wren_lucid = 5, ione_trust ≥ 6, tamsin_bond ≥ 6, knows_debt).
+- **NE-A1 "Tide Closes"** · **NE-A2 "Two Tickets"** (ione_trust ≥ 8) · **NE-B1 "Mainland"** · **NE-B2 "Low Tide"** (tamsin_bond ≥ 8) · **NE-C1 "Ferryman"**.
+- **Secret "Everything Claimed"** (all 21 claim tickets).
+- **Bad ends** (each = a rule + a Lost & Found skit + a claim ticket): 01 Overtime · 02 Warm Coin · 03 Unarmed · 04 Curiosity · 05 After Two · 06 Punched · 07 Too Early · 08 Waterlogged · 09 Benefactor · 10 Terminal Hunger · 11 Guest Book · 12 Thirst · 13 Lance First · 14 Strangers · 15 Unbalanced · 16 Last Ferry, Alone · 17 Flood Tide · 18 Echo of an Echo · 19 Keystone · 20 Dry Land · 21 03:12. Triggers and rules: plot v6 table.
 
 ### Variables (Ren'Py `default`)
-`ione_trust` 0–10 · `tamsin_bond` 0–10 · `wren_lucid` 0–5 · `pell_favor` 0–5 · `drowned` 0–6 · `forecast` 0–7 (knowledge of his own death) · `hunger` 0–5 (Ione) · `settled` 0–6 (echoes settled) · `noodles_skipped` 0–3 · flags `has_hook`, `knows_contract`, `knows_debt`, `knows_tamsin_cost`, `took_warm_coin`.
-Persistent: `persistent.cleared_A`, `persistent.cleared_B`, `persistent.endings` (set), `persistent.tickets` (set), `persistent.music_unlocked`.
+`ione_trust` 0–10 · `tamsin_bond` 0–10 · `wren_lucid` 0–5 · `pell_favor` 0–5 · `drowned` 0–6 · `forecast` 0–7 · `hunger` 0–5 · `settled` 0–6 · `noodles_skipped` 0–3 · `clues` (set of clue ids seen) · flags `has_hook`, `knows_contract`, `knows_debt`, `knows_tamsin_cost`, `took_warm_coin`, `ch1_choice` ("ione"/"tamsin").
+Persistent: `cleared_A`, `cleared_B`, `endings` (set), `tickets` (set), `music_unlocked` (set), `almanac` (set).
 
 ## 6. Chapter outline (1 chapter = 1 night)
 
-| Ch | Night | Beats | Set piece | Choices / bad ends |
-|---|---|---|---|---|
-| Prologue | 0 | booth at 02:40; the courier's echo; step-in; let go; sees his own death echo (Night 7, 03:12, the woman with the lance) | ★1 First Step-In | BE01 |
-| 1 | 1 | morning noodle barge with Tamsin; Pell's memorial bell; night: the grey passenger and warm coins; Crane vs Ione on Pier Nine; Ione: "I'm keeping you fresh" | ★2 Pier Nine 02:00 | BE02, BE03, BE04, BE09; first `ione_trust`/`tamsin_bond` choices |
-| 2 | 2 | Lampwick drownings in the paper; Sorin settles his first echo (a drowned baker); Ione explains the Unclocked; canal chase, where Sorin's ferry is the moving bridge | ★3 Canal Chase | BE05, BE07 |
-| 3 | 3 | Tamsin reckons in front of him; Pell's gala at the Exchange; Sorin learns the 12-year debt (partly); 03:00 split | ★4 The Bell Stair (Tamsin's first reckoning) | BE08, split |
-| A4–A7 | 4–7 | Ione's lost lighthouse memory; Market of Last Hours; Tide-Wall duel; 03:12 | ★5 Market of Last Hours · ★6 03:12 | BE10–12, NE-A1/A2 |
-| B4–B7 | 4–7 | Tamsin's balance sheet; Kofi's echo; mainland tickets; the sea-wall reckoning | ★4b Sea-wall reckoning · ★6 | BE13–15, NE-B1/B2 |
-| C4–C7 | 4–7 | Wren leads; settling echoes across the wards; Pell's re-borrow; Crane's betrayal; 4,000 minutes | ★6 03:12 (full) | BE16–17, NE-C1, TE |
-| Epilogue | – | 03:13; morning ferry; Lost & Found closes (after all tickets) | – | – |
+| Ch | Night | Title | Beats | Set piece | Words |
+|---|---|---|---|---|---|
+| Pro | 0 | Overtime | booth 02:40; courier echo; step-in; let go; the forecast (his corpse, Ione, 03:12, seven nights) | ① First Step-In | 5k |
+| 1 | 1 | Warm Coins | barge breakfast (Abena, Tamsin, Gazette map, loop-twos, grey strand); Pell's office (03:11 watch, portrait, Ruth); shift (Sodden bow, Linus, Pim's warm coin, voice in canal, oars at 02:00); Crane's Night-7 ticket; Ione falls; fight; route-weight choice; dawn | ② Pier Nine 02:00 | 12k |
+| 2 | 2 | Settling | third drowning; first settling (the baker); Ione's rules (Almanac 1–2); canal chase | ③ Canal Chase | 13k |
+| 3 | 3 | The Gala | Tamsin reckons (Almanac 3); Exchange gala, ink RSVP; L1 answered; split at 03:00 | ④ Bell Stair, ⑤ Gala Floor | 15k |
+| A | 4–7 | Undertow | lighthouse memory; Market of Last Hours; Linus Tallied; Tide-Wall duel; Pim betrays Crane; Almanac 4; blotted contract | ⑥ Market, ⑦ Tide-Wall, ⑫ | 55k |
+| B | 4–7 | Shoreline | Dace's echo (the handwriting); contract voids, Ione hunted; Abena's ask; Kofi; interest; sea-wall; Almanac 5–6 | ⑧ Dace's Echo, ⑨ Sea-Wall, ⑫ | 55k |
+| C | 4–8 | Lantern | Ruth + Gannet Lock logs; Maren's echo; Hester's bonds; settling the wards; Four Thousand Tickets; Almanac 7; 03:13 | ⑩ Logs, ⑪ Tickets, ⑫ full | 65k |
+| BE | | 21 bad ends + skits | ~0.5–1k each | | 20k |
 
-Word budget: prologue 5k · common 3 × 13k = 39k · routes A/B 35k each · C 40k · bad ends + skits 18 × 0.8k ≈ 15k · epilogues 5k → **≈ 175k words** (Mahoyo is about 400k in Japanese, Tsukihime longer, so this is deliberately smaller).
+Total ≈ **240k words** (Tsukihime remake ≈ 330–460k EN-equivalent across 2 routes; we aim for ~60–70% with 3 routes, see research.md §8).
 
-## 7. First playable (milestone M1) + later milestones
+### Set pieces (12)
+① First Step-In · ② Pier Nine 02:00 · ③ Canal Chase · ④ The Bell Stair · ⑤ The Gala Floor · ⑥ Market of Last Hours · ⑦ Tide-Wall Duel · ⑧ Dace's Echo · ⑨ Sea-Wall Reckoning · ⑩ Gannet Lock Logs · ⑪ Four Thousand Tickets · ⑫ 03:12 (ending-specific).
 
-**M1 = Prologue + Ch1 (~17k words)**
-- ≥ 1 real route-weight choice (Ch1: walk Tamsin home vs wait for the last sailing, which sets `tamsin_bond`/`ione_trust`), plus the step-in choice.
-- 3–4 reachable bad ends: BE01 Overtime, BE03 Unarmed, BE04 Curiosity (+ BE09 gag if cheap), each with a skit and claim ticket.
-- Set pieces ★1 First Step-In and ★2 Pier Nine 02:00, fully staged.
-- Music: main theme, Sorin piano, echo layer, Ione cue + fight stems, Wren waltz, 2 ambiences (rain-harbour, booth).
-- About 8 backgrounds (CC0 photos, processed), placeholder sprites (labelled), ticket UI, Lost & Found screen, ending list, music room.
-- Web build on GitHub Pages (sekrekorporat/drowned-hour) + a Linux/Windows zip.
-- **Estimated 3 build rounds**: R1 script + engine + UI; R2 art, music and staging; R3 polish, Parvez's notes, QA.
+### Almanac Pages (7)
+Our own diagram device (a ledger page drawn on screen, unlocked into an extras gallery): 1 Echoes · 2 The Unclocked · 3 Reckoning · 4 Wet and Dry · 5 Signatures · 6 Interest · 7 The 03:12 Sum.
 
-Later: **M2** Ch2–3 + split (~26k) · **M3** Route A · **M4** Route B · **M5** Route C + TE + Lost & Found finale · **M6** full polish, flowchart screen, translations?
+## 7. Milestones (word targets aligned to the benchmark)
+
+| M | Content | Words | Bad ends | Set pieces | Music cues |
+|---|---|---|---|---|---|
+| **M1** | Prologue + Ch1, ticket UI, Lost & Found, ending list, music room | ~17k | BE01–04 (+BE10 gag later) | ①② | 6 |
+| M2 | Ch2–3 + split | ~28k | 05–11 | ③④⑤ | +8 |
+| M3 | Route A | ~55k | 12–14 | ⑥⑦⑫a | +7 |
+| M4 | Route B | ~55k | 15–17 | ⑧⑨⑫b | +7 |
+| M5 | Route C + TE + Everything Claimed | ~65k | 18–21 | ⑩⑪⑫ | +8 |
+| M6 | polish, flowchart screen, art pass, translation? | edit | | | +4 |
+
+**M1 acceptance:** every path reaches its ending in the scripted test; lint clean; banned-term grep clean; clues 1–8 and 10–17 planted (clue grep); web + native screenshots of title, dialogue, choice, ①, ②, a skit, at 1280×800 and 390×844.
 
 ## 8. Music plan (Parvez reviews every track by ear; metrics are only a regression alarm)
 
@@ -181,7 +164,8 @@ Later: **M2** Ch2–3 + split (~26k) · **M3** Route A · **M4** Route B · **M5
 | "Count" | Crane / Unclocked | low clarinet + pizzicato ticking; rests where a heartbeat should be |
 | Echo layer | step-ins | reversed piano, tape warble, bowed glass, clock ticks (runs under any cue) |
 
-**Cue list (M1):** `main_theme`, `booth_night` (ambient piano), `echo_layer` (loop), `courier_run` (stems: pulse/strings/perc), `sting_count` (3-note stinger), `ione_fresh`, `pier_fight` (stems), `noodle_barge` (warm guitar), `wren_waltz` (+ `wren_toy` for skits), `bad_end` (one bell + drone), `amb_rain_harbour`, `amb_booth`.
+**M1 cues (6 music + stinger + ambience):** `main_theme` (title, piano + low strings, tide figure) · `booth_night` (sparse piano) · `echo_layer` (reversed piano + glass, loop under anything) · `pier_fight` (3 synced stems: perc / strings / cello lead) · `noodle_barge` (nylon guitar + harmonium, 'Almanac') · `wren_waltz` (celesta, also Lost & Found) · `sting_count` (low clarinet 3-note) · `bad_end` (bell + drone) · ambience `amb_rain_harbour`.
+**Full cue list (~40):** themes: main_theme, main_theme_piano, title_rain · Sorin: booth_night, tea_and_rain, blank_places · Ione: ione_fresh, ione_lighthouse, undertow_love · Tamsin: noodle_barge, almanac_count (5/4 bells), low_tide · Wren: wren_waltz, wren_toy, lantern · Pell: memorial, gate_0311 · Crane/Tally: sting_count, tallyman, funnel · Sodden: kell_lock, wet_hymn (solo voice) · Exchange: gala_quadrille, ledger_lines · action stems: courier_run, pier_fight, canal_chase, tide_wall, sea_wall · mystery: echo_layer, clue_motif, gazette_morning · finale: four_thousand, 0312, morning_ferry (major, TE only) · bad_end, lost_found_theme, ending_list · ambience: amb_rain_harbour, amb_booth, amb_canal, amb_gala.
 **Adaptive layering in Ren'Py:** fight cues are rendered as **synced stems** (same length and tempo), played on extra channels (`music_perc`, `music_str`, `music_lead`) started together, then raised and lowered with `renpy.music.set_volume(vol, delay, channel)` as the action escalates. Stingers sit on a `sting` channel and fire on `{w}`-separated text beats. The echo layer runs on its own channel under any cue. Lowpass/filters via Ren'Py 8.2+ audio filters for "underwater" moments.
 **Free production route (no paid generation):**
 1. Compose as MIDI/score in the workspace and render with **sfizz** using **VSCO2 CE (CC0)**, **VCSL (CC0)** and **Salamander Grand (CC-BY 3.0, credited)**. This toolchain already works here (PALE ATLAS).
@@ -191,6 +175,8 @@ Later: **M2** Ch2–3 + split (~26k) · **M3** Route A · **M4** Route B · **M5
 **Optional paid (needs William's OK, not planned):** commissioning a composer, roughly S$150–400 per track (market estimate, not quoted).
 
 ## 9. VN action plan: set pieces, shot by shot (Ren'Py ATL)
+
+(v0.2 numbering: ★1 = ①, ★2 = ②, ★3 = ③, ★4 = ④, ★5 = ⑥, ★6 = ⑫; ⑤⑦–⑪ get shot lists at M2–M5.)
 
 Principle from Mahoyo's director (4Gamer 2012): *no two characters standing face-on talking*. Cut a few images into layers and move the camera; "before the swing, what are the surroundings like"; sound timing is tuned by hand. Our free-asset limit fits this perfectly: few images, heavy layering, programmatic FX.
 Shared ATL kit (M1): `cam_push(z, t)`, `whip(x0, x1)`, `shake_small/big`, `flash_white(t)`, `freeze_desat`, `parallax3(bg, mid, fg)` via `camera` + `zpos`, `ghost_offset` (echo-wearing double image), `rain_fg` (foreground rain-on-glass layer), `cutin(part, side)` (close-up strip of eyes, hand or lance tip), `ticket_punch` (UI transition).
@@ -246,3 +232,24 @@ Repo: `sekrekorporat/drowned-hour` (create at M1), GitHub Pages for the web buil
 | Web build performance (big audio) | OGG/Opus, streaming, lazy image loading via Ren'Py web progressive download |
 | Shared box load (three game loops) | renders through heavyq, small batches |
 | Licences (SAO non-commercial, CC-BY piano) | CREDITS.md + in-game credits; no commercial release without replacing SAO assets |
+
+
+## 14. Build ⇄ judge rubric (gameloop standard §8; reference: Tsukihime -A piece of blue glass moon-)
+
+10 criteria × 0–5 = /50, evidence per score (a shot path, a script line, a test log). 5 = holds up next to the Tsukihime remake in that criterion; 3 = a competent free VN; 1 = broken or missing.
+
+| # | Criterion | What a 5 looks like |
+|---|---|---|
+| 1 | Prose | voice as tight as sample_scene.md; no filler; dread through rhythm, not adjectives |
+| 2 | Mystery & fair play | clues planted twice before payoff (clue grep), no answer from nowhere |
+| 3 | Set-piece staging | layered camera, flashes, shakes, cut-ins, hand-timed sound; never two sprites standing face-on |
+| 4 | Characters | each named character wants something on screen; dialogue distinct by voice |
+| 5 | Bad ends & Lost & Found | every BE teaches a rule; the skit is funny and plants lore |
+| 6 | Music & sound | judged by Parvez by ear (metrics only as a regression alarm) |
+| 7 | Visual presentation | backgrounds readable and moody; placeholders labelled; UI readable at 390×844 |
+| 8 | UI / systems | ticket box, choices, Lost & Found, ending list, music room, skip/rollback, settings |
+| 9 | Tech | lint clean, scripted playthrough of every path passes, web and native launch |
+| 10 | Originality | banned-term grep clean; nothing that reads as a Type-Moon copy |
+
+**Fixed views (shots each round):** title · dialogue (ADV) · NVL drift · choice · set piece ① peak · set piece ② peak · bad-end skit · ending list; at 1280×800 and 390×844 (web), 1280×800 (native).
+Broken build or licence miss caps the total at 20. Parvez's directives (loop/iter_NN/haenemn_*.md) beat the LEAD.
