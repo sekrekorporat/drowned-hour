@@ -10,7 +10,8 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-INS = ["bite", "loaf", "tiller", "almanac_page", "sp2_eyes_streak", "sp2_barb_wrist", "sp1_crane_close"]
+INS = ["bite", "loaf", "tiller", "almanac_page", "sp2_eyes_streak", "sp2_barb_wrist", "sp1_crane_close",
+       "coin_palm", "watch_stopped", "bell_rope", "cuff_marks", "punch", "lance_barb", "noodle_bowl", "gazette"]
 BGS = ["bakery", "arcades", "old_bridge"]
 bad = 0
 subj = json.load(open(os.path.join(ROOT, "art_src", "inserts_subject.json")))

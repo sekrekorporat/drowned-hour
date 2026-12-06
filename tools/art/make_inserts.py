@@ -416,8 +416,220 @@ def sp1_crane_close():
     return finish(rgb, over(edge_fix(head), edge_fix(hand)), None, seed=16)
 
 
+# ====================================================================== Night 1 inserts (item 4)
+def _palm(b, cx, cy, sc=1.0, col=SKIN_SORIN):
+    """an open palm seen from above, fingers to the top; returns nothing (draws into region 'skin')."""
+    P = lambda x, y: (cx + x * sc, cy + y * sc)
+    b.shape("skin", path(P(-200, 420), (P(-210, 250), P(-190, 120), P(-170, 40)), (P(-120, -40), P(120, -40), P(170, 40)),
+                         (P(200, 120), P(210, 250), P(190, 420))), col)
+    for i, (dx, L) in enumerate(((-128, 190), (-44, 236), (42, 226), (124, 170))):
+        top = P(dx, -40 - L); bot = P(dx, -20)
+        b.shape("skin", capsule(((top[0] + bot[0]) / 2, (top[1] + bot[1]) / 2), (0, 1), (bot[1] - top[1]) / 2, 40 * sc), col)
+        for t in (0.35, 0.65):
+            y = top[1] + (bot[1] - top[1]) * t
+            b.taper([(top[0] - 26 * sc, y), (top[0], y + 4 * sc), (top[0] + 26 * sc, y)], 3, 2, (52, 40, 34, 200), "det")
+    b.shape("skin", capsule(P(-250, 120), (0.6, -0.8), 110 * sc, 44 * sc), col)            # thumb
+    for (a, c1, c2, e) in (((-170, 60), (-60, 120), (60, 90), (170, 40)), ((-150, 200), (-40, 160), (40, 200), (120, 150))):
+        b.taper(bez(P(*a), P(*c1), P(*c2), P(*e), 12), 4, 2, (52, 40, 34, 200), "det")
+
+
+def coin_palm():
+    rgb = background(glows=[(300, 140, 560, 0.26)])
+    b = fig("L", face="skin")
+    b.shape("sleeve", path((360, 760), ((380, 700), (420, 660), (460, 650)), (820, 650), ((860, 660), (900, 700), (920, 760))), BODY)
+    _palm(b, 640, 250, 1.0)
+    b.ellipse("coin", (650, 300), 92, 88, BRASS)
+    b.ellipse("coin_in", (650, 300), 74, 70, (176, 136, 66))
+    # the mark on the coin: a wave over three lines
+    b.taper(bez((598, 300), (620, 270), (650, 330), (702, 292), 14), 7, 7, (120, 88, 40, 255))
+    for y in (322, 338):
+        b.line([(612, y), (688, y)], 4, (120, 88, 40, 255), "fx")
+    b.dot((618, 262), 6, (255, 236, 180, 220))
+    im, _ = b.render({})
+    return finish(rgb, im, None, seed=21)
+
+
+def watch_stopped():
+    rgb = background(top=(5, 9, 11), bottom=(16, 26, 30), glows=[(420, 180, 600, 0.24)])
+    b = fig("L", face="dial")
+    cx, cy = 640, 380
+    b.stroke("chain", [(640, 60), (700, -40)], 18, BRASS)
+    b.ellipse("bow", (640, 90), 46, 40, BRASS); b.ellipse("bow_in", (640, 90), 28, 24, (10, 14, 18))
+    b.shape("crown", [(612, 104), (668, 104), (664, 140), (616, 140)], BRASS)
+    b.ellipse("case", (cx, cy), 250, 250, BRASS)
+    b.ellipse("dial", (cx, cy), 214, 214, (206, 196, 172))
+    for i in range(60):
+        a = math.radians(i * 6); r0 = 190 if i % 5 else 168
+        b.line([(cx + math.sin(a) * r0, cy - math.cos(a) * r0), (cx + math.sin(a) * 200, cy - math.cos(a) * 200)], 4 if i % 5 == 0 else 2, (36, 32, 30, 255), "fx")
+    # stopped at eleven past three (Pell's watch, ch1)
+    for ang, L, w in ((math.radians((3 + 11 / 60) * 30), 110, 12), (math.radians(11 * 6), 168, 7)):
+        tip = (cx + math.sin(ang) * L, cy - math.cos(ang) * L)
+        b.taper([(cx - math.sin(ang) * 20, cy + math.cos(ang) * 20), (cx, cy), tip], w, 2, (24, 22, 24, 255))
+    b.dot((cx, cy), 12, (24, 22, 24, 255))
+    # water inside the glass: a line of beads along the lower edge, a crack
+    rnd = random.Random(4)
+    for i in range(40):
+        a = math.radians(120 + i * 3); r = 196 + rnd.uniform(-6, 6)
+        b.dot((cx + math.sin(a) * r * 0.98, cy - math.cos(a) * r), rnd.uniform(4, 9), (120, 160, 170, 150))
+    b.taper([(cx - 150, cy - 120), (cx - 60, cy - 40), (cx - 30, cy + 10), (cx + 40, cy + 30)], 3, 1, (250, 250, 240, 200))
+    b.taper(bez((cx - 180, cy - 90), (cx - 130, cy - 170), (cx - 60, cy - 200), (cx + 10, cy - 206), 14), 10, 2, (255, 255, 250, 120))
+    im, _ = b.render({})
+    return finish(rgb, im, None, seed=22)
+
+
+def bell_rope():
+    rgb = background(top=(5, 9, 12), bottom=(14, 26, 30), glows=[(860, 120, 520, 0.24)])
+    b = fig("L", face="hands")
+    # the bell at the top edge, the rope down through the frame, a hand pulling it
+    b.shape("bell", path((470, -40), ((480, 60), (440, 120), (380, 160)), (900, 160), ((840, 120), (800, 60), (810, -40))), BRASS)
+    b.shape("bell", [(360, 150), (920, 150), (930, 184), (350, 184)], BRASS)
+    b.ellipse("clapper", (640, 200), 34, 30, (40, 44, 48))
+    b.stroke("rope", [(640, 200), (650, 420), (628, 780)], 34, (120, 96, 60))
+    for y in range(220, 760, 22):
+        x = 640 + (y - 200) * 0.02 if y < 420 else 650 - (y - 420) * 0.06
+        b.line([(x - 16, y), (x + 16, y + 12)], 3, (70, 54, 34, 255), "det")
+    for i in range(4):
+        y = 400 + i * 40
+        b.shape("hands", capsule((660, y), (1, 0), 62, 22), SKIN_SORIN)
+    b.shape("hands", path((700, 380), ((780, 390), (820, 470), (800, 560)), ((790, 620), (800, 700), (820, 760)), (980, 760), ((940, 660), (900, 520), (860, 440)), ((820, 380), (760, 360), (700, 380))), SKIN_SORIN)
+    b.shape("sleeve", path((800, 600), ((860, 580), (940, 580), (980, 600)), (1060, 760), (820, 760)), BODY)
+    b.taper(bez((600, 396), (630, 372), (670, 372), (700, 384), 10), 8, 3, (52, 40, 34, 255), "det")
+    for i in range(1, 4):
+        y = 400 + i * 40 - 20
+        b.taper([(604, y), (660, y - 3), (716, y)], 3, 2, (52, 40, 34, 220), "det")
+    im, _ = b.render({})
+    o, d = overlay(); rain(d, 120, 6, alpha=50)
+    return finish(rgb, im, down(o), seed=23)
+
+
+def cuff_marks():
+    rgb = background(glows=[(1000, 160, 520, 0.22)])
+    b = fig("R", face="skin")
+    arm = path((1340, 640), ((1100, 600), (860, 540), (620, 500)), ((520, 486), (420, 470), (330, 470)),
+               ((250, 450), (150, 440), (90, 456)), ((50, 470), (56, 500), (96, 508)), ((170, 520), (250, 530), (320, 556)),
+               ((420, 600), (560, 640), (700, 660)), ((900, 690), (1100, 740), (1340, 780)))
+    b.shape("skin", arm, (70, 72, 84))
+    b.shape("cuff", path((760, 470), ((800, 520), (820, 600), (800, 700)), ((900, 720), (1000, 740), (1060, 740)), ((1090, 640), (1070, 540), (1020, 470))), (30, 38, 48))
+    b.shape("sleeve", path((1000, 440), ((1060, 520), (1080, 640), (1050, 760)), (1340, 760), (1340, 400)), BODY)
+    for x in (840, 900, 960):
+        b.line(bez((x, 486), (x + 20, 560), (x + 24, 640), (x + 10, 720), 10), 2, (60, 82, 100, 255), "det")
+    b.dot((1036, 600), 9, BRASS + (255,), layer="det")
+    for (x, y) in (((560, 548), (610, 540))):
+        pass
+    for (x, y) in ((560, 548), (612, 540)):                 # two old marks, healed pale
+        b.dot((x, y), 8, (150, 150, 160, 255)); b.dot((x, y), 4, (90, 70, 80, 255))
+    b.taper(bez((420, 570), (500, 560), (600, 556), (720, 566), 10), 2, 1.5, (90, 120, 140, 160), "det")
+    im, _ = b.render({})
+    return finish(rgb, im, None, seed=24)
+
+
+def punch():
+    rgb = background(top=(5, 9, 12), bottom=(18, 28, 32), glows=[(320, 160, 560, 0.26)])
+    g = fig("L", face="glove"); gx = 640
+    sc = 1.45
+    T = lambda x, y: (gx + (x - gx) * sc, 120 + (y - 140) * sc)
+    g.shape("punch", [T(gx - 50, 140), T(gx + 64, 140), T(gx + 56, 240), T(gx - 42, 240)], (70, 76, 82))
+    g.shape("punch", path(T(gx - 40, 470), (T(gx - 50, 380), T(gx - 40, 300), T(gx - 20, 230)), T(gx, 230), (T(gx - 14, 300), T(gx - 20, 380), T(gx - 10, 470))), (70, 76, 82))
+    g.shape("punch", path(T(gx + 60, 470), (T(gx + 80, 380), T(gx + 64, 300), T(gx + 36, 230)), T(gx + 16, 230), (T(gx + 40, 300), T(gx + 48, 380), T(gx + 32, 470))), (70, 76, 82))
+    g.shape("ticket", [T(gx - 260, 170), T(gx + 4, 156), T(gx + 8, 214), T(gx - 254, 228)], (214, 206, 186))
+    g.shape("glove", path(T(gx - 110, 600), (T(gx - 130, 540), T(gx - 120, 470), T(gx - 80, 440)), T(gx + 60, 440), (T(gx + 100, 480), T(gx + 110, 560), T(gx + 100, 600))), GREY_GLOVE)
+    for i in range(3):
+        y = 466 + i * 36
+        g.shape("glove", capsule(T(gx + 10 + i * 4, y), (1, 0), (92 - i * 6) * sc, 18 * sc), GREY_GLOVE)
+    g.dot(T(gx - 60, 190), 12, (20, 22, 26, 255))
+    for y in (176, 200):
+        g.line([T(gx - 236, y + 4), T(gx - 110, y)], 4, (120, 110, 96, 255), "fx")
+    g.line([T(gx - 230, 214), T(gx - 180, 213)], 4, (150, 50, 40, 255), "fx")
+    im, _ = g.render({})
+    return finish(rgb, im, None, seed=25)
+
+
+def lance_barb():
+    rgb = background(top=(4, 9, 12), bottom=(18, 36, 42), glows=[(900, 200, 520, 0.22)])
+    b = fig("L", face="none")
+    b.stroke("lance", [(-80, 860), (640, 380)], 40, BODY)
+    b.shape("lance", [(630, 360), (1040, 120), (1070, 166), (666, 420)], BODY)
+    b.shape("lance", [(1032, 106), (1160, 50), (1080, 180)], BODY)
+    b.shape("lance", path((860, 230), ((820, 180), (770, 140), (700, 126)), (712, 160), ((760, 176), (800, 214), (830, 270))), BODY)
+    b.shape("collar", [(560, 400), (626, 356), (660, 410), (594, 454)], BRASS)
+    for t in (0.3, 0.6):
+        x0, y0 = 560 + 66 * t, 400 - 44 * t
+        b.line([(x0, y0), (x0 + 34, y0 + 54)], 3, (120, 90, 40, 255), "det")
+    b.line([(-80, 836), (640, 356)], 4, (60, 82, 100, 255), "det")
+    b.line([(660, 372), (1050, 140)], 3, (60, 82, 100, 255), "det")
+    im, _ = b.render({})
+    o, d = overlay(); rain(d, 160, 11, alpha=70)
+    for i in range(14):                                          # drops running off the barb
+        y = 150 + i * 26; d.ellipse([(708 - 4) * S, y * S, (708 + 4) * S, (y + 10) * S], fill=(170, 210, 226, 200 - i * 12))
+    return finish(rgb, im, down(o), seed=26)
+
+
+def noodle_bowl():
+    rgb = background(top=(8, 10, 12), bottom=(22, 26, 28), glows=[(640, 300, 600, 0.30)])
+    b = fig("L", face="none")
+    b.shape("table", [(-40, 560), (1320, 540), (1320, 760), (-40, 760)], (48, 36, 26))
+    b.shape("bowl", path((300, 330), ((320, 520), (460, 620), (640, 620)), ((820, 620), (960, 520), (980, 330))), (60, 92, 104))
+    b.shape("bowl", [(560, 610), (720, 610), (740, 660), (540, 660)], (60, 92, 104))
+    b.ellipse("broth", (640, 330), 340, 70, (150, 104, 52))
+    b.line(bez((310, 360), (420, 400), (860, 400), (970, 360), 18), 6, (200, 206, 196, 255), "det")
+    rnd = random.Random(5)
+    for i in range(22):
+        x0 = rnd.uniform(380, 860); y0 = rnd.uniform(296, 360)
+        b.taper(bez((x0, y0), (x0 + 40, y0 - 20), (x0 + 80, y0 + 20), (x0 + 130, y0 - 6), 12), 7, 6, (236, 214, 150, 255))
+    b.dot((520, 318), 26, (240, 236, 220, 255), ry=16); b.dot((520, 318), 12, (230, 170, 40, 255), ry=8)
+    for x in (720, 760):
+        b.dot((x, 300), 16, (70, 120, 60, 255), ry=6)
+    b.stroke("sticks", [(760, 330), (1200, 60)], 14, (150, 110, 60))
+    b.stroke("sticks", [(800, 340), (1250, 100)], 14, (150, 110, 60))
+    im, _ = b.render({})
+    o, d = overlay()
+    for k in range(5):
+        x = 480 + k * 70
+        d.line([((x + math.sin(t / 3) * 20) * S, (260 - t * 12) * S) for t in range(20)], fill=(220, 226, 230, 50), width=10 * S)
+    return finish(rgb, im, down(o.filter(ImageFilter.GaussianBlur(6 * S))), seed=27)
+
+
+def gazette():
+    rgb = background(top=(6, 10, 12), bottom=(14, 22, 24), glows=[(980, 140, 700, 0.30)])
+    pg = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(pg)
+    corners = [(180, 34), (1110, 40), (1100, 704), (170, 698)]
+    d.polygon([(x * S, y * S) for x, y in corners], fill=(150, 140, 118, 255))
+    def P(u, v):
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = corners
+        top = (x0 + (x1 - x0) * u, y0 + (y1 - y0) * u); bot = (x3 + (x2 - x3) * u, y3 + (y2 - y3) * u)
+        return (top[0] + (bot[0] - top[0]) * v) * S, (top[1] + (bot[1] - top[1]) * v) * S
+    fdir = os.path.join(ROOT, "game", "fonts")
+    serif = sorted(f for f in os.listdir(fdir) if f.lower().endswith((".ttf", ".otf")) and "cormorant" in f.lower())
+    F = lambda px: ImageFont.truetype(os.path.join(fdir, serif[0]), px * S) if serif else ImageFont.load_default()
+    ink = (24, 22, 24, 240)
+    d.text(P(0.30, 0.03), "THE GAZETTE", font=F(66), fill=ink)
+    d.line([P(0.03, 0.145), P(0.97, 0.145)], fill=ink, width=3 * S)
+    d.text(P(0.05, 0.158), "ONE PENNY  ·  TIDE TABLES WITHIN  ·  SPRING EDITION", font=F(22), fill=ink)
+    d.line([P(0.03, 0.205), P(0.97, 0.205)], fill=ink, width=2 * S)
+    d.text(P(0.05, 0.22), "HARBOURMASTER PELL CUTS THE RIBBON", font=F(40), fill=ink)
+    d.text(P(0.05, 0.32), "Mr Augustin Pell opens the new works, and is wished many happy returns", font=F(26), fill=(24, 22, 24, 200))
+    rnd = random.Random(9)
+    for col in range(3):
+        u0 = 0.05 + col * 0.31
+        for i in range(16):
+            v = 0.40 + i * 0.034
+            u1 = u0 + 0.27 * (rnd.uniform(0.55, 1.0) if i % 6 == 5 else 1.0)
+            d.line([P(u0, v), P(u1, v)], fill=(60, 56, 54, 170), width=5 * S)
+        if col < 2:
+            d.line([P(u0 + 0.29, 0.39), P(u0 + 0.29, 0.95)], fill=(60, 56, 54, 140), width=2 * S)
+    pg = down(pg)
+    a = np.asarray(pg).astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W]
+    lit = 1.05 - 0.5 * np.clip(np.sqrt((xx - 980) ** 2 + (yy - 120) ** 2) / 1200, 0, 1)
+    a[..., :3] *= lit[..., None]
+    pg = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+    return finish(rgb, pg, None, seed=28)
+
+
 INSERTS = {"bite": bite, "loaf": loaf, "tiller": tiller, "almanac_page": almanac_page,
-           "sp2_eyes_streak": sp2_eyes_streak, "sp2_barb_wrist": sp2_barb_wrist, "sp1_crane_close": sp1_crane_close}
+           "sp2_eyes_streak": sp2_eyes_streak, "sp2_barb_wrist": sp2_barb_wrist, "sp1_crane_close": sp1_crane_close,
+           "coin_palm": coin_palm, "watch_stopped": watch_stopped, "bell_rope": bell_rope, "cuff_marks": cuff_marks,
+           "punch": punch, "lance_barb": lance_barb, "noodle_bowl": noodle_bowl, "gazette": gazette}
 
 
 def sheet(names, out="sheet3_inserts.jpg"):
