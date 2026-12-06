@@ -1,10 +1,10 @@
 # BUILDER 03 — dev report (job d994, 6 Dec 2026 16:25–18:05 SGT)
 
-Code head: **40bb7b3** on main (pushed). Build: https://sekrekorporat.github.io/drowned-hour/ (gh-pages, built from the
+Game code head: **40bb7b3** on main (pushed; later commits c56b16d, fda6156 touch only check.sh timeouts, tools/webqa and loop/ files). Build: https://sekrekorporat.github.io/drowned-hour/ (gh-pages, built from the
 same head by `tools/release_web.sh`, phone menu check run on the local build first; result line at the end).
 Tests: `tools/check.sh` on 40bb7b3: result at the end (15 autoplay paths, hits check, credits check, 3 title-menu
 screens, 8 phone-layout screens). Shots: `loop/iter_03/shots/dev/` (18 native fixed views + `contact_sheet.jpg`),
-`loop/iter_03/shots/dev/web/` (8 phone menu shots at 844x390 from the web build).
+`loop/iter_03/shots/dev/web/` (8 phone menu shots at 844x390 from the 40bb7b3 web build, taken with the fixed dh_menus.py).
 
 ## Packages (MUST order)
 
@@ -99,7 +99,30 @@ screens, 8 phone-layout screens). Shots: `loop/iter_03/shots/dev/` (18 native fi
 - The forecast body is still the round 2 composite (redraw not delivered).
 - Departure-board header vs clock time was not re-checked this round.
 - Phone variant text box keeps its round 2 height (240 px art); only the desktop box went to 150 px.
+- Web menu shots: the first menu check (in release_web.sh) saved the last 4 shots one screen late (Lost & Found shot
+  showed the dissolve to Music Room, and so on). Fixed in fda6156 (shots timed from the READY line, stale ones
+  skipped); the 8 shots in shots/dev/web/ are from the fixed script and match their names. Screenshots under
+  SwiftShader take 4-7 s on a loaded machine, so the game's 5.5 s hold per screen is tight; next round the hold
+  could be longer on the web (screens.rpy DH_QA == "menus" timer).
 - In fast-skip QA shots the "Almanac page 2 added" notify stays on screen into later shots (real play: 3 s).
 - Music is still provisional (Parvez's keep/redo pending).
 
 ## Results
+
+- **Lint:** 0 errors; 1,312 dialogue blocks, 25,984 words, 16 menus, 72 images, 34 screens.
+- **check.sh on 40bb7b3** (log: `iter_03/check_dev.log`), run while 4 other heavy jobs shared the machine:
+  lint ok, banned terms ok, clues ok (1-17, 19), **13 of 15 paths ok** (be01-be07, pro_booth, ch1_nothungry,
+  n2_main 14 menus Start→END OF NIGHT TWO, n2s, n2_tamsin, n2_ask), hits 52 / unsounded 0, credits index 215 / 0
+  missing, 3/3 title-menu screens, 8/8 phone-layout screens (stems after Music Room: none), 0 exceptions.
+  main_ione and main_tamsin were killed by the old 180 s path timeout before reaching their card (no exception;
+  the X server stopped with the timeout). Re-run alone right after with the new 300 s timeout (c56b16d):
+  **main_ione → M1 in 56 s, main_tamsin → M1 in 152 s, 7 menus each, 0 exceptions.** So 15/15 paths reach their
+  ending; a clean full run of check.sh with the new timeouts was not repeated before the hand-off (judges started 18:09).
+- **Web:** `tools/release_web.sh` on 40bb7b3: web build 72 MB, phone menu check **8/8 opened**, QA_STEMS after Music
+  Room `perc=-,str=-,lead=-`, pushed gh-pages (40bb7b3). https://sekrekorporat.github.io/drowned-hour/
+- **Shots:** 18 native fixed views in `shots/dev/` (title, choice, nvl, sp1, forecast, dialogue, sp2, choice2, skit,
+  lostfound, musicroom, credits, dialogue2, bite, almanac, timed, sp3, ending) + `contact_sheet.jpg`; the skit shot
+  was retaken after the Wren fix (40bb7b3) and shows her bust.
+- Hand-off: gate 18:02 FULL (LEAD fable high, QA and SOUND opus high); launchers 50e6 / 635d / e50f; state.json phase
+  "judge"; the three judges started 18:09 (lead03 b236, qa03 9492, meval03 93a0).
+

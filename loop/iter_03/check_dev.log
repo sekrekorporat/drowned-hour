@@ -1,0 +1,41 @@
+== lint
+LINT: ok
+  The game contains 1,312 dialogue blocks, containing 25,984 words and 134,393
+  characters, for an average of 19.8 words and 102 characters per block.
+== banned terms
+BANNED: ok
+== clues planted in M1 (clue(n) calls)
+CLUES: ok (1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19)
+== autoplay (every path must reach its ending; Night 1 paths stop at M1, Night 2 paths at N2)
+  main_ione -> 'none' (expected M1)  FAIL; see /tmp/dhcheck/main_ione/run.log and /work/vn/traceback.txt
+  main_tamsin -> 'none' (expected M1)  FAIL; see /tmp/dhcheck/main_tamsin/run.log and /work/vn/traceback.txt
+  be01 -> BE01  ok (2 menus)
+  be02 -> BE02  ok (3 menus)
+  be03 -> BE03  ok (6 menus)
+  be04 -> BE04  ok (5 menus)
+  pro_booth -> M1  ok (6 menus)
+  ch1_nothungry -> M1  ok (7 menus)
+  n2_main -> N2  ok (14 menus)
+  n2s -> N2  ok (7 menus)
+  n2_tamsin -> N2  ok (7 menus)
+  n2_ask -> N2  ok (7 menus)
+  be05 -> BE05  ok (6 menus)
+  be06 -> BE06  ok (7 menus)
+  be07 -> BE07  ok (2 menus)
+== every staged hit (whip, cut-in, flash, shake, pulse) has a sound within 2 lines
+  staged hits 52 unsounded 0  ok
+== every asset under game/ has its own CREDITS.md line
+  credits index: 215 assets, 0 without a CREDITS line  ok
+== title-menu screens (round 1 shipped a crash here that no test opened)
+  lostfound -> screen shot  ok
+  musicroom -> screen shot  ok
+  credits -> screen shot  ok
+== every game-menu screen on the PHONE layout (round 2 shipped a phone-only crash on 5 of them)
+  8 screens opened on the phone layout  ok (QA_STEMS after music room: perc=-,str=-,lead=-)
+== exceptions in any run log
+  none
+FAILED
+main_ione exit=0 ENDING main_ione M1 
+main_ione took 56 s
+main_tamsin exit=0 ENDING main_tamsin M1 
+main_tamsin took 152 s
