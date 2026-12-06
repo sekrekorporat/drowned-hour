@@ -304,8 +304,8 @@ label pro_forecast:
     "The echo shivers at its edges the way they all do. In the shiver I read the time off the dead man's wrist. My wrist. My watch, the cheap one with the scratched face."
     "{size=40}03:12.{/size}"
     "And beneath it, the date. That is the part that matters, the part an echo of the dead should never, ever be able to show."
-    "{cps=16}Seven nights from now.{/cps}"
     $ qa_mark("forecast")
+    "{cps=16}Seven nights from now.{/cps}"
     window hide
     play music "audio/music/main_theme.ogg" noloop
     play sound "audio/sfx/bell_far.ogg"

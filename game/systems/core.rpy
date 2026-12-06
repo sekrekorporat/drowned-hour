@@ -42,7 +42,7 @@ init -20 python:
             pass
 
     def dh_menu(items, **kwargs):
-        if DH_AUTOPLAY:
+        if DH_AUTOPLAY and not (DH_QA and not store.dh_autoskip):
             path = AUTOPATHS.get(DH_AUTOPLAY, {})
             choices = [(l, v) for (l, v) in items if v is not None]
             idx = path.get(store.menu_key, 0)
@@ -56,7 +56,7 @@ init -20 python:
         dh_log("QA_READY " + name)
         if not renpy.emscripten:
             renpy.screenshot(os.path.join(DH_OUT, name + ".png"))
-            renpy.quit()
+            os._exit(0)  # renpy.quit() sometimes hung at the end card; QA needs no save on exit
 
     def qa_mark(name):
         if DH_QA and DH_QA == name:
@@ -195,19 +195,19 @@ transform bgc:
 transform cam_reset:
     subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.0 xoffset 0 yoffset 0 rotate None matrixcolor None
 transform cam_push(z=1.08, t=8.0):
-    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5
-    ease t zoom z
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 rotate None matrixcolor None
+    ease t zoom z xoffset 0 yoffset 0
 transform cam_pull(z0=1.15, t=4.0):
-    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom z0
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom z0 xoffset 0 yoffset 0 rotate None matrixcolor None
     easeout t zoom 1.0
 transform cam_whip(x0=-700, t=0.35):
-    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.05 xoffset x0
-    easeout t xoffset 0
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.5 xoffset max(-420, min(420, x0)) yoffset 0 rotate None matrixcolor None
+    easeout t xoffset 0 zoom 1.05
 transform cam_tilt_up(y0=260, t=2.6):
-    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.1 yoffset y0
-    ease t yoffset -40
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.5 yoffset max(-240, min(240, y0)) xoffset 0 rotate None matrixcolor None
+    ease t yoffset 0 zoom 1.08
 transform cam_run:
-    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.06
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.06 xoffset 0 yoffset 0 rotate None matrixcolor None
     block:
         ease 0.18 yoffset -8 xoffset 4
         ease 0.18 yoffset 6 xoffset -5
@@ -320,3 +320,9 @@ screen clock(tm):
 screen placeholder_note():
     zorder 60
     text "art: PLACEHOLDER (silhouettes + processed CC0 photos)" font "fonts/IBMPlexSansCondensed-Regular.ttf" size 14 color "#ffffff88" xalign 0.01 yalign 0.995
+
+init 999 python:
+    # QA/autoplay: always open a 1280x720 window (a smaller desktop in an earlier run gets remembered otherwise).
+    if (DH_QA or DH_AUTOPLAY) and not renpy.emscripten:
+        _preferences.physical_size = (config.screen_width, config.screen_height)
+        _preferences.fullscreen = False

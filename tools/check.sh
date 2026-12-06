@@ -35,7 +35,7 @@ declare -A expect=( [main_ione]=M1 [main_tamsin]=M1 [be01]=BE01 [be02]=BE02 [be0
 for path in main_ione main_tamsin be01 be02 be03 be04; do
   out=/tmp/dhcheck/$path; rm -rf "$out"; mkdir -p "$out"
   ( cd "$SDK" && DH_AUTOPLAY=$path DH_OUT=$out RENPY_SKIP_SPLASHSCREEN=1 SDL_AUDIODRIVER=dummy \
-      timeout 300 xvfb-run -a -s "-screen 0 1280x800x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
+      timeout 300 xvfb-run -a -s "-screen 0 1600x1000x24" ./renpy.sh "$ROOT" > "$out/run.log" 2>&1 )
   got=$(grep -oE "^ENDING $path [A-Z0-9]+" "$out/autoplay.log" 2>/dev/null | awk '{print $3}' | tail -1)
   menus=$(grep -c '^menu ' "$out/autoplay.log" 2>/dev/null)
   if [ "$got" = "${expect[$path]}" ]; then say "  $path -> $got  ok ($menus menus)"

@@ -254,6 +254,23 @@ label ch1_after_ione:
     sor "Will you tell me why you were looking at me like that?"
     "She looks at me now, and for a second it's there again, the thing from the forecast, the thing that isn't hatred."
     io "Ask me on the seventh night."
+    sor "Who pushed you?"
+    io "Somebody who knew I'd be up here. That's a short list." 
+    "She glances at me sideways, a quick lamp-flash of amber."
+    io "You're not on it. You'd have to be a great deal more interesting."
+    sor "The men on the pier. The ones who didn't drown."
+    io "Tallied. They took his money. Warm money." 
+    "She says it the way the dockers say {i}consumption{/i}, as if the word itself were catching."
+    io "Take a coin from him and you take a string with it. When he pulls, you come. They'll walk into the canal for him and stand on the bottom until he says they can come up. Some of them he forgets to call."
+    "I think about the bow from the drowned steps, every night since the autumn. I think about the coin Pim held out to me, warm as a hand."
+    sor "And you? Whose money do you take?"
+    "For a moment I think she's going to hit me with the butt of the lance. Instead she laughs, once, without any breath behind it at all."
+    io "Better money than his. Colder."
+    "Below us, a warden's bell. Then another, one stair along. She flinches at each as though it had been rung inside her skull."
+    "I notice other things, because I'm a clerk and noticing is all I'm paid for. She came up the gantry on the warehouse side, not the canal side, though the canal side is shorter. When she shifts on the girder, the iron doesn't ring. Her breath doesn't smoke in the cold, and mine does."
+    "And when she leans forward, something swings out of her collar on a cord: a watch, cheap brass, the glass starred like ice on a puddle. Its hands aren't moving. Before I can read them she closes her fist round it."
+    "She sees me see it. She doesn't put it away."
+    io "Go home, clerk. Sleep in the day like a sensible animal."
     "Then the bells start up again below, one stair after another, the wardens calling the all-clear, and she shudders with every one of them, and I watch her go down the far side of the gantry into the dark of the warehouses like water finding its level."
     hide ione with dissolve
     jump ch1_forecast2
@@ -291,6 +308,16 @@ label ch1_after_tamsin:
     t "Six nights. Whatever happens, you come here for breakfast every morning. Every single one. That's not a gift. That's a debt. You owe me six breakfasts."
     sor "Is that how reckoning works?"
     t "That's how {i}I{/i} work."
+    "She opens her ledger on her knee, under the lantern, and writes something in it, small and quick, and closes it before I can see."
+    "I see anyway. A year of ferry ledgers teaches you to read upside down by bad light. My name, in her square capitals: {b}S. HALE{/b}. A figure I can't make out. And a date I can, because it's circled twice."
+    "The seventh night."
+    "I don't ask. She wouldn't tell me, and I'd lose the six breakfasts, and I find I want them more than I want to know."
+    sor "Tamsin. Your hands are cold."
+    t "My hands are always cold. It's the sums. You carry the ones and they're heavy, and something has to give, so it's the circulation. Ask any reckoner. We all wear gloves in August."
+    "She tucks the slide rule into her sleeve and stands, and brushes off the step, carefully, the step below hers too, as if somebody were sitting on it whose coat she didn't want to dirty."
+    t "Mama will kill me if she finds me out here. Go back to your booth. The wardens will want a statement and Ruth Calloway will want it written in ink."
+    t "And Sorin?"
+    t "If anybody gives you anything this week, anything, a coin, a cup of tea, a light for your pipe, you bring it to me first. I'll tell you what it costs."
     hide tamsin with dissolve
     jump ch1_forecast2
 
@@ -315,7 +342,9 @@ label ch1_forecast2:
     "I stand at the window until the echo shivers out at the edges and goes, and then I make a fresh pot of tea, and I don't drink it."
     hide forecast_body with dissolve
     hide screen clock
+    jump ch1_statement
 
+label ch1_dawn:
     # ---- dawn ----
     scene bg barge_morning at bgc
     camera at cam_push(1.05, 14.0)

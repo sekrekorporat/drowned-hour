@@ -41,6 +41,7 @@ label badend(eid):
     stop amb fadeout 2.0
     stop echo fadeout 2.0
     camera at cam_reset
+    hide screen clock
     scene black with slowfade
     play music "audio/music/bad_end.ogg" noloop
     show screen badend_card(eid)

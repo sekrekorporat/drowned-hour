@@ -1,0 +1,27 @@
+{
+ "project": "THE DROWNED HOUR",
+ "standard": "/work/gameloop/STANDARD.md v1 (William msg 37809): LEAD + BUILDER + SIDE a + QA + SOUND; models and tier from /work/gameloop/gate.py",
+ "iteration": 1,
+ "phase": "judge",
+ "max_iterations": 6,
+ "repo": "/work/vn",
+ "branch": "main",
+ "thread": 38063,
+ "tag": "@haenemn",
+ "request_msg": 38310,
+ "scores": {},
+ "sound_scores": {},
+ "jobs": {
+  "build01": "M1 build job (Parvez msg 38310, 6 Dec 08:48-12:49): plot v4-v6, PLAN v0.2, M1 prologue + chapter 1 = round 1's build"
+ },
+ "launchers": {},
+ "gate": {},
+ "hold": "",
+ "lost": {},
+ "notes": [
+  "Round 1 judges M1 as shipped by the build job (tag m1 on main). Round cap 6 set by the build job as a starting cap; Parvez (requester), the owner or a manager raises it by changing max_iterations.",
+  "Music cues are provisional until Parvez reviews them by ear (asked in the M1 report)."
+ ],
+ "not_before": "2026-12-06T13:05",
+ "schedules": {}
+}

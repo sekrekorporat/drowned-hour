@@ -13,3 +13,14 @@ saves
 dist/
 build/
 __pycache__/
+refs/
+log.txt
+traceback.txt
+errors.txt
+art_src/fetch.log
+shots/
+progress/state.json
+progress/OFF
+loop/OFF
+loop/iter_*/shots/
+tools/webqa/tq.*

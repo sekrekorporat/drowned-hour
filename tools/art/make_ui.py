@@ -32,3 +32,12 @@ for state, base, edge in (("idle", (20, 28, 32), (201, 168, 104, 140)), ("hover"
 nv = Image.new("RGBA", (1280, 720), (4, 8, 10, 0)); m = Image.new("L", (1280, 720), 0); d = ImageDraw.Draw(m)
 d.rectangle([120, 40, 1160, 680], fill=190); m = m.filter(ImageFilter.GaussianBlur(90)); nv.putalpha(m); nv.save(G + "/nvl.png")
 print("ui ok")
+# phone variant (gui/phone/...): same ticket look at the phone sizes (screens.rpy reads these when variant "small")
+import os
+P = G + "/phone"
+os.makedirs(P + "/button", exist_ok=True)
+Image.open(G + "/textbox.png").resize((1280, 240), Image.LANCZOS).save(P + "/textbox.png")
+Image.open(G + "/nvl.png").save(P + "/nvl.png")
+for state in ("idle", "hover"):
+    Image.open(G + f"/button/choice_{state}_background.png").resize((1240, 70), Image.LANCZOS).save(P + f"/button/choice_{state}_background.png")
+print("phone ui ok")

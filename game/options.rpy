@@ -216,7 +216,6 @@ init python:
     build.classify("tools/**", None)
     build.classify("art_src/**", None)
     build.classify("music_src/**", None)
-    build.classify("music_src/**", None)
     build.classify("refs/**", None)
     build.classify("**.md", None)
     build.classify("**.dot", None)
@@ -224,6 +223,12 @@ init python:
     build.classify("post_summary.html", None)
     build.classify(".git/**", None)
     build.classify("shots/**", None)
+    build.classify("loop/**", None)
+    build.classify("progress/**", None)
+    build.classify("docs/**", None)
+    build.classify("log.txt", None)
+    build.classify("traceback.txt", None)
+    build.classify("errors.txt", None)
 
 define config.main_menu_music = "audio/music/main_theme.ogg"
 define config.has_autosave = True

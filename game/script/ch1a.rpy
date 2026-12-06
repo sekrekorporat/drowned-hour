@@ -172,4 +172,4 @@ label ch1:
     "She says it lightly. Everything she says, she says lightly. But she stands at the window after I go, and when I look back from the bottom of the Customs Stair she's still there, a small figure behind the brass and the green, looking down the water toward Pier Nine."
     stop music fadeout 3.0
     hide screen placeholder_note
-    jump ch1_shift
+    jump ch1_day
