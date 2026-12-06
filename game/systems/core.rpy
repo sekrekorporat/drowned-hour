@@ -1,0 +1,322 @@
+## THE DROWNED HOUR · systems (M1)
+## Variables, characters, audio channels, ATL kit, QA/autoplay harness, endings and Lost & Found bookkeeping.
+
+init -20 python:
+    import os
+    DH_AUTOPLAY = os.environ.get("DH_AUTOPLAY", "")
+    DH_QA = os.environ.get("DH_QA", "")
+    DH_OUT = os.environ.get("DH_OUT", "/tmp/dh_out")
+    if renpy.emscripten:
+        try:
+            import emscripten
+            _q = emscripten.run_script_string("window.location.search") or ""
+            for _kv in _q.lstrip("?").split("&"):
+                if _kv.startswith("qa="):
+                    DH_QA = _kv[3:]
+                elif _kv.startswith("path="):
+                    DH_AUTOPLAY = _kv[5:]
+        except Exception:
+            pass
+
+    # Autoplay paths: menu key -> index of the choice to take (0 when a key is missing).
+    AUTOPATHS = {
+        "main_ione":   {"ch1_after": 0},
+        "main_tamsin": {"ch1_after": 1, "ch1_noodles": 1},
+        "be01": {"pro_hold": 1},
+        "be02": {"ch1_coin": 1},
+        "be03": {"ch1_hook": 1},
+        "be04": {"ch1_voice": 1},
+    }
+
+    def dh_log(msg):
+        try:
+            if renpy.emscripten:
+                import emscripten
+                emscripten.run_script("console.log(%r)" % ("DH " + msg))
+            else:
+                if not os.path.isdir(DH_OUT):
+                    os.makedirs(DH_OUT)
+                with open(os.path.join(DH_OUT, "autoplay.log"), "a") as f:
+                    f.write(msg + "\n")
+        except Exception:
+            pass
+
+    def dh_menu(items, **kwargs):
+        if DH_AUTOPLAY:
+            path = AUTOPATHS.get(DH_AUTOPLAY, {})
+            choices = [(l, v) for (l, v) in items if v is not None]
+            idx = path.get(store.menu_key, 0)
+            idx = min(idx, len(choices) - 1)
+            dh_log("menu %s -> %s" % (store.menu_key, choices[idx][0]))
+            v = choices[idx][1]
+            return getattr(v, "value", v)
+        return renpy.display_menu(items, **kwargs)
+
+    def qa_take(name):
+        dh_log("QA_READY " + name)
+        if not renpy.emscripten:
+            renpy.screenshot(os.path.join(DH_OUT, name + ".png"))
+            renpy.quit()
+
+    def qa_mark(name):
+        if DH_QA and DH_QA == name:
+            store.dh_autoskip = False
+            renpy.config.skipping = None
+            renpy.show_screen("qa_snap", name=name)
+
+    def dh_ending(eid):
+        persistent.endings = (persistent.endings or set()) | {eid}
+        dh_log("ENDING %s %s" % (DH_AUTOPLAY or "-", eid))
+        if DH_AUTOPLAY and not DH_QA:
+            renpy.quit()
+
+    def _dh_exc(short, full, traceback_fn):
+        dh_log("EXCEPTION " + (short.strip().splitlines() or ["?"])[-1])
+        os._exit(3)
+    if DH_AUTOPLAY or DH_QA:
+        config.exception_handler = _dh_exc
+
+define menu = dh_menu
+default menu_key = ""
+default dh_autoskip = False
+
+screen qa_snap(name):
+    timer 3.5 action Function(qa_take, name)
+
+init python:
+    def _dh_keep_skipping():
+        if store.dh_autoskip and DH_AUTOPLAY:
+            renpy.config.skipping = "fast" if DH_QA else "slow"
+    config.interact_callbacks.append(_dh_keep_skipping)
+
+## ---------------- story state ----------------
+default ione_trust = 0
+default tamsin_bond = 0
+default wren_lucid = 0
+default pell_favor = 0
+default drowned = 0
+default forecast = 0
+default hunger = 2
+default settled = 0
+default noodles_skipped = 0
+default has_hook = False
+default took_warm_coin = False
+default ch1_choice = ""
+default clues = set()
+default retry_label = None
+default persistent.endings = set()
+default persistent.tickets = set()
+
+init python:
+    def clue(cid):
+        store.clues.add(cid)
+
+## ---------------- characters ----------------
+define narrator = Character(None, what_color="#efe6d2")
+define nv = Character(None, kind=nvl, what_color="#efe6d2", what_size=30)
+define io = Character("IONE", who_color="#1a1406", what_color="#f3e2c2")
+define t = Character("TAMSIN", who_color="#1a1406", what_color="#e4f0e4")
+define p = Character("HARBOURMASTER PELL", who_color="#1a1406")
+define cr = Character("CRANE", who_color="#1a1406", what_color="#c9d0d2", what_italic=True)
+define ab = Character("ABENA", who_color="#1a1406")
+define li = Character("LINUS", who_color="#1a1406")
+define ru = Character("RUTH CALLOWAY", who_color="#1a1406")
+define pim = Character("PIM", who_color="#1a1406")
+define w = Character("WREN", who_color="#1a1406", what_color="#dff0ff")
+define cou = Character("COURIER", who_color="#1a1406", what_color="#cfe7ee", what_italic=True)
+define sor = Character("SORIN", who_color="#1a1406")
+define vo = Character("???", who_color="#1a1406", what_color="#bfe0d8", what_italic=True)
+define e = Character("THE ECHO", who_color="#1a1406", what_color="#cfe7ee", what_italic=True)
+
+## ---------------- audio ----------------
+init python:
+    renpy.music.register_channel("amb", "music", loop=True)
+    renpy.music.register_channel("echo", "music", loop=True)
+    renpy.music.register_channel("stem_perc", "music", loop=True, tight=True)
+    renpy.music.register_channel("stem_str", "music", loop=True, tight=True)
+    renpy.music.register_channel("stem_lead", "music", loop=True, tight=True)
+    renpy.music.register_channel("sting", "sfx", loop=False)
+
+    def fight_start():
+        for ch, f in (("stem_perc", "audio/music/pier_fight_perc.ogg"), ("stem_str", "audio/music/pier_fight_str.ogg"), ("stem_lead", "audio/music/pier_fight_lead.ogg")):
+            renpy.music.set_volume(0.0, 0, channel=ch)
+            renpy.music.play(f, channel=ch, synchro_start=True)
+    def stem(ch, vol, t=1.0):
+        renpy.music.set_volume(vol, t, channel="stem_" + ch)
+    def fight_stop(t=2.0):
+        for ch in ("stem_perc", "stem_str", "stem_lead"):
+            renpy.music.stop(channel=ch, fadeout=t)
+
+## ---------------- images ----------------
+image bg booth = "images/bg/booth_wide.jpg"
+image bg canal_night = "images/bg/canal_night_wide.jpg"
+image bg harbour_night = "images/bg/harbour_night_wide.jpg"
+image bg pier_blue = "images/bg/pier_blue_wide.jpg"
+image bg pier_nine = "images/bg/pier_nine_wide.jpg"
+image bg gantry = "images/bg/gantry_wide.jpg"
+image bg office = "images/bg/office_wide.jpg"
+image bg street_rain = "images/bg/street_rain_wide.jpg"
+image bg barge_morning = "images/bg/barge_morning_wide.jpg"
+image bg quay_day = "images/bg/quay_day_wide.jpg"
+image bg high_water = "images/bg/high_water_wide.jpg"
+image black = Solid("#000")
+image white = Solid("#fff")
+image redwash = Solid("#5a0a0a")
+image deepwater = Solid("#04141a")
+
+image rain_far:
+    "images/fx/rain_far.png"
+    yoffset -720
+    linear 0.55 yoffset 0
+    repeat
+image rain_near:
+    "images/fx/rain_near.png"
+    alpha 0.8
+    yoffset -720
+    linear 0.32 yoffset 0
+    repeat
+image rain_glass = "images/fx/rain_glass.png"
+image speedlines:
+    "images/fx/speedlines.png"
+    alpha 0.0
+    linear 0.05 alpha 0.9
+    block:
+        xoffset 0
+        linear 0.06 xoffset 40
+        linear 0.06 xoffset -10
+        repeat
+image vignette = "images/fx/vignette.png"
+
+## ---------------- ATL kit (camera, shakes, flashes, cut-ins) ----------------
+## Backgrounds are 1440x810, shown centred so the camera can push and pan without edges.
+transform bgc:
+    xalign 0.5 yalign 0.5
+
+transform cam_reset:
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.0 xoffset 0 yoffset 0 rotate None matrixcolor None
+transform cam_push(z=1.08, t=8.0):
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5
+    ease t zoom z
+transform cam_pull(z0=1.15, t=4.0):
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom z0
+    easeout t zoom 1.0
+transform cam_whip(x0=-700, t=0.35):
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.05 xoffset x0
+    easeout t xoffset 0
+transform cam_tilt_up(y0=260, t=2.6):
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.1 yoffset y0
+    ease t yoffset -40
+transform cam_run:
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.06
+    block:
+        ease 0.18 yoffset -8 xoffset 4
+        ease 0.18 yoffset 6 xoffset -5
+        repeat
+transform cam_drown:
+    subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5
+    parallel:
+        ease 3.0 zoom 1.12 rotate 2
+    parallel:
+        linear 3.0 matrixcolor TintMatrix("#5f8f9a") * SaturationMatrix(0.3)
+transform cam_desat:
+    matrixcolor SaturationMatrix(0.0) * BrightnessMatrix(-0.05)
+transform cam_red:
+    matrixcolor TintMatrix("#e07060") * SaturationMatrix(0.4)
+
+transform shake_small:
+    xoffset 0 yoffset 0
+    block:
+        linear 0.04 xoffset -5 yoffset 3
+        linear 0.04 xoffset 4 yoffset -3
+        linear 0.04 xoffset -3 yoffset 2
+        linear 0.04 xoffset 0 yoffset 0
+        repeat 2
+transform shake_big:
+    xoffset 0 yoffset 0
+    linear 0.03 xoffset -18 yoffset 9
+    linear 0.03 xoffset 16 yoffset -11
+    linear 0.03 xoffset -12 yoffset 7
+    linear 0.03 xoffset 10 yoffset -5
+    linear 0.04 xoffset -5 yoffset 3
+    linear 0.05 xoffset 0 yoffset 0
+
+define flash = Fade(0.04, 0.0, 0.35, color="#ffffff")
+define flash_long = Fade(0.05, 0.12, 0.9, color="#ffffff")
+define redflash = Fade(0.04, 0.0, 0.5, color="#7a1010")
+define hardcut = None
+define slowfade = Fade(1.0, 0.6, 1.4)
+define drift = Dissolve(1.2)
+
+## Sprites: placeholder silhouettes, labelled PLACEHOLDER on screen.
+image ione = "images/sprites/ione.png"
+image tamsin = "images/sprites/tamsin.png"
+image pell = "images/sprites/pell.png"
+image crane = "images/sprites/crane.png"
+image pim = "images/sprites/pim.png"
+image abena = "images/sprites/abena.png"
+image wren = "images/sprites/wren.png"
+image linus = "images/sprites/linus.png"
+image ruth = "images/sprites/ruth.png"
+image courier = "images/sprites/courier.png"
+image forecast_body = "images/sprites/forecast_body.png"
+
+transform sp_left:
+    xalign 0.18 yalign 1.0
+transform sp_right:
+    xalign 0.82 yalign 1.0
+transform sp_center:
+    xalign 0.5 yalign 1.0
+transform sp_far(x=0.7):
+    xalign x yalign 0.92 zoom 0.55
+transform drop_in:
+    xalign 0.62 yalign 1.0 yoffset -760
+    easein 0.22 yoffset 0
+transform ghost:
+    alpha 0.0
+    linear 0.6 alpha 0.55
+    block:
+        linear 1.6 xoffset 6 alpha 0.45
+        linear 1.6 xoffset -6 alpha 0.6
+        repeat
+transform fade_out_sp:
+    linear 0.5 alpha 0.0
+
+## Cut-ins: a strip slides across the frame (cinematic close-up)
+transform cutin(y=0.42, side=1):
+    xalign 0.5 yalign y
+    xoffset (1400 * side) alpha 1.0
+    easeout 0.16 xoffset 0
+    pause 1.1
+    easein 0.18 xoffset (-1400 * side)
+transform cutin_hold(y=0.42):
+    xalign 0.5 yalign y xoffset 1400
+    easeout 0.16 xoffset 0
+image cut_eyes = "images/cutins/ione_eyes.png"
+image cut_hand = "images/cutins/hand_glass.png"
+image cut_wrist = "images/cutins/wrist.png"
+image cut_barb = "images/cutins/lance_barb.png"
+image cut_hands = "images/cutins/crane_hands.png"
+image cut_watch = "images/cutins/watch_0311.png"
+image cut_coin = "images/cutins/warm_coin.png"
+image split_line = "images/fx/split_line.png"
+
+## Title card in the frame (used at chapter openings)
+screen chapter_card(num, title, sub=""):
+    zorder 50
+    frame:
+        background None
+        xalign 0.5 yalign 0.45
+        vbox:
+            spacing 6
+            text num font "fonts/IBMPlexSansCondensed-SemiBold.ttf" size 22 color "#d9b26a" xalign 0.5 kerning 6
+            text title font "fonts/CormorantGaramond-SemiBold.ttf" size 64 color "#f3ead6" xalign 0.5
+            if sub:
+                text sub font "fonts/CormorantGaramond-Italic.ttf" size 26 color "#b8c7c6" xalign 0.5
+
+screen clock(tm):
+    zorder 40
+    text tm font "fonts/IBMPlexMono-Regular.ttf" size 26 color "#e8c27a" xalign 0.97 yalign 0.04 outlines [(2, "#0008", 0, 0)]
+
+screen placeholder_note():
+    zorder 60
+    text "art: PLACEHOLDER (silhouettes + processed CC0 photos)" font "fonts/IBMPlexSansCondensed-Regular.ttf" size 14 color "#ffffff88" xalign 0.01 yalign 0.995
