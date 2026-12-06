@@ -226,7 +226,7 @@ define gui.choice_button_text_insensitive_color = '#8888887f'
 define gui.slot_button_width = 276
 define gui.slot_button_height = 206
 define gui.slot_button_borders = Borders(10, 10, 10, 10)
-define gui.slot_button_text_size = 14
+define gui.slot_button_text_size = 16
 define gui.slot_button_text_xalign = 0.5
 define gui.slot_button_text_idle_color = gui.idle_small_color
 define gui.slot_button_text_selected_idle_color = gui.selected_color
@@ -465,7 +465,7 @@ init python:
         gui.history_height = 190
         gui.history_text_width = 690
 
-        gui.quick_button_text_size = 24
+        gui.quick_button_text_size = 28  ## round 4 rig: 24 px gave 9 px caps at 844x390
         gui.name_text_size = 34
         gui.choice_button_borders = Borders(90, 18, 120, 18)
 

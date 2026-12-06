@@ -1,4 +1,4 @@
-# SPEC — THE DROWNED HOUR, M1 (the truth; update this first)
+# SPEC — THE DROWNED HOUR, version 0.3: Prologue + Nights 1-3 (the truth; update this first)
 
 Engine: Ren'Py 8.6.2, 1280×720, web (GitHub Pages) + desktop. Story canon: plot_iterations.md v6 / PLAN.md v0.2.
 
@@ -14,6 +14,24 @@ Engine: Ren'Py 8.6.2, 1280×720, web (GitHub Pages) + desktop. Story canon: plot
 | Systems | game/systems/core.rpy, lostfound.rpy | characters, camera/ATL kit, fight stems, QA/autoplay harness, bad-end flow, claim tickets, Lost & Found / Music Room / Credits screens |
 
 Word count (Ren'Py lint): ~16,100 words in ~830 blocks. PLAN target for M1 was ~17k: **short by ~1k**, mostly the prologue (see HANDOFF).
+
+## Content added after M1 (rounds 2-4)
+| Part | File | Contents |
+|---|---|---|
+| Night 2 "Settling" | game/script/ch2a.rpy, ch2b.rpy, ch2c.rpy | barge morning + cabin, the baker's settling (BE05), the Gazette, the bite in the booth (inserts ione_kneel / bite, ione_after), ★3 the chase over the old bridge (timed choice "Hold her straight", default on timeout; Crane on the parapet; BE06, BE07), end card → Night 3 |
+| Night 3 "The Gala" (round 4) | game/script/ch3a.rpy, ch3b.rpy, ch3c.rpy | chart of the drownings (clue 10), noodles (3rd skip → BE10 later), Abena (16), the RSVP (18), ★4 the Bell Stair (Tamsin's reckoning: four ledger lines, the falling bell, the white strand, Almanac page 3; clue 9 if tamsin_bond ≥ 3), the guest book (BE11), ★5 the Exchange gala floor (Hester Vane, Pell, Crane; clue 11), Pell (BE09; tower option clue 12), the chart table (the funnel), the booth return (BE10), the lighterman's echo 02:02, the current (BE08), the holder, the split 03:00 (Route A Undertow; Route B Shoreline locked), END OF NIGHT THREE |
+| Skits | game/script/skits.rpy | BE01-BE11, one rule each |
+| Round 4 systems | game/systems/kit4.rpy, qarig.rpy | doubles check (far figure + bust of one person at a say line), Bell Stair ATL; screen rig (DH_QA=rig) and smoke-play watch (DH_QA=smoke) |
+
+Bad ends: BE01 Overtime · BE02 Warm Coin · BE03 Unarmed · BE04 Curiosity · BE05 After Two · BE06 Punched · BE07 Too Early · BE08 Waterlogged · BE09 Benefactor · BE10 Terminal Hunger · BE11 Guest Book (names in game/systems/lostfound.rpy BADENDS). Every one has "Try again from the last choice", which restores the clock and the music / ambience / echo / stems of that choice.
+
+New choices (round 4): ch3_noodles (eat / skip) · ch3_rsvp (Linus / pen) · ch3_guest (wet hands / sign → BE11 / let Tamsin sign, bond ≥ 3) · ch3_pell (nothing / tell → BE09 / lie / the tower, trust ≥ 2) · ch3_noodles2 (eat / skip → BE10 at 3 skips) · ch3_stepin, ch3_current, ch3_current2 (drowned ≥ 5 → BE08) · ch3_split (Ione / Shoreline locked).
+
+## QA flags (round 4)
+- Autoplay paths (tools/check.sh): Night 1 main_ione, main_tamsin, pro_booth, ch1_nothungry, be01-be04; Night 2 n2_main, n2s, n2_tamsin, n2_ask, n2_timeout, be05-be07; Night 3 n3_main (Night 1 → 3 in one run), n3s, n3_low_bond, n3_tamsin, n3_tower, be08-be11. check.sh also asserts RETRY sound per bad end, TIMEOUT_CHECK, doubles 0, staged hits sounded, credits index, title + phone game-menu screens.
+- Native fixed views: `tools/qa_native.sh <outdir>` (marks now include chart, bell2, bell6, gala1, gala7, lighter, padlock, ending3).
+- Screen rig: `?qa=rig` / `DH_QA=rig` + `tools/webqa/dh_rig.py BASE OUT rig.txt` (every title, game-menu and in-game screen x 1280x800, 844x390 touch, 390x844 touch: OK / EXCEPTION / OVERLAP / SMALL).
+- Smoke play: `?qa=smoke` + `tools/webqa/dh_smoke.py BASE OUT smoke.txt` (real clicks / taps: title → Start → choice → save → load → rollback → BE01 → Try again → Lost & Found, Music Room, Credits → title).
 
 ## Choices (menu_key → index 0 is always the safe/main option)
 pro_step (step in / stay) · pro_hold (let go / hold → BE01) · ch1_coin (give back / keep → BE02) · ch1_noodles (eat / ask about the grey / skip: noodles_skipped+1) · ch1_voice (ignore / answer → BE04) · ch1_hook (take hook / run → BE03) · ch1_after (Ione: ione_trust+1 / Tamsin: tamsin_bond+1; sets ch1_choice).

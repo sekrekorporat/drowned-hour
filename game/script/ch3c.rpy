@@ -140,6 +140,7 @@ label ch3_lighterman:
     with dissolve
     show screen clock("02:02")
     show cabman as echo_lig at sp_far(0.62), ghost
+    $ qa_mark("lighter")
     play sound "audio/sfx/steps_boards.ogg" volume 0.5
     "A man comes along the boards from the gantry end. A big man in a lighterman's jacket and a flat cap, with a boathook over his shoulder that isn't there, walking as men walk when somebody has called them by name from a long way off."
     "He passes the booth. He passes me. He doesn't look at me; echoes never look. He walks to the edge of the pier at the deep-water end, by Bollard Nine, where the steps go down into the black."
@@ -331,6 +332,7 @@ label ch3_split_menu:
 
 label ch3_split_locked:
     show screen padlock_ticket with dissolve
+    $ qa_mark("padlock")
     play sound "audio/sfx/paper.ogg"
     "{i}Not on this crossing. The Shoreline opens once the Undertow has been sailed to its end.{/i}"
     hide screen padlock_ticket with dissolve

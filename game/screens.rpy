@@ -419,6 +419,9 @@ screen main_menu():
         timer 6.0 action Function(qa_take, "title")
     elif DH_QA in MENU_MARKS:
         timer 1.5 action ShowMenu(MENU_MARKS[DH_QA])
+    elif DH_QA == "rig":
+        timer 3.0 action Function(dh_rig_ready, "title_main")
+        timer 7.0 action ShowMenu("load")
 
     ## This empty frame darkens the main menu.
     frame:
@@ -556,6 +559,10 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
         $ _dh_qn = qa_menu_next(title)
         timer 2.5 action Function(qa_menu_ready, title)
         timer 8.0 action (ShowMenu(_dh_qn) if _dh_qn else Function(qa_menus_done))
+    ## Round 4 rig (P1 item 8): DH_QA=rig walks every title and game-menu screen; qarig.rpy scans each frame.
+    if DH_QA == "rig":
+        timer 2.5 action Function(dh_rig_ready, dh_rig_menu_key(title))
+        timer 7.0 action dh_rig_menu_next(title)
 
 
 style game_menu_outer_frame is empty

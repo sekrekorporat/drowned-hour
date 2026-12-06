@@ -11,7 +11,7 @@ label ch3_gala_door:
     with slowfade
     show screen clock("20:55")
     play amb "audio/sfx/amb_water.ogg" fadein 3.0 volume 0.4
-    "Stockade Quay at five to nine, and every lamp on it is lit, which I have never seen. The cabs are three deep along the water. Somewhere a band is tuning up, a long way off and very high, as if the music were being kept on an upper shelf."
+    "Stockade Quay at five to nine, and every lamp on it is lit, which I have never seen. The cabs are three deep along the water. Somewhere a band is tuning up, high up and a long way off."
     "I have on my good coat, the one I was buried in last winter at my aunt's funeral, as Tamsin says. It smells of camphor. I've polished my boots with lamp-black and spit."
     show linus at sp_left with dissolve
     "Linus Faro is waiting for me on the quay with his collar up and a card stuck in his hatband that says PRESS, in case anyone should think he had been invited."
@@ -43,7 +43,7 @@ label ch3_guest_door:
     with slowfade
     show screen clock("21:05")
     play amb "audio/sfx/amb_gala.ogg" fadein 2.0 volume 0.55
-    "Inside the doors, the warm hits me like a hand. I've spent four years in a booth with a stove the size of a hatbox. This room has a fire at each end that you could stable a horse in, and the light comes down off the chandeliers yellow and thick, as if it had been poured."
+    "Inside the doors, the warm hits me full in the face. I've spent four years in a booth with a stove the size of a hatbox. This room has a fire at each end that you could stable a horse in, and the light comes down off the chandeliers yellow and thick, as if it had been poured."
     "Just inside the doors, before you're allowed onto the Floor, there's a lectern with a book on it, and a clerk in a violet armband standing behind the book with a pen."
     show insert guest_book with insert_in
     play sound "audio/sfx/paper.ogg"
@@ -115,7 +115,7 @@ label ch3_floor:
     # shot 2: Hester enters frame right, violet accent
     show bhester smile at bust_in_right
     play sound "audio/sfx/glass.ogg" volume 0.4
-    "A woman comes through the crowd toward me as if it weren't there. Tall, in grey silk with a high collar, a violet ribbon at her throat, violet stones in her ears. Her hair is the colour of iron and done up very plainly, and she is the only person in the room who isn't holding a glass."
+    "A woman comes through the crowd toward me without once stepping aside. Tall, in grey silk with a high collar, a violet ribbon at her throat, violet stones in her ears. Her hair is the colour of iron and done up very plainly, and she is the only person in the room who isn't holding a glass."
     hv "Mr Hale. I'm so glad. Hester Vane; I keep the Rolls here. I sent you a card."
     sor "You sent me a pen."
     show bhester at bust_right
@@ -203,7 +203,7 @@ label ch3_pell:
     show screen clock("22:30")
     play amb "audio/sfx/amb_gala.ogg" volume 0.35
     show bpell at bust_left with dissolve
-    "At half past ten the Harbourmaster finds me by the oysters, and takes my elbow in a grip like a mooring line, and walks me to the far pillar, where the band is loud enough that nobody will hear us."
+    "At half past ten the Harbourmaster finds me by the oysters, and takes my elbow in a mooring-line grip and walks me to the far pillar, where the band is loud enough that nobody will hear us."
     p "Hale."
     sor "Sir."
     p "You didn't sign the book."

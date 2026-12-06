@@ -3,15 +3,17 @@
 ## 5 Dace left the week I joined / oars, 7 "grief… finally", 11 "keeps proper time", 16 mother never found.
 
 label main_menu:
-    if DH_QA in MENU_MARKS:
+    if DH_QA in MENU_MARKS or DH_QA == "rig":
         $ dh_qa_seed()
-    if DH_AUTOPLAY or (DH_QA and DH_QA != "title" and DH_QA not in MENU_MARKS):
+    if DH_AUTOPLAY or (DH_QA and DH_QA not in ("title", "rig", "smoke") and DH_QA not in MENU_MARKS):
         return
     play music config.main_menu_music fadein 2.0 if_changed
     $ renpy.call_screen("main_menu")
     return
 
 label start:
+    if DH_QA == "rig":
+        jump dh_rig
     if DH_QA == "menus":
         $ dh_qa_seed()
         show screen qa_menus_go

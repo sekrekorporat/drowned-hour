@@ -25,7 +25,7 @@ label ch3:
     nv "Then the new things, the ones I have started keeping in a column of their own, as Tamsin keeps a column for debts that are not hers. A summer on the chandler's roof: gone. Abena's ferry tune: gone. A violinist's wet collar in my fist: there, cold, still in my fingers."
     nv "Four nights."
     play sound "audio/sfx/bell_far.ogg" volume 0.6
-    nv "I get up and put my boots on, and go down to look at the water as if it might have something to say. Under the floor, the chandler starts on his bells."
+    nv "I get up and put my boots on, and go down to look at the water. Some mornings it has something to say. Under the floor, the chandler starts on his bells."
     nvl clear
     stop amb fadeout 2.0
     jump ch3_gazette
@@ -65,13 +65,14 @@ label ch3_chart:
     "I take the glass down. I find the brass pins in the drawer, the ones we use for the notice of sailings, and I put one in for every name in the {i}Gazette{/i}."
     play sound "audio/sfx/drawer.ogg"
     show insert map_pins with insert_in
+    $ qa_mark("chart")
     "One at the Lampwick landing. One at the Stockade steps. One at Cooper's Stair. One at the Tallow stair."
     "Four brass heads in a row along the Cut, a week apart at the top and a night apart at the bottom, as close together as the stitches on a hem when the needle starts to hurry."
     "I lay the scale rule along them. They are not near a line. They are on it. If I go on pushing the rule along the chart, past Tallow, the next ladder it touches is a small square at the bottom of the Cut with a figure nine printed inside it."
     $ clue(10)
     hide insert map_pins with insert_in
     "Two hundred yards. A hundred and sixty. A hundred and twenty. Eighty, last night. Whoever is doing this is walking the drownings toward the place where I sit every night with my tea."
-    "I don't know why. I write it on the back of a ticket in pencil, as if writing it down will make a sum of it: {i}why here.{/i}"
+    "I don't know why. I write it on the back of a ticket in pencil: {i}why here.{/i}"
     "Then I put the glass back on the chart, with the pins under it, so that the next clerk will find them and wonder."
     stop amb fadeout 2.0
     hide screen clock
@@ -123,7 +124,7 @@ label ch3_noodles_eat:
 
 label ch3_noodles_skip:
     $ retry_label = None
-    "I push the bowl back an inch. Abena looks at the inch as if it had insulted her mother."
+    "I push the bowl back an inch. Abena looks at the inch with deep personal offence."
     ab "Not hungry. Not hungry, he says, with his face the colour of the tablecloth."
     t "Let him be, Mama."
     ab "I'll let him be when he's dead. Then he can be not hungry all day."
@@ -252,6 +253,7 @@ label ch3_bell_stair:
     "She lifts her right hand and draws a line in the air, level with her eyes, left to right, slowly, as you'd rule a margin."
     show ledger_line_1 at ledger_reveal(1.2)
     play sound "audio/sfx/bell_far.ogg"
+    $ qa_mark("bell2")
     "It stays there. {w=0.6}A line of sea-green light, ruled across the dark of the loft, faintly glowing at its edges, with something written along it in a small sloping hand that I can't read."
     show ledger_line_2 at ledger_reveal(1.2)
     play sound "audio/sfx/bell_far_089.ogg"
@@ -271,6 +273,7 @@ label ch3_bell_stair:
     show insert bell_falling at bell_fall_zoom
     with insert_in
     play sound "audio/sfx/whoosh.ogg" volume 0.5
+    $ qa_mark("bell6")
     "{cps=8}The great bell comes off its pin and falls, mouth down, straight at the floor of the loft, where I am standing by the rail.{/cps}"
     "{cps=8}And it falls so slowly. It falls as a leaf falls in still air. I can see the green on its lip, and a date cast into the bronze, and a spider's thread trailing up from the crown, holding nothing.{/cps}"
     "{cps=10}Tamsin's hands are moving. Her lips are moving. She is doing a sum in the air, fast, figures I've never seen, and the four lines of light are drawing tighter, the way a net draws in, around the falling bell.{/cps}"
@@ -314,7 +317,7 @@ label ch3_bell_stair:
 
 label ch3_bell_told:
     show btamsin at bust_left
-    "She sits down on the top step with her back to the wall. After a moment I sit down beside her. The bell sits in front of us like a third person who has decided not to join in."
+    "She sits down on the top step with her back to the wall. After a moment I sit down beside her. The bell sits in front of us, a third party to the conversation that has decided not to join in."
     t "My next birthday. That's the price for twenty seconds of a bell. A small sum. I've paid worse."
     sor "How much worse?"
     t "That's not what I brought you up here for."

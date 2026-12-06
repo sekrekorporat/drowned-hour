@@ -31,7 +31,7 @@ define config.version = "0.3"
 ## Text that is placed on the game's about screen. Place the text between
 ## the triple-quotes, and leave a blank line between paragraphs.
 
-define gui.about = _p("""An original visual novel by Sekre Korporat for Parvez. This build: the Prologue, Night One and Night Two. Figures are drawn in code; backgrounds are public-domain paintings and photographs. Full credits: Credits on the title screen, or CREDITS.md.""")
+define gui.about = _p("""An original visual novel by Sekre Korporat for Parvez. This build: the Prologue and Nights One to Three. Figures are drawn in code; backgrounds are public-domain paintings and photographs. Full credits: Credits on the title screen, or CREDITS.md.""")
 
 
 ## A short name for the game used for executables and directories in the
