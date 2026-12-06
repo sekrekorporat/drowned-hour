@@ -155,7 +155,7 @@ screen credits():
             text "Music samples: VSCO 2 Community Edition (CC0, Versilian Studios) · VCSL (CC0, Versilian Studios) · Salamander Grand Piano V3 by Alexander Holm (CC-BY 3.0). Rendered with sfizz (BSD-2)." size dh_tsz(20)
             text "Fonts: Cormorant Garamond (SIL OFL, Christian Thalmann) · IBM Plex Sans Condensed / Plex Mono (SIL OFL, IBM)." size dh_tsz(20)
             text "Backgrounds: paintings, drawings and prints made before 1910 (Cleveland Museum of Art, CC0; The Metropolitan Museum of Art, Open Access), two older public-domain images and the drawn booth; graded for this game. Each file, artist and record link: CREDITS.md." size dh_tsz(20)
-            text "Character figures, cut-ins, foreground layers, effects, UI: drawn in code for this game (own work, tools/art/make_fig.py)." size dh_tsz(20)
+            text "Character figures, dialogue busts, close-up inserts, cut-ins, foreground layers, effects, UI: drawn in code for this game (own work: tools/art/make_fig.py, make_bust.py, make_inserts.py, make_ui.py)." size dh_tsz(20)
             text "Licence texts for the fonts travel with them in game/fonts/ (OFL)." size dh_tsz(20)
     if DH_QA == "credits":
         timer 4.0 action Function(qa_take, "credits")

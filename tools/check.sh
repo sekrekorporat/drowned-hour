@@ -49,6 +49,10 @@ say "== every staged hit (whip, cut-in, flash, shake, pulse) has a sound within 
 if hres=$(python3 "$ROOT/tools/sound/hits.py" "$ROOT/game/script" 2>&1); then say "  $(echo "$hres" | head -1)  ok"
 else say "  FAIL: $hres"; fail=1; fi
 
+say "== every asset under game/ has its own CREDITS.md line"
+if cres=$(python3 "$ROOT/tools/credits_index.py" --check 2>&1); then say "  $(echo "$cres" | head -1)  ok"
+else say "  FAIL: $cres"; fail=1; fi
+
 say "== title-menu screens (round 1 shipped a crash here that no test opened)"
 for mark in lostfound musicroom credits; do
   out=/tmp/dhcheck/menu_$mark; rm -rf "$out"; mkdir -p "$out"
