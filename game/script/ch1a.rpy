@@ -70,7 +70,7 @@ label ch1:
     show abena ladle at sp_right with dissolve
     ab "Another one on the stairs."
     "She lays it on the counter between our bowls."
-    "{font=fonts/IBMPlexMono-Regular.ttf}{size=22}FOURTH DROWNING IN SIX NIGHTS{p}Body of a lamplighter recovered from Cooper's Stair. Police say misadventure. Our Night Correspondent asks: whose misadventure?{/size}{/font}"
+    "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}FOURTH DROWNING IN SIX NIGHTS{p}Body of a lamplighter recovered from Cooper's Stair. Police say misadventure. Our Night Correspondent asks: whose misadventure?{/size}{/font}"
     "Under the headline someone has printed a little map of the lower wards: the canals in black ink, the stairs as tiny ladders, and four crosses."
     "Rook's Stair. Tallow Stair. The landing below the Lampwick Bridge, where a courier with eleven letters ran out of boat."
     "Cooper's Stair."

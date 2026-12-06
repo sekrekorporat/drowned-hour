@@ -27,7 +27,7 @@ label ch1_day:
     camera at cam_push(1.1, 10.0)
     "At the head of the quay the Reckoners' Exchange sits on its pilings like a bank that wandered into the sea and decided to stay. Granite steps, a bell tower, brass doors polished by a century of hands that were never once wet."
     "On the wall beside the doors there is a long black board, and on it, in chalk, a clerk on a ladder is writing the morning's prices for hour-bonds, the way the fish market writes up herring."
-    "{font=fonts/IBMPlexMono-Regular.ttf}{size=20}{color=#d9b26a}LOWER WARDS · HIGH WATER ISSUE · 12-YR · CALLED{/color}{/size}{/font}"
+    "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}{color=#d9b26a}LOWER WARDS · HIGH WATER ISSUE · 12-YR · CALLED{/color}{/size}{/font}"
     "Most of the lines say {i}held{/i}, or {i}traded{/i}, or a figure. One line, near the top, says {i}called{/i}, and the clerk on the ladder has drawn a little box round it, as a schoolboy boxes a sum he's proud of."
     "I don't know what it means. Tamsin would. I make a note to ask her and then, with the particular cowardice of the tired, I make a note not to."
     "A woman in violet stands on the top step of the Exchange reading a ledger, with a clerk holding an umbrella over her although it isn't raining. She looks up as I pass under the stripe on the opposite wall."

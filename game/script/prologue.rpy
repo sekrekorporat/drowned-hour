@@ -355,7 +355,7 @@ label pro_let_go:
     $ drowned += 1
     $ forecast += 1
     $ clue(4)
-    "{font=fonts/IBMPlexMono-Regular.ttf}{size=20}{color=#d9b26a}−1 hour   (drowned [drowned]){/color}{/size}{/font}"
+    "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}{color=#d9b26a}−1 hour   (drowned [drowned]){/color}{/size}{/font}"
     "That's the price. It has always been the price. Most nights I can even tell myself it's fair."
     "I pour the tea away. I don't look at the water."
     jump pro_forecast
@@ -377,7 +377,7 @@ label pro_forecast:
     "The pen hangs over it. The nib gathers a bead of ink and holds it, the way the harbour held its breath at nine minutes to three."
     "{i}02:51 to 02:59. A man who died on the Lampwick landing six nights ago looked at me tonight.{/i}"
     "I don't write that. The Company doesn't want to know it. Nobody wants to know it, which is a rule as well, the first one anybody in the lower wards ever learns."
-    "{font=fonts/IBMPlexMono-Regular.ttf}{size=22}REMARKS: Rain. Nothing to report.{/size}{/font}"
+    "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}REMARKS: Rain. Nothing to report.{/size}{/font}"
     "The column above my entry says the same thing all the way up the page, night after night. {i}Rain. Nothing to report.{/i} It's the most honest lie on the harbour. Everybody who has ever sat in this chair has told it."
     "Ballast gets up, turns round twice on the ticket punch, and sits facing the window with his tail wrapped over his feet. His ears go flat."
     "He's looking at the pier."

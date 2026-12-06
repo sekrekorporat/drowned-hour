@@ -415,7 +415,7 @@ label ch1_dawn:
     "Breakfast in the lower wards is served at the hour other people call the end of the night."
     "The {i}Patience{/i} smells of ginger and charcoal. The slate says {i}one copper, or a promise.{/i} Abena ladles. I pay with a promise; she accepts it, which frightens me more than anything that happened on the pier."
     "On the next crate a lighterman is reading the six o'clock {i}Gazette{/i}, and he has folded it back to the inside page, so that the column faces me across the steam. I know whose it is before I read the byline. Nobody else at the {i}Gazette{/i} uses that many semicolons."
-    "{font=fonts/IBMPlexMono-Regular.ttf}{size=20}{color=#d9b26a}THE NIGHT DESK · L. FARO{/color}{/size}{/font}"
+    "{font=fonts/IBMPlexMono-Regular.ttf}{size=24}{color=#d9b26a}THE NIGHT DESK · L. FARO{/color}{/size}{/font}"
     "{i}At two o'clock this morning, on the lower Lampwick, a woman fell sixty feet from the coal gantry at Pier Nine, and got up again.{/i}"
     "{i}Your correspondent did not see it. Your correspondent was on the Sluice Bridge, as advertised, in the hat, as advertised, and saw nothing but rain; he is told this is a lesson about advertising.{/i}"
     "{i}Three wardens saw the aftermath. One ferry clerk saw the whole of it. None of them will say a word in print, which, in this ward, is as good as a signed statement.{/i}"

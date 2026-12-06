@@ -419,7 +419,7 @@ screen chapter_card(num, title, sub=""):
         xalign 0.5 yalign 0.45
         vbox:
             spacing 6
-            text num font "fonts/IBMPlexSansCondensed-SemiBold.ttf" size 22 color "#d9b26a" xalign 0.5 kerning 6
+            text num font "fonts/IBMPlexSansCondensed-SemiBold.ttf" size 24 color "#d9b26a" xalign 0.5 kerning 6
             text title font "fonts/CormorantGaramond-SemiBold.ttf" size 64 color "#f3ead6" xalign 0.5
             if sub:
                 text sub font "fonts/CormorantGaramond-Italic.ttf" size 26 color "#b8c7c6" xalign 0.5

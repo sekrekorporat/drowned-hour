@@ -1,3 +1,8 @@
+init python:
+    def dh_tsz(n):
+        """Small text grows to 24 on phones (844x390 renders 24 at 13 px, the floor is 12)."""
+        return max(n, 24) if renpy.variant("small") else n
+
 ## Bad ends, the Lost & Found skits, claim tickets, the ending list, music room, credits.
 
 init python:
@@ -35,9 +40,9 @@ screen claim_ticket(eid):
         background Frame("gui/namebox.png", 20, 9, 44, 9)
         vbox:
             spacing 10
-            text "LOST & FOUND · CLAIM TICKET No. " + eid[2:] font "fonts/IBMPlexMono-Regular.ttf" size 18 color "#3a2a10"
+            text "LOST & FOUND · CLAIM TICKET No. " + eid[2:] font "fonts/IBMPlexMono-Regular.ttf" size dh_tsz(18) color "#3a2a10"
             text BE_RULES.get(eid, "") font "fonts/CormorantGaramond-SemiBold.ttf" size 34 color "#1a1406"
-            text "Keep this. Wren says you'll need it later." font "fonts/CormorantGaramond-Italic.ttf" size 22 color "#4a3a20"
+            text "Keep this. Wren says you'll need it later." font "fonts/CormorantGaramond-Italic.ttf" size dh_tsz(22) color "#4a3a20"
 
 label badend(eid):
     $ store.menu_key = "be_after"
@@ -81,9 +86,9 @@ screen lost_found():
         vbox:
             spacing 14
             text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size 24
-            text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size 22 color "#b8c7c6"
+            text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size dh_tsz(22) color "#b8c7c6"
             if "M1" in (persistent.endings or set()):
-                text "Milestone: Night 1 finished (the story continues in the next update; not counted as an ending)." size 22 color "#d9b26a"
+                text "Milestone: Night 1 finished (the story continues in the next update; not counted as an ending)." size dh_tsz(22) color "#d9b26a"
             hbox:
                 spacing 40
                 for col in (ALL_ENDINGS[:14], ALL_ENDINGS[14:]):
@@ -92,13 +97,13 @@ screen lost_found():
                         xsize 440
                         for (eid, nm) in col:
                             if eid in (persistent.endings or set()):
-                                text "[eid]  " + (nm or BE_NAMES.get(eid, "")) size 22 color "#efe6d2"
+                                text "[eid]  " + (nm or BE_NAMES.get(eid, "")) size dh_tsz(22) color "#efe6d2"
                             else:
-                                text "[eid]  · · ·" size 22 color "#8c9c9c"
+                                text "[eid]  · · ·" size dh_tsz(22) color "#8c9c9c"
             null height 10
             for (eid, nm, rule) in BADENDS:
                 if eid in (persistent.tickets or set()):
-                    text "No. " + eid[2:] + "  " + rule size 22 color "#d9b26a"
+                    text "No. " + eid[2:] + "  " + rule size dh_tsz(22) color "#d9b26a"
     if DH_QA == "lostfound":
         timer 4.0 action Function(qa_take, "lostfound")
 
@@ -117,7 +122,7 @@ screen music_room():
     use game_menu(_("Music Room"), scroll="viewport"):
         vbox:
             spacing 8
-            text "All music composed for this game and rendered with sfizz from free sample libraries (see Credits)." size 18 color "#b8c7c6"
+            text "All music composed for this game and rendered with sfizz from free sample libraries (see Credits)." size dh_tsz(18) color "#b8c7c6"
             textbutton "1. The Tide Going Out (main theme)" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/main_theme.ogg")]
             textbutton "2. Booth, Night" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/booth_night.ogg")]
             textbutton "3. Echo Layer" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/echo_layer.ogg")]
@@ -135,12 +140,12 @@ screen credits():
         vbox:
             spacing 10
             text "THE DROWNED HOUR · M1" size 26 color "#d9b26a"
-            text "Story, script, staging, music, code: Sekre Korporat (for Parvez). Original work; licence in LICENSE." size 20
-            text "Engine: Ren'Py 8.6.2 (MIT)." size 20
-            text "Music samples: VSCO 2 Community Edition (CC0, Versilian Studios) · VCSL (CC0, Versilian Studios) · Salamander Grand Piano V3 by Alexander Holm (CC-BY 3.0). Rendered with sfizz (BSD-2)." size 20
-            text "Fonts: Cormorant Garamond (SIL OFL, Christian Thalmann) · IBM Plex Sans Condensed / Plex Mono (SIL OFL, IBM)." size 20
-            text "Background photos (CC0 / public domain, processed): see CREDITS.md for each file, author and source link (Wikimedia Commons, rawpixel public-domain collection, Rijksmuseum, Getty)." size 20
-            text "Character figures, cut-ins, foreground layers, effects, UI: drawn in code for this game (own work, tools/art/make_fig.py)." size 20
-            text "Licence texts for the fonts travel with them in game/fonts/ (OFL)." size 20
+            text "Story, script, staging, music, code: Sekre Korporat (for Parvez). Original work; licence in LICENSE." size dh_tsz(20)
+            text "Engine: Ren'Py 8.6.2 (MIT)." size dh_tsz(20)
+            text "Music samples: VSCO 2 Community Edition (CC0, Versilian Studios) · VCSL (CC0, Versilian Studios) · Salamander Grand Piano V3 by Alexander Holm (CC-BY 3.0). Rendered with sfizz (BSD-2)." size dh_tsz(20)
+            text "Fonts: Cormorant Garamond (SIL OFL, Christian Thalmann) · IBM Plex Sans Condensed / Plex Mono (SIL OFL, IBM)." size dh_tsz(20)
+            text "Backgrounds: paintings, drawings and prints made before 1910 (Cleveland Museum of Art, CC0; The Metropolitan Museum of Art, Open Access), two older public-domain images and the drawn booth; graded for this game. Each file, artist and record link: CREDITS.md." size dh_tsz(20)
+            text "Character figures, cut-ins, foreground layers, effects, UI: drawn in code for this game (own work, tools/art/make_fig.py)." size dh_tsz(20)
+            text "Licence texts for the fonts travel with them in game/fonts/ (OFL)." size dh_tsz(20)
     if DH_QA == "credits":
         timer 4.0 action Function(qa_take, "credits")
