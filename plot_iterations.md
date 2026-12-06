@@ -141,3 +141,39 @@ Benchmark: research.md §8. Three more critique → rewrite passes. Each critiqu
 - ⚠️ Pim and Linus are props unless they change something.
 - ⚠️ Danger: six factions at a single deadline can turn Night 7 into a crowd scene. Each route needs to put **two** factions in the foreground and keep the others offstage.
 - Kept: everything above. Next: build the mystery layers *out of* the factions' secrets.
+
+---
+
+## Iteration 5: "four questions, three routes" (draft)
+
+**Goal:** build the mystery out of the factions' secrets. Four questions, each answered by a different part of the game, in a locked order: common → A → B → C. Costs must come back as plot.
+
+### The four layers
+| Layer | Question the player asks | Answered in | Answer |
+|---|---|---|---|
+| L1 | Who is drowning people on the canal stairs, and why closer to Pier Nine every night? | Common, Ch3 | Crane. The drownings are a **funnel**: a closing account pours into the nearest *fresh* echoes, so he is ringing Pier Nine with new ones to catch the hour at 03:12. |
+| L2 | Who is the woman with the lance, and why does she look like that? | Route A | Ione, under contract to kill Sorin at 03:12 so the hour closes before Crane can drink it. Closing ends her too. |
+| L3 | Who signed the contract? | Route B (needs A) | **Sorin did**, last October, after Dace told him what he is. Then he burned the memory with nine step-ins in one night, because an Exchange contract on a living account is void if the account knows. |
+| L4 | Whose debt is it? | Route C (needs A + B) | Not the city's debt to the future. It is the city's debt **to the drowned**. Pell bought the hour by shutting the lower-ward gates with four thousand people outside. |
+
+### New rules (and the plot each one drives)
+- **Interest.** An open account must be serviced every year or it folds early. Pell's own years are spent, so since she was twelve **Tamsin has paid the interest** out of her lifespan (Pell promised to keep Kofi's echo bright). This autumn she was told she has about four years left, and she stopped. *That* is why the forecast appeared now. (Drives B.)
+- **Signatures.** A reckoning that moves a living person's time needs that person's signature, or a guardian's. Contracts on a living account are void if the account knows. A debt can be *released* only by its creditors' signatures. (Drives B and the True End.)
+- **Holders.** Only something that has died can hold an hour. Pell meant to lodge the 03:12 hour in his own drowned daughter **Wren**, which would have restarted her heart. The Exchange reckoner checking his sum, **Maren Hale**, Sorin's mother, diverted it into her own drowned son instead. She signed as his guardian and paid the shortfall with the rest of her life (her body was never found). **Sorin is alive in Wren's place.** (Drives C.)
+- **The funnel.** A closing account pours into the nearest fresh echoes. (Drives L1 and Crane.)
+- **Wet and dry** (from v4) decide who dies at 03:12. (Drives the Sodden.)
+
+### Route order (each route ends on the next route's question)
+- **A "Undertow" (Ione)**, open first. Ends on the contract with a water-blotted client line. Ione: "You'd hate me less if you remembered."
+- **B "Shoreline" (Tamsin)**, after A. Sorin steps into Dace's echo and learns he hired Ione himself; the drawer rules are in his handwriting; his scorched cuff is the night he burned it all. The contract voids, so Ione is hunted by the Exchange and the Sodden both. Tamsin's interest payments come out. Ends with Tamsin checking Pell's 03:12 sum: **it doesn't balance. Four thousand unsigned lines.**
+- **C "Lantern" (Wren)**, after A + B. Gannet Lock's gate logs, Maren's diversion, Wren's lost life, Hester's tide bonds (fraud: backed by an unsigned debt). True End: the dead **release** the debt with their signatures.
+
+### Critique 5
+- ✅ Test 7: four layers, each with an answer in a different part of the game.
+- ✅ Test 8: B rewrites A. A's normal end ("Tide Closes") turns out to be Sorin's own plan succeeding, and Ione's grief in the forecast becomes loyalty. C rewrites both: "repay the hour" was the wrong question all along.
+- ✅ Test 10: memory loss (step-ins) creates L3; lifespan cost (reckoning) creates the forecast's timing; signature rules create the contract twist and the True End.
+- ❌ Fair play is claimed, not shown. There is no clue list, so nobody can check that L3 and L4 are guessable.
+- ❌ C is overloaded: gate logs, Maren, Wren, bonds, release, finale. B should carry part of L4 (it does end on the sum, good, but needs more).
+- ❌ Side cast still lacks arcs: Linus, Pim, Ruth, Kell, Abena, Hester, Dace each need a beginning, a turn and an end.
+- ⚠️ Pell manipulating a twelve-year-old into paying interest is dark. Keep it, but Pell must know it is monstrous and say so; that's what makes him tragic instead of evil.
+- ⚠️ The True End's mechanism changed from "echoes pay" (v3) to "the dead release". Better thematically, but the release needs a ritual we can stage: signatures from four thousand dead people need an in-world object.
