@@ -46,7 +46,9 @@
   "build03a": "2b49 (task at 2026-12-06 16:26, set by LEAD 02 de0f; SIDE BUILDER a claude-opus-5-5 xhigh)",
   "lead03": "50e6 (task at 2026-12-06 18:06, set by BUILDER 03 d994; LEAD fable high)",
   "qa03": "635d (task at 18:07; QA claude-opus-5-5 high)",
-  "meval03": "e50f (task at 18:08; SOUND claude-opus-5-5 high)"
+  "meval03": "e50f (task at 18:08; SOUND claude-opus-5-5 high)",
+  "build04": "50a9 (task at 2026-12-06 21:37, set by LEAD 03 restart; BUILDER claude-opus-5-5 xhigh)",
+  "build04a": "4bff (task at 2026-12-06 21:38, set by LEAD 03 restart; SIDE BUILDER a claude-opus-5-5 xhigh)"
  },
  "gate": {
   "01-judge": {
