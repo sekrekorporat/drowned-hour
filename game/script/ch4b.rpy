@@ -12,12 +12,13 @@ label ch4_market:
     $ dh_setpiece = True
     scene black with slowfade
     show screen clock("23:30")
+    stop music fadeout 4.0
     play amb "audio/sfx/amb_water.ogg" fadein 4.0 volume 0.22
     play echo "audio/sfx/amb_gala.ogg" fadein 6.0 volume 0.25
     "We go down at half past eleven, by the Tallow stair, the one with the iron rail that ends four steps short of the bottom."
     "Below the last step there is no water. There is mud, black and shining, sloping away into the dark, and the smell that comes up off it is a hundred years old."
     scene bg market_low_water at bgc
-    show market_lanterns
+    show market_lanterns at parallax3(1)
     camera at cam_push(1.08, 9.0)
     with slowfade
     $ qa_mark("market1")
@@ -263,6 +264,7 @@ label ch4_fog:
     jump ch4_fog_beat
 
 label ch4_fog_beat:
+    $ dh_setpiece = True
     $ retry_label = "ch4_fog_beat"
     $ n4_snap()
     $ dh_drowned_before = drowned
@@ -382,6 +384,7 @@ label ch4_stair:
     "The tide has turned. At the bottom of the Tallow stair the water is coming back, already over the last step and rising, and the market is going under behind us, lantern by lantern."
     "We go up. Ione first, me after, with my hand on the iron rail where it starts, four steps up. At the top she sits on the coping with her back against the bollard and her eyes shut."
     $ stem("str", 0.0, 4.0)
+    stop echo fadeout 4.0
     "There's something in my coat pocket that wasn't there. A glass. A small one, empty now, cracked across. The pilot's, or the rigger's, or the fencing-master's, I don't know. One of the Tallied must have dropped it, or one of the sellers pushed it on me in the fog."
     show insert glass_tag with insert_in
     $ qa_mark("tag4")

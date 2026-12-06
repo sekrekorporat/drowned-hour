@@ -58,6 +58,7 @@ screen claim_ticket(eid):
 
 label badend(eid):
     $ store.menu_key = "be_after"
+    $ store.dh_setpiece = False
     stop stem_perc fadeout 1.0
     stop stem_str fadeout 1.0
     stop stem_lead fadeout 1.0

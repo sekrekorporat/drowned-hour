@@ -29,6 +29,8 @@ BG = {
     "barge_cabin": "Rembrandt, St. Jerome in a Dark Chamber, 1642, Met Open Access CC0 (round 4)",
     "bell_stair": "Quaglio, Outer Staircase of a Gothic Ruin, 1830, Cleveland CC0 (round 4)",
     "exchange_hall": "Duclos after Saint-Aubin, Le Bal Pare, 1774, Met Open Access CC0 (round 4)",
+    "lighthouse_lamp": "own procedural art, tools/art/make_night4.py (round 5), CC0",
+    "market_low_water": "own procedural art, tools/art/make_night4.py (round 5), CC0",
 }
 # round 4: single files whose source differs from their folder's default
 FILES = {
@@ -48,6 +50,20 @@ for _n in ("ione_kneel", "map_pins", "rsvp_card", "bell_falling", "white_strand"
 for _n in ("pell", "pell_stern", "hester", "hester_smile", "ione_soft", "ione_after", "tamsin_tired", "tamsin_reckon",
            "crane_cold", "wren_sad"):
     FILES["game/images/bust/%s.png" % _n] = "own work, tools/art/make_bust.py (round 4), CC0"
+# round 5 (SIDE A, iteration 5): redrawn and new files
+for _n in ("map_pins", "sp3_crane_low", "joss_echo"):
+    FILES["game/images/inserts/%s.jpg" % _n] = "own work, tools/art/make_art5.py (round 5), CC0"
+for _n in ("ledger_line_1", "ledger_line_2", "ledger_line_3", "ledger_line_4", "constance_bow_ione"):
+    FILES["game/images/fx/%s.png" % _n] = "own work, tools/art/make_art5.py (round 5), CC0"
+for _n in ("crane", "crane_smile", "crane_cold", "abena", "abena_worried", "linus", "linus_keen"):
+    FILES["game/images/bust/%s.png" % _n] = "own work, tools/art/make_bust.py (round 5), CC0"
+for _n in ("lamp_glasses", "ione_eyes_1", "ione_eyes_2"):
+    FILES["game/images/inserts/%s.jpg" % _n] = "own work, tools/art/make_night4.py (round 5), CC0"
+FILES["game/images/fg/market_lanterns.png"] = "own work, tools/art/make_night4.py (round 5), CC0"
+for _n in ("echo_sellers_a", "echo_sellers_b"):
+    FILES["game/images/sprites/%s.png" % _n] = "own work, tools/art/make_night4.py (round 5), CC0"
+for _n in ("thrall_a", "thrall_b"):
+    FILES["game/images/sprites/%s.png" % _n] = "own work, tools/art/make_fig.py docker kinds (round 5), CC0"
 DIRS = {
     "game/audio/music": "original composition, music_src/render_m1.py, samples VSCO 2 CE / VCSL (CC0) and Salamander Grand (CC-BY 3.0)",
     "game/audio/sfx": "own synthesis, tools/sfx/make_sfx.py, CC0",

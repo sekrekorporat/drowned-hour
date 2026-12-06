@@ -13,7 +13,7 @@ label ch3_gala_door:
     play amb "audio/sfx/amb_water.ogg" fadein 3.0 volume 0.4
     "Stockade Quay at five to nine, and every lamp on it is lit, which I have never seen. The cabs are three deep along the water. Somewhere a band is tuning up, high up and a long way off."
     "I have on my good coat, the one I was buried in last winter at my aunt's funeral, as Tamsin says. It smells of camphor. I've polished my boots with lamp-black and spit."
-    show linus at sp_left with dissolve
+    show blinus keen at bust_left with dissolve
     "Linus Faro is waiting for me on the quay with his collar up and a card stuck in his hatband that says PRESS, in case anyone should think he had been invited."
     li "Mr Hale. You look like a man going to his own hanging."
     sor "I've never been to a party."
@@ -26,7 +26,7 @@ label ch3_gala_door:
     "He looks past me. His face changes."
     li "Well. Good evening, Miss Oduya."
     "He lifts his hat to someone behind me and goes up the steps ahead of us, to be thrown out of somewhere warm."
-    hide linus with dissolve
+    hide blinus with dissolve
     show btamsin at bust_right with dissolve
     "Tamsin has come along the quay in her mother's good dress, the dark green one with the jet buttons that Abena got married in. She has pinned the white lock under a comb, and the new strand beside it, and neither of them is staying."
     t "Don't say anything."
@@ -153,6 +153,7 @@ label ch3_floor:
     cr "For your trouble on Monday night. You were very kind to have me aboard."
     "I keep my hands in my pockets. I keep them there so hard the seams creak."
     hide insert gala_gloves with insert_in
+    $ dh_setpiece = True
     # shot 7: the three in one frame, for exactly one line (busts at x 0.2 / 0.5 / 0.8)
     show bpell at bust_at(0.2)
     show bcrane at bust_at(0.5)
@@ -163,6 +164,7 @@ label ch3_floor:
     hide bpell
     hide bhester
     with dissolve
+    $ dh_setpiece = False
     # shot 8: Crane pays clue 11
     show bcrane at bust_center
     cr "You still don't know what you are, do you."

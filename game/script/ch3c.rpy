@@ -150,8 +150,17 @@ label ch3_lighterman:
     io "Don't."
     show btamsin at bust_right
     t "He might as well look. He's seen everything else tonight."
-    "I'm not going to step in. I'm going to keep my eyes on my tea. And then the lighterman stops at the top of the steps and turns his head, slowly, not toward me. Toward the booth. Toward the lit window, where the kettle is."
+    "I'm not going to step in. I'm going to keep my eyes on my tea."
+    # round 5 (P3 item 3): the peak is the echo's face, full frame, at the moment he turns toward the lit window
+    if DH5_HAS["joss_echo"]:
+        hide bione
+        hide btamsin
+        show insert joss_echo with insert_in
+        $ qa_mark("joss_peak")
+    "And then the lighterman stops at the top of the steps and turns his head, slowly, not toward me. Toward the booth. Toward the lit window, where the kettle is."
     "Echoes never look. I've told myself that for four years. He's looking."
+    if DH5_HAS["joss_echo"]:
+        hide insert joss_echo with insert_in
     hide bione
     hide btamsin
     with dissolve

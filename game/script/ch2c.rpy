@@ -97,6 +97,7 @@ label ch2_chase:
     io "Get me alongside. Close. Under the arcade."
     sor "The arches are lower than the funnel."
     io "Then duck."
+    $ dh_setpiece = True
     show arch_wipe at arch_pass
     $ qa_mark("sp3_2")
     play sound "audio/sfx/whoosh.ogg"
@@ -139,6 +140,8 @@ label ch2_timed_bank:
     play sound "audio/sfx/clang.ogg"
     camera at cam_whip(-380, 0.3)
     "I throw the tiller over with my whole weight. The {i}Constance{/i} heels so far that the cups in the cabin go over, and her bow hits the bank at the end of the arcade with a crunch that I feel in my teeth."
+    if DH5_HAS["constance_bow_ione"]:
+        show constance_bow_ione with dissolve
     "Ione comes off the end of the roof without breaking stride and lands on the foredeck. The bow comes off the bank, and we're straight again, in the middle of the Cut, with the arch going by overhead and Crane somewhere above us, out of sight."
     io "Good. Now go."
     $ ione_trust += 1
@@ -148,6 +151,8 @@ label ch2_timed_straight:
     play sound "audio/sfx/boom.ogg" volume 0.5
     camera at shake_big
     "I hold her straight. The Fuller's arch takes the top off the funnel with a bang like a gun, and a shower of sparks and soot comes down over the deck, and for a moment I can't see anything at all."
+    if DH5_HAS["constance_bow_ione"]:
+        show constance_bow_ione with dissolve
     "When I can, Ione is clinging to the bow rail, where she landed off the end of the roof, having jumped for a ferry that wasn't coming to meet her."
     "Her face is black with soot. She looks at me as if she'd like to throw me in the Cut, and then she laughs, once, without breath."
     io "You held her straight."
@@ -174,12 +179,19 @@ label ch2_bridge:
     "He's not running any more. He's waiting for us, as a man waits on a platform. The {i}Constance{/i} will pass right under him."
     "If he steps down onto her deck, there is nothing Ione can do about it, because on a vessel, with a ticket, he's a passenger, and passengers can go where they like."
     show crane bridge at on_bridge, far_dim
-    show bcrane smile at bust_left
+    # round 5 (P3 item 3): SP3's peak is the full-frame low shot of Crane on the coping for his two lines
+    if DH5_HAS["sp3_crane_low"]:
+        show insert sp3_crane_low with insert_in
+    else:
+        show bcrane smile at bust_left
     $ qa_mark("sp3_5")
     cr "Mr Hale! A single to the Tallow stair, if you please. I'll pay on board."
     "He holds out a card over the parapet: one of my tickets, from my booth, sold to somebody on some night I don't remember. The date is blank. It hasn't been punched."
     "My ticket punch is on its cord round my wrist. I don't remember putting it there."
     cr "It's quite proper. It's a valid ticket. You can't refuse a man with a valid ticket. It's in the regulations, I believe. Ruth would tell you."
+    if DH5_HAS["sp3_crane_low"]:
+        hide insert sp3_crane_low with insert_in
+        show bcrane smile at bust_left
     show bione hungry at bust_right
     io "Sorin. Don't."
     $ retry_label = "ch2_bridge"
@@ -191,6 +203,7 @@ label ch2_bridge:
             jump be06
 
 label ch2_refuse:
+    $ dh_setpiece = False
     sor "Booth's closed, sir. Ticket office opens at four."
     "Crane's face doesn't change. His hand with the ticket in it stays out over the parapet, palm up, for a coin he knows will drop."
     cr "Oh, well done."

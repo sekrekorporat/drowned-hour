@@ -182,6 +182,7 @@ label ch1_hook_take:
     hide speedlines
     camera at cam_slowpush(1.0, 1.04, 6.0)
     hide crane_far
+    $ dh_setpiece = True
     show ione lunge at sp2_lunge
     show courier fall at fall_mid(0.16) as t3 behind ione
     show fg_gantry at fgpan
@@ -202,6 +203,7 @@ label ch1_hook_take:
     "It stays there, perfectly still. She's breathing hard. Her lips are pulled back from those two long teeth. The pulse in the clerk's neck jumps against the iron, and I see her look at it."
     "I see her {i}want{/i} it. I see her decide not to."
     $ qa_mark("sp2")
+    $ dh_setpiece = False
     io "Go home."
     hide spray_burst
     hide t3 with dissolve

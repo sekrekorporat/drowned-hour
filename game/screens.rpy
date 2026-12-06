@@ -258,8 +258,16 @@ screen quick_menu():
 
     ## Ensure this appears on top of other screens.
     zorder 100
+    ## Round 5 (P3 item 1): during a set piece (store flag dh_setpiece) the row is hidden and comes back while the
+    ## pointer is on the bottom strip of the frame (y >= 700). Skip and Back still work from the keyboard.
+    default qm_hover = False
+    if quick_menu and dh_setpiece:
+        mousearea:
+            area (0, 700, 1280, 20)
+            hovered SetScreenVariable("qm_hover", True)
+            unhovered SetScreenVariable("qm_hover", False)
 
-    if quick_menu:
+    if quick_menu and (qm_hover or not dh_setpiece):
         ## Round 3: the text box is 150 px, so during dialogue the quick menu sits at its top right (in the faded
         ## edge, clear of the 3 text lines); in NVL and menus it stays at the bottom.
         $ _dh_qm_top = bool(renpy.get_screen("say")) and not renpy.get_screen("nvl")
@@ -1616,9 +1624,11 @@ screen quick_menu():
             style "quick_menu"
             style_prefix "quick"
 
-            textbutton _("Back") action Rollback()
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
+            ## Round 5 (P3 item 1): set pieces keep only the game-menu button on touch screens
+            if not dh_setpiece:
+                textbutton _("Back") action Rollback()
+                textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
+                textbutton _("Auto") action Preference("auto-forward", "toggle")
             textbutton _("Menu") action ShowMenu()
 
 

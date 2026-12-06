@@ -89,7 +89,7 @@ transform market_push:
     subpixel True xanchor 0.5 yanchor 0.5 xpos 0.5 ypos 0.5 zoom 1.0
     linear 9.0 zoom 1.08
 transform sellers_drift(dir=1, speed=12.0):
-    subpixel True xpos (0 if dir > 0 else -700) ypos 0 xoffset 0
+    subpixel True xpos (-900 if dir > 0 else 0) ypos 0 xoffset 0
     linear 60.0 xoffset (dir * speed * 60.0)
 ## the wearing: a double of her figure at alpha 0.4, lagging 0.1 s behind the figure's own move
 transform wear_lunge(x=0.5):

@@ -98,6 +98,7 @@ label ch3_barge:
     t "It touches the nine. Forty yards a stair, and it touches the nine. I've thought something like it since yesterday. Things go down the Cut, Sorin, they don't come up it. I just don't know what's being sent."
     show btamsin at bust_right
     "Abena puts a bowl down in front of me hard enough to make a point. Noodles, the brown broth with the star anise in it, a soft egg, the green onions she cuts so thin you can read through them."
+    show babena at bust_left
     ab "Eat. Then talk about dead people. Not the other way round."
     jump ch3_noodles_beat
 
@@ -115,6 +116,7 @@ label ch3_noodles_beat:
 label ch3_noodles_eat:
     $ retry_label = None
     "I eat. It's hard for the first three mouthfuls and then it isn't, because Abena's broth has been on the stove since before I was born and it knows what it's doing."
+    show babena at bust_left
     ab "Good. You eat like a man with a future. Keep it up."
     show btamsin grin at bust_right
     t "She charges extra for futures."
@@ -125,6 +127,7 @@ label ch3_noodles_eat:
 label ch3_noodles_skip:
     $ retry_label = None
     "I push the bowl back an inch. Abena looks at the inch with deep personal offence."
+    show babena worried at bust_left
     ab "Not hungry. Not hungry, he says, with his face the colour of the tablecloth."
     t "Let him be, Mama."
     ab "I'll let him be when he's dead. Then he can be not hungry all day."
@@ -140,6 +143,7 @@ label ch3_abena:
     hide btamsin with dissolve
     show btamsin tired at bust_right
     "The coal-heavers pay and go, all at once, leaving the bench and the smell of wet wool. Abena comes and leans her arms on the counter in front of us and looks at her daughter's white lock, and at me, and back."
+    show babena worried at bust_left
     ab "You read about the sailmaker."
     sor "Yes."
     ab "Two girls. Ragged school. I know the mother's sister."
@@ -148,6 +152,7 @@ label ch3_abena:
     "She says it to the broth pot, not to us. Then she picks up a cloth and wipes the counter that is already clean."
     ab "Your mother, Sorin. We never found her to bury. Twelve years, and I still look at every gate."
     $ clue(16)
+    hide babena with dissolve
     "She doesn't wait for me to answer. She never does, when it's my mother. She goes back to her pot and starts singing to it under her breath, and the tune is one I don't know, and I know that I used to."
     show btamsin at bust_right
     t "Don't look like that. She's said it every year since we were seven."
@@ -245,25 +250,30 @@ label ch3_bell_stair:
     t "That beam's been going for a year. Tonight it goes. I read it last week. I could have told the chandlers. I didn't, because I wanted you here when it did."
     sor "Tamsin—"
     t "Hush. Watch my hands."
+    $ dh_setpiece = True
     # shots 2-5: four ledger lines, each with a bell tone
     stop music fadeout 1.0
     show dust_motes
-    camera at cam_push(1.1, 9.0)
+    # round 5 (P3 item 2): a gentler push (was 1.1) so no ledger ink goes under the text box (y 540)
+    camera at cam_push(1.04, 9.0)
     show btamsin reckon at bust_left
     "She lifts her right hand and draws a line in the air, level with her eyes, left to right, slowly, as you'd rule a margin."
     show ledger_line_1 at ledger_reveal(1.2)
     play sound "audio/sfx/bell_far.ogg"
     $ qa_mark("bell2")
+    $ qa_mark("bells_1")
     "It stays there. {w=0.6}A line of sea-green light, ruled across the dark of the loft, faintly glowing at its edges, with something written along it in a small sloping hand that I can't read."
     show ledger_line_2 at ledger_reveal(1.2)
     play sound "audio/sfx/bell_far_089.ogg"
+    $ qa_mark("bells_2")
     "A second line, under the first. {w=0.6}Somewhere above us, without anybody touching it, a bell answers: one note, lower."
     show ledger_line_3 at ledger_reveal(1.2)
     play sound "audio/sfx/bell_far_075.ogg"
+    $ qa_mark("bells_3")
     "A third. {w=0.6}Lower still. The air in the loft has gone cold and close, the way it does before thunder, and the rain on the slates has stopped sounding like rain."
-    show ledger_line_4 at ledger_reveal(1.2)
+    # round 5 (P3 item 2): line 4 ("Paid") is not written until she pays, below
     play sound "audio/sfx/bell_far_067.ogg"
-    "A fourth. {w=0.6}The fourth note is so low I feel it in the stair under my boots more than I hear it."
+    "Her hand rules a fourth line, and nothing is written on it yet. {w=0.6}The fourth note is so low I feel it in the stair under my boots more than I hear it."
     t "Owed: one bell. Weight, fourteen hundredweight. Height, sixty feet. Time to the floor, two seconds."
     t "Wanted: twenty."
     # shot 6: the falling bell, slowed
@@ -280,8 +290,11 @@ label ch3_bell_stair:
     t "{cps=10}Move, Sorin.{/cps}"
     "{cps=10}I move. Two steps along the rail, which is all the room there is, while a ton of bronze comes down through the air beside me slower than snow.{/cps}"
     hide insert bell_falling with insert_in
-    # shot 7: the price
+    # shot 7: the price (ledger line 4 appears with it)
     show btamsin reckon at bust_left
+    show ledger_line_4 at ledger_reveal(1.2)
+    play sound "audio/sfx/bell_far_067.ogg" volume 0.5
+    $ qa_mark("bells_4")
     t "Paid: my next birthday."
     # shot 8: the white strand
     show insert white_strand with insert_in
@@ -293,6 +306,7 @@ label ch3_bell_stair:
     hide ledger_line_2
     hide ledger_line_3
     hide ledger_line_4
+    $ dh_setpiece = False
     hide dust_motes
     stop amb fadeout 1.0
     stop sound fadeout 0.5

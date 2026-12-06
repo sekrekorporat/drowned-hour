@@ -172,6 +172,7 @@ label ch2_bite_give:
     play sound "audio/sfx/door.ogg"
     "I unlock the booth door. The cold comes in with the rain, and she doesn't."
     "She waits on the threshold the way the people on the drowned steps wait at the waterline, for long enough that I understand she's waiting to be asked."
+    $ dh_setpiece = True
     $ qa_mark("bite_1")
     sor "Come in, then. Before the one o'clock boat sees."
     show bione hungry at bust_center
@@ -211,6 +212,7 @@ label ch2_bite_give:
     "She sits back on her heels. There's colour in her face, faint, the colour of a lamp seen through fog. Her hands have stopped shaking."
     "Under her breath, without seeming to know it, she is humming a tune that goes down and down, and lifts."
     io "Thank you."
+    $ dh_setpiece = False
     io "That's a good song. Whoever sang it to you liked you a great deal."
     sor "Abena. Tamsin's mother. She sings it to the pot."
     io "Then don't let her stop."
