@@ -189,7 +189,7 @@ define gui.confirm_button_text_xalign = 0.5
 define gui.page_button_borders = Borders(10, 4, 10, 4)
 
 define gui.quick_button_borders = Borders(10, 4, 10, 0)
-define gui.quick_button_text_size = 14
+define gui.quick_button_text_size = 16
 define gui.quick_button_text_idle_color = gui.idle_small_color
 define gui.quick_button_text_selected_color = gui.accent_color
 
@@ -207,9 +207,9 @@ define gui.quick_button_text_selected_color = gui.accent_color
 define gui.choice_button_width = 820
 define gui.choice_button_height = None
 define gui.choice_button_tile = False
-define gui.choice_button_borders = Borders(90, 12, 120, 12)
+define gui.choice_button_borders = Borders(90, 16, 120, 16)
 define gui.choice_button_text_font = gui.text_font
-define gui.choice_button_text_size = 27
+define gui.choice_button_text_size = 30
 define gui.choice_button_text_xalign = 0.5
 define gui.choice_button_text_idle_color = '#e8dcc0'
 define gui.choice_button_text_hover_color = "#fff2cf"
@@ -457,7 +457,9 @@ init python:
         gui.history_height = 190
         gui.history_text_width = 690
 
-        gui.quick_button_text_size = 20
+        gui.quick_button_text_size = 24
+        gui.name_text_size = 34
+        gui.choice_button_borders = Borders(90, 18, 120, 18)
 
         ## File button layout.
         gui.file_slot_cols = 2

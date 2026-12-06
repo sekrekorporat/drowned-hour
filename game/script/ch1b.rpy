@@ -9,7 +9,6 @@ label ch1_shift:
     camera at cam_push(1.06, 14.0)
     with slowfade
     show screen clock("22:50")
-    show screen placeholder_note
     play amb "audio/sfx/amb_rain_harbour.ogg" fadein 3.0
     "I sleep through the day the way you sleep on a ferry: badly, and with one ear open for the bell."
     "At ten to eleven I walk down to Pier Nine along the Tallow Cut, with my coat buttoned to the throat and the scorched cuff turned under so the dockers won't laugh at it."

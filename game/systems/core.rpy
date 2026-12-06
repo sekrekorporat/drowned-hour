@@ -26,6 +26,8 @@ init -20 python:
         "be02": {"ch1_coin": 1},
         "be03": {"ch1_hook": 1},
         "be04": {"ch1_voice": 1},
+        "pro_booth":   {"pro_step": 1},
+        "ch1_nothungry": {"ch1_noodles": 2},
     }
 
     def dh_log(msg):
@@ -50,7 +52,12 @@ init -20 python:
             dh_log("menu %s -> %s" % (store.menu_key, choices[idx][0]))
             v = choices[idx][1]
             return getattr(v, "value", v)
-        return renpy.display_menu(items, **kwargs)
+        _old_window = store._window
+        store._window = False
+        try:
+            return renpy.display_menu(items, **kwargs)
+        finally:
+            store._window = _old_window
 
     def qa_take(name):
         dh_log("QA_READY " + name)
@@ -75,6 +82,17 @@ init -20 python:
         os._exit(3)
     if DH_AUTOPLAY or DH_QA:
         config.exception_handler = _dh_exc
+
+    # QA marks that open a title-menu screen (they crashed unseen in round 1: every one is now in check.sh).
+    MENU_MARKS = {"lostfound": "lost_found", "musicroom": "music_room", "credits": "credits"}
+
+    def dh_qa_seed():
+        # the QA persistent has 2 endings + 1 claim ticket, so the lists are not empty
+        persistent.endings = (persistent.endings or set()) | {"BE01", "BE03", "M1"}
+        persistent.tickets = (persistent.tickets or set()) | {"BE01", "BE03"}
+
+    # No empty say window under a choice menu (round 1 showed an empty text box under every choice).
+    config.choice_empty_window = None
 
 define menu = dh_menu
 default menu_key = ""
@@ -317,14 +335,6 @@ screen chapter_card(num, title, sub=""):
 screen clock(tm):
     zorder 40
     text tm font "fonts/IBMPlexMono-Regular.ttf" size 26 color "#e8c27a" xalign 0.97 yalign 0.04 outlines [(2, "#0008", 0, 0)]
-
-screen placeholder_note():
-    zorder 60
-    # top-left: the bottom-left corner belongs to the textbox's "ADMIT ONE" stamp (they overlapped in the 10:35 shots)
-    frame:
-        background Solid("#00000066")
-        xpos 8 ypos 8 padding (8, 3)
-        text "art: PLACEHOLDER (silhouettes + processed CC0 photos)" font "fonts/IBMPlexSansCondensed-Regular.ttf" size 14 color "#ffffffaa"
 
 init 999 python:
     # QA/autoplay: always open a 1280x720 window (a smaller desktop in an earlier run gets remembered otherwise).

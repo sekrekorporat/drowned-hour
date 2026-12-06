@@ -13,8 +13,7 @@ tb = paper(w, h); d = ImageDraw.Draw(tb)
 for x in range(8, w, 22): d.ellipse([x - 5, -5, x + 5, 5], fill=(0, 0, 0, 0))
 d.line([(0, 12), (w, 12)], fill=(201, 168, 104, 200), width=2); d.line([(0, h - 8), (w, h - 8)], fill=(201, 168, 104, 90), width=1)
 d.line([(170, 26), (170, h - 20)], fill=(201, 168, 104, 60), width=1)
-fs = ImageFont.truetype(F + "IBMPlexMono-Regular.ttf", 12)
-d.text((24, h - 30), "PIER NINE · NIGHT FERRY · ADMIT ONE", font=fs, fill=(201, 168, 104, 120))
+# (round 2: the "PIER NINE · NIGHT FERRY · ADMIT ONE" strip went: 12 px at ~1.9:1, it overlapped the quick menu)
 tb.save(G + "/textbox.png")
 # namebox: a punched ticket
 nb = paper(220, 44, (201, 168, 104), 245); d = ImageDraw.Draw(nb)
@@ -23,10 +22,10 @@ for y in (0, 44):
 d.ellipse([196, 14, 212, 30], fill=(0, 0, 0, 0)); nb.save(G + "/namebox.png")
 # choice buttons
 for state, base, edge in (("idle", (20, 28, 32), (201, 168, 104, 140)), ("hover", (60, 44, 22), (240, 205, 130, 255))):
-    cb = paper(820, 54, base, 236); d = ImageDraw.Draw(cb)
-    d.rectangle([1, 1, 818, 52], outline=edge, width=2)
-    for y in range(6, 50, 9): d.ellipse([744, y, 748, y + 4], fill=(0, 0, 0, 0))
-    if state == "hover": d.ellipse([772, 17, 792, 37], fill=(0, 0, 0, 0))
+    cb = paper(820, 72, base, 236); d = ImageDraw.Draw(cb)
+    d.rectangle([1, 1, 818, 70], outline=edge, width=2)
+    for y in range(6, 66, 9): d.ellipse([744, y, 748, y + 4], fill=(0, 0, 0, 0))
+    if state == "hover": d.ellipse([772, 26, 792, 46], fill=(0, 0, 0, 0))
     cb.save(G + f"/button/choice_{state}_background.png")
 # NVL drift overlay: soft dark vignette instead of a box
 nv = Image.new("RGBA", (1280, 720), (4, 8, 10, 0)); m = Image.new("L", (1280, 720), 0); d = ImageDraw.Draw(m)
@@ -39,5 +38,5 @@ os.makedirs(P + "/button", exist_ok=True)
 Image.open(G + "/textbox.png").resize((1280, 240), Image.LANCZOS).save(P + "/textbox.png")
 Image.open(G + "/nvl.png").save(P + "/nvl.png")
 for state in ("idle", "hover"):
-    Image.open(G + f"/button/choice_{state}_background.png").resize((1240, 70), Image.LANCZOS).save(P + f"/button/choice_{state}_background.png")
+    Image.open(G + f"/button/choice_{state}_background.png").resize((1240, 84), Image.LANCZOS).save(P + f"/button/choice_{state}_background.png")
 print("phone ui ok")

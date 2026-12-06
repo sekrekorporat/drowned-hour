@@ -3,7 +3,9 @@
 ## 5 Dace left the week I joined / oars, 7 "grief… finally", 11 "keeps proper time", 16 mother never found.
 
 label main_menu:
-    if DH_AUTOPLAY or (DH_QA and DH_QA != "title"):
+    if DH_QA in MENU_MARKS:
+        $ dh_qa_seed()
+    if DH_AUTOPLAY or (DH_QA and DH_QA != "title" and DH_QA not in MENU_MARKS):
         return
     play music config.main_menu_music fadein 2.0 if_changed
     $ renpy.call_screen("main_menu")
@@ -17,6 +19,7 @@ label start:
         $ config.skip_delay = 1
         $ config.skipping = "fast" if DH_QA else "slow"
     stop music fadeout 1.5
+    $ fight_stop(0.5)
     camera at cam_reset
     scene black
     pause 1.0
@@ -54,7 +57,6 @@ label prologue:
     camera at cam_push(1.04, 20.0)
     with slowfade
     show screen clock("02:40")
-    show screen placeholder_note
     play music "audio/music/booth_night.ogg" fadein 3.0
     window show
 
@@ -400,5 +402,4 @@ label pro_forecast:
     show screen chapter_card("", "THE DROWNED HOUR", "")
     pause 5.0
     hide screen chapter_card with slowfade
-    hide screen placeholder_note
     jump ch1

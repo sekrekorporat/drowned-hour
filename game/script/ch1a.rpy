@@ -13,7 +13,6 @@ label ch1:
     scene bg barge_morning at bgc
     camera at cam_push(1.05, 18.0)
     with slowfade
-    show screen placeholder_note
     play music "audio/music/noodle_barge.ogg" fadein 2.5
     play amb "audio/sfx/amb_water.ogg" fadein 2.0 volume 0.6
     window show
@@ -171,5 +170,4 @@ label ch1:
     t "I know I don't. That's what makes it a gift and not a debt."
     "She says it lightly. Everything she says, she says lightly. But she stands at the window after I go, and when I look back from the bottom of the Customs Stair she's still there, a small figure behind the brass and the green, looking down the water toward Pier Nine."
     stop music fadeout 3.0
-    hide screen placeholder_note
     jump ch1_day

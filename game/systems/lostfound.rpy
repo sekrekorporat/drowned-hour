@@ -12,8 +12,14 @@ init python:
     ALL_ENDINGS = (
         [("TE", "Morning Ferry"), ("NE-A1", "Tide Closes"), ("NE-A2", "Two Tickets"), ("NE-B1", "Mainland"),
          ("NE-B2", "Low Tide"), ("NE-C1", "Ferryman"), ("SECRET", "Everything Claimed")]
-        + [("BE%02d" % n, "") for n in range(1, 22)]
-        + [("M1", "To Be Continued (end of M1)")])
+        + [("BE%02d" % n, "") for n in range(1, 22)])
+    ENDING_IDS = set(e for (e, n) in ALL_ENDINGS)
+
+    def dh_endings_count():
+        return len((persistent.endings or set()) & ENDING_IDS)
+
+    def dh_tickets_count():
+        return len(persistent.tickets or set())
 
 screen badend_card(eid):
     zorder 50
@@ -53,14 +59,12 @@ label badend(eid):
         alpha 0.45
     show wren at sp_right with dissolve
     play music "audio/music/wren_waltz.ogg" fadein 1.0
-    show screen placeholder_note
     $ renpy.call("skit_" + eid)
     $ qa_mark("skit")
     show screen claim_ticket(eid) with dissolve
     $ persistent.tickets = persistent.tickets | {eid}
-    "{i}(Claim ticket filed under Extras → Lost & Found.){/i}"
+    "{i}(Claim ticket filed in the Lost & Found, on the title screen.){/i}"
     hide screen claim_ticket
-    hide screen placeholder_note
     $ dh_ending(eid)
     menu:
         "Try again from the last choice" if retry_label:
@@ -76,19 +80,27 @@ screen lost_found():
     use game_menu(_("Lost & Found"), scroll="viewport"):
         vbox:
             spacing 14
-            text "Endings reached: [len(persistent.endings)] / 28   ·   Claim tickets: [len(persistent.tickets)] / 21" size 22
-            text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size 20 color "#b8c7c6"
-            grid 2 14:
-                spacing 6
-                for (eid, nm) in ALL_ENDINGS:
-                    if eid in persistent.endings:
-                        text "[eid]  " + (nm or BE_NAMES.get(eid, "")) size 20 color "#efe6d2"
-                    else:
-                        text "[eid]  · · ·" size 20 color "#6f8080"
+            text "Endings reached: [dh_endings_count()] / 28   ·   Claim tickets: [dh_tickets_count()] / 21" size 24
+            text "Wren keeps a claim ticket for every bad end. Each one is a rule of Merrowgate." size 22 color "#b8c7c6"
+            if "M1" in (persistent.endings or set()):
+                text "Milestone: Night 1 finished (the story continues in the next update; not counted as an ending)." size 22 color "#d9b26a"
+            hbox:
+                spacing 40
+                for col in (ALL_ENDINGS[:14], ALL_ENDINGS[14:]):
+                    vbox:
+                        spacing 6
+                        xsize 440
+                        for (eid, nm) in col:
+                            if eid in (persistent.endings or set()):
+                                text "[eid]  " + (nm or BE_NAMES.get(eid, "")) size 22 color "#efe6d2"
+                            else:
+                                text "[eid]  · · ·" size 22 color "#8c9c9c"
             null height 10
             for (eid, nm, rule) in BADENDS:
-                if eid in persistent.tickets:
-                    text "No. " + eid[2:] + "  " + rule size 20 color "#d9b26a"
+                if eid in (persistent.tickets or set()):
+                    text "No. " + eid[2:] + "  " + rule size 22 color "#d9b26a"
+    if DH_QA == "lostfound":
+        timer 4.0 action Function(qa_take, "lostfound")
 
 init python:
     dh_mr = MusicRoom(fadeout=1.0)
@@ -114,6 +126,8 @@ screen music_room():
             textbutton "6. Lost Property (Wren's waltz)" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/wren_waltz.ogg")]
             textbutton "7. Bad End" action [Function(fight_stop, 0.3), dh_mr.Play("audio/music/bad_end.ogg")]
             textbutton "Stop" action [Function(fight_stop, 0.3), dh_mr.Stop()]
+    if DH_QA == "musicroom":
+        timer 4.0 action Function(qa_take, "musicroom")
 
 screen credits():
     tag menu
@@ -126,4 +140,7 @@ screen credits():
             text "Music samples: VSCO 2 Community Edition (CC0, Versilian Studios) · VCSL (CC0, Versilian Studios) · Salamander Grand Piano V3 by Alexander Holm (CC-BY 3.0). Rendered with sfizz (BSD-2)." size 20
             text "Fonts: Cormorant Garamond (SIL OFL, Christian Thalmann) · IBM Plex Sans Condensed / Plex Mono (SIL OFL, IBM)." size 20
             text "Background photos (CC0 / public domain, processed): see CREDITS.md for each file, author and source link (Wikimedia Commons, rawpixel public-domain collection, Rijksmuseum, Getty)." size 20
-            text "Character art, cut-ins, effects, UI: procedural PLACEHOLDERS made for this game." size 20
+            text "Character figures, cut-ins, foreground layers, effects, UI: drawn in code for this game (own work, tools/art/make_fig.py)." size 20
+            text "Licence texts for the fonts travel with them in game/fonts/ (OFL)." size 20
+    if DH_QA == "credits":
+        timer 4.0 action Function(qa_take, "credits")

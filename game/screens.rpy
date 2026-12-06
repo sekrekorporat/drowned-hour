@@ -225,6 +225,7 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+    yminimum 72
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -347,6 +348,12 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    size 28
+    idle_color "#d8cdb6"
+    hover_color "#fff2cf"
+    selected_color "#e8c27a"
+    insensitive_color "#8a8478"
+    outlines [(2, "#000a", 0, 0)]
 
 
 ## Main Menu screen ############################################################
@@ -366,6 +373,8 @@ screen main_menu():
     add "vignette"
     if DH_QA == "title":
         timer 6.0 action Function(qa_take, "title")
+    elif DH_QA in MENU_MARKS:
+        timer 1.5 action ShowMenu(MENU_MARKS[DH_QA])
 
     ## This empty frame darkens the main menu.
     frame:

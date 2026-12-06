@@ -423,7 +423,6 @@ label ch1_dawn:
     stop amb fadeout 3.0
     play music "audio/music/main_theme.ogg" fadein 2.0
     scene black with slowfade
-    hide screen placeholder_note
     show screen chapter_card("END OF M1", "Next: Night Two, “Settling”", "Thank you for playing the first playable build.")
     $ qa_mark("ending")
     pause 6.0
